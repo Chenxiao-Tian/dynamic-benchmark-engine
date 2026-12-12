@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "phase1-product-REQUIRES_REAL_ACCESS",
+  "version": "1.0.0",
+  "purpose": "product_evaluation",
+  "suite_file": "REPLACE_WITH_FROZEN_SUITE_PATH",
+  "instances_dir": "REPLACE_WITH_EVALUATOR_INSTANCES_PATH",
+  "suite_sha256": "REPLACE_WITH_ACTUAL_SUITE_BYTES_SHA256",
+  "evaluation": {
+    "evaluator_version": "READ_FROM_CURRENT_FROZEN_SUITE",
+    "score_profile": "READ_FROM_CURRENT_FROZEN_SUITE",
+    "controller": "READ_FROM_CURRENT_FROZEN_SUITE"
+  },
+  "repetitions": 2,
+  "controls": {
+    "adapter_timeout_seconds": 30,
+    "retry_budget": 0,
+    "downstream_model": "none_fixed_controller",
+    "downstream_prompt_sha256": null,
+    "token_budget": null
+  },
+  "arms": [
+    {
+      "id": "A",
+      "role": "without_totem",
+      "label": "Without Totem - actual same-data baseline",
+      "source": {
+        "kind": "adapter",
+        "command": "REPLACE_WITH_ACTUAL_BASELINE_ADAPTER_COMMAND",
+        "protocol": "context_with_telemetry_v1",
+        "artifacts": {"REPLACE_WITH_BASELINE_ADAPTER_PATH": "REPLACE_WITH_ACTUAL_SHA256"}
+      },
+      "system": {"id": "REPLACE", "version": "REPLACE", "model": "REPLACE", "prompt_sha256": null},
+      "provenance": {
+        "declaration": "caller_supplied_not_authenticated",
+        "implementation_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+        "evidence_refs": ["REPLACE_WITH_ACTUAL_BASELINE_BUILD_AND_CALL_EVIDENCE"]
+      }
+    },
+    {
+      "id": "B",
+      "role": "with_totem",
+      "label": "With Totem - actual product",
+      "source": {
+        "kind": "adapter",
+        "command": "REPLACE_WITH_ACTUAL_TOTEM_ADAPTER_COMMAND",
+        "protocol": "context_with_telemetry_v1",
+        "environment_keys": ["TOTEM_CONTEXT_ENDPOINT", "TOTEM_CONTEXT_TOKEN"],
+        "artifacts": {"REPLACE_WITH_TOTEM_ADAPTER_PATH": "REPLACE_WITH_ACTUAL_SHA256"}
+      },
+      "system": {"id": "REPLACE", "version": "REPLACE", "model": "REPLACE", "prompt_sha256": null},
+      "provenance": {
+        "declaration": "caller_supplied_not_authenticated",
+        "implementation_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+        "evidence_refs": ["REPLACE_WITH_ACTUAL_TOTEM_BUILD_AND_CALL_EVIDENCE"]
+      }
+    },
+    {
+      "id": "C",
+      "role": "reviewed_oracle",
+      "label": "Human-reviewed public-evidence Oracle",
+      "source": {"kind": "context_files", "directory": "REPLACE_WITH_REVIEWED_CONTEXT_DIRECTORY"},
+      "system": {"id": "REPLACE_WITH_ORACLE_REVIEW_VERSION", "version": "REPLACE", "model": "not_applicable_human_review", "prompt_sha256": null},
+      "provenance": {
+        "declaration": "caller_supplied_not_authenticated",
+        "implementation_sha256": "REPLACE_WITH_ACTUAL_REVIEW_PROTOCOL_SHA256",
+        "evidence_refs": ["REPLACE_WITH_ACTUAL_HUMAN_REVIEW_RECORDS"]
+      }
+    }
+  ],
+  "review_manifest": "REPLACE_WITH_ACTUAL_REVIEW_MANIFEST_PATH",
+  "note": "Incomplete template. Do not label rules or AI-authored Context as genuine Totem or human-reviewed Oracle. Placeholder values intentionally fail validation."
+}

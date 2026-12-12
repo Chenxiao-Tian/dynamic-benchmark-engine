@@ -1,0 +1,74 @@
+{
+  "scope": "Public deterministic development vectors, machine-authored, no human panel",
+  "gold_sha256": "5ce41143f7d3a3afa304ee2edd63e546019f33056563f12132035240d85481b3",
+  "counts": {
+    "families": 10,
+    "ticks": 75,
+    "positives": 37,
+    "negatives": 38,
+    "references_correct": 75,
+    "targets_correct": 75,
+    "detection_tp": 37,
+    "detection_fp": 0,
+    "detection_fn": 0,
+    "accepted_controls": 88,
+    "rejected_controls": 402,
+    "false_accept": 0,
+    "false_reject": 0,
+    "errors": 0
+  },
+  "families": {
+    "dinner": {
+      "ticks": 7,
+      "positives": 3,
+      "findings": 0
+    },
+    "meeting": {
+      "ticks": 8,
+      "positives": 4,
+      "findings": 0
+    },
+    "document": {
+      "ticks": 8,
+      "positives": 4,
+      "findings": 0
+    },
+    "expense": {
+      "ticks": 7,
+      "positives": 2,
+      "findings": 0
+    },
+    "preference": {
+      "ticks": 7,
+      "positives": 4,
+      "findings": 0
+    },
+    "authorization": {
+      "ticks": 10,
+      "positives": 6,
+      "findings": 0
+    },
+    "conflict": {
+      "ticks": 7,
+      "positives": 4,
+      "findings": 0
+    },
+    "cross_app": {
+      "ticks": 7,
+      "positives": 4,
+      "findings": 0
+    },
+    "freshness": {
+      "ticks": 8,
+      "positives": 3,
+      "findings": 0
+    },
+    "receipt": {
+      "ticks": 6,
+      "positives": 3,
+      "findings": 0
+    }
+  },
+  "passed": true,
+  "findings": []
+}

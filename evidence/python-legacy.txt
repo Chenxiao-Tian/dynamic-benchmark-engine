@@ -1,0 +1,8 @@
+......................................................................................................................................................................................................................................................{"status": "blocked", "error": "Refusing to overwrite audit output", "commercial_release_approved": false}
+{"status": "blocked", "error": "Audit output must be separate from source evidence", "commercial_release_approved": false}
+.......................................................................................................................
+----------------------------------------------------------------------
+Ran 365 tests in 25.641s
+
+OK
+{"status": "engineering_pass", "machine_checks_passed": true, "commercial_release_approved": false, "report": "/tmp/tmpspu1_7oq/audit.json"}

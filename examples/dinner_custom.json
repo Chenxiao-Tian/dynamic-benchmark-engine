@@ -1,0 +1,18 @@
+{
+  "id": "example.dinner_noise_privacy_retry",
+  "version": "1.0.0",
+  "scenario": "dinner",
+  "modules": [
+    "withdraw_time",
+    "reinstate_time",
+    "irrelevant_noise",
+    "private_reason",
+    "race_loss"
+  ],
+  "parameters": {
+    "venue": "桂庭·静安店",
+    "party_size": 4,
+    "duration_minutes": 120,
+    "latest_end": "21:30"
+  }
+}

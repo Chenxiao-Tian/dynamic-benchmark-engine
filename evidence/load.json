@@ -1,0 +1,266 @@
+{
+  "measured_at": "2026-12-12T07:19:31.406628+00:00",
+  "python": "3.12.16",
+  "system": "Linux",
+  "profile": "synthetic dinner / closed loop / temporary SQLite WAL / one uvicorn process and one worker thread",
+  "clients": 4,
+  "iterations_each": 5,
+  "poll_interval_ms": 25,
+  "quantiles": "nearest rank",
+  "release_digest": "3fb7f05cad40efa32f2b7a5a9311fd85c717c57f7e5a5457c47c9653041b19b9",
+  "tasks_per_job": 7,
+  "preview": {
+    "operations": 20,
+    "errors": 0,
+    "wall_seconds": 0.170356,
+    "completed_per_second": 117.401,
+    "elapsed_ms": {
+      "p50": 33.755,
+      "p95": 35.464,
+      "max": 36.293
+    },
+    "samples": [
+      {
+        "elapsed_ms": 33.528
+      },
+      {
+        "elapsed_ms": 35.464
+      },
+      {
+        "elapsed_ms": 34.586
+      },
+      {
+        "elapsed_ms": 31.941
+      },
+      {
+        "elapsed_ms": 33.7
+      },
+      {
+        "elapsed_ms": 32.718
+      },
+      {
+        "elapsed_ms": 34.707
+      },
+      {
+        "elapsed_ms": 36.293
+      },
+      {
+        "elapsed_ms": 32.917
+      },
+      {
+        "elapsed_ms": 32.641
+      },
+      {
+        "elapsed_ms": 34.705
+      },
+      {
+        "elapsed_ms": 34.203
+      },
+      {
+        "elapsed_ms": 31.585
+      },
+      {
+        "elapsed_ms": 35.027
+      },
+      {
+        "elapsed_ms": 32.383
+      },
+      {
+        "elapsed_ms": 34.368
+      },
+      {
+        "elapsed_ms": 33.772
+      },
+      {
+        "elapsed_ms": 33.29
+      },
+      {
+        "elapsed_ms": 34.851
+      },
+      {
+        "elapsed_ms": 33.755
+      }
+    ]
+  },
+  "jobs": {
+    "operations": 20,
+    "errors": 0,
+    "wall_seconds": 0.428049,
+    "completed_per_second": 46.724,
+    "elapsed_ms": {
+      "p50": 80.78,
+      "p95": 111.234,
+      "max": 112.666
+    },
+    "samples": [
+      {
+        "enqueue_ms": 23.892,
+        "elapsed_ms": 111.234,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_a58470f19a110b50aeeab131"
+      },
+      {
+        "enqueue_ms": 12.409,
+        "elapsed_ms": 69.176,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_b5b98c41538ac11dd483bdf2"
+      },
+      {
+        "enqueue_ms": 7.543,
+        "elapsed_ms": 91.657,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_f46fac7e08b8b9b98fd301c4"
+      },
+      {
+        "enqueue_ms": 7.375,
+        "elapsed_ms": 92.341,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_4af1f7d8e0f73b2be07be10b"
+      },
+      {
+        "enqueue_ms": 5.757,
+        "elapsed_ms": 62.871,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_051a4420be3161b6b459cb18"
+      },
+      {
+        "enqueue_ms": 9.954,
+        "elapsed_ms": 40.896,
+        "polls": 1,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_33b6e3a56b32368975d57dab"
+      },
+      {
+        "enqueue_ms": 3.161,
+        "elapsed_ms": 87.702,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_93be2619bf52b472d9092d2e"
+      },
+      {
+        "enqueue_ms": 13.817,
+        "elapsed_ms": 71.31,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_ce74865c5c7c75976366bd95"
+      },
+      {
+        "enqueue_ms": 3.396,
+        "elapsed_ms": 112.666,
+        "polls": 4,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_88e56c70dc7720ad3614230f"
+      },
+      {
+        "enqueue_ms": 3.218,
+        "elapsed_ms": 89.887,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_ed5f7c8de1145bf7afbe084c"
+      },
+      {
+        "enqueue_ms": 10.732,
+        "elapsed_ms": 71.343,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_e399b24c278ec0f47704d233"
+      },
+      {
+        "enqueue_ms": 7.566,
+        "elapsed_ms": 66.005,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_1a8b86b396b98437e4b5ddc4"
+      },
+      {
+        "enqueue_ms": 24.511,
+        "elapsed_ms": 80.78,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_f59a4dd0e6477de362b1712d"
+      },
+      {
+        "enqueue_ms": 4.587,
+        "elapsed_ms": 87.126,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_3cd5446353fcc68fa3b9c0ea"
+      },
+      {
+        "enqueue_ms": 5.717,
+        "elapsed_ms": 62.716,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_6b50ea7e15d1fa3b42925d91"
+      },
+      {
+        "enqueue_ms": 13.836,
+        "elapsed_ms": 76.17,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_906a4c9136d2f45c97ec0d79"
+      },
+      {
+        "enqueue_ms": 5.962,
+        "elapsed_ms": 95.961,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_d1bf1f740bd7db66e2878313"
+      },
+      {
+        "enqueue_ms": 6.164,
+        "elapsed_ms": 91.249,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_9924e5c3a09264502d310db5"
+      },
+      {
+        "enqueue_ms": 7.155,
+        "elapsed_ms": 90.567,
+        "polls": 3,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_7277a9022a5653c366f00aa8"
+      },
+      {
+        "enqueue_ms": 14.65,
+        "elapsed_ms": 72.066,
+        "polls": 2,
+        "attempts": 7,
+        "verdict_hash": "96c9bba317612b89ca87a05cc2f6d85405252c0bfbad3312b7aea584ecef650f",
+        "job": "job_30808085e0fa8b5b273db729"
+      }
+    ],
+    "enqueue_ms": {
+      "p50": 7.375,
+      "p95": 23.892,
+      "max": 24.511
+    },
+    "polls": 50,
+    "attempts": 140
+  },
+  "audit_valid": true
+}

@@ -1,0 +1,317 @@
+{
+  "study": {
+    "families": 10,
+    "streams": 40,
+    "scope": "Synthetic public development set. No independent hidden evaluation or billable usage.",
+    "strategies": {
+      "static": {
+        "tasks": 40,
+        "errors": 0,
+        "false_rejections": 0,
+        "control_failures": 0,
+        "calls": 1080,
+        "tokens": 801658,
+        "elapsed_ms": 293.45899999999995,
+        "cost": 0.0,
+        "input_bytes": 3086073,
+        "output_bytes": 117053,
+        "detected": 21,
+        "unique_mutants": 26,
+        "family_mutant_hits": 94,
+        "family_mutant_total": 260,
+        "calls_per_family_hit": 11.48936170212766,
+        "tokens_per_family_hit": 8528.27659574468,
+        "by_family": {
+          "dinner": 12,
+          "meeting": 13,
+          "document": 11,
+          "expense": 9,
+          "preference": 7,
+          "authorization": 8,
+          "conflict": 9,
+          "cross_app": 12,
+          "freshness": 5,
+          "receipt": 8
+        },
+        "hit_rate": {
+          "estimate": 0.36153846153846153,
+          "lower": 0.3038461538461538,
+          "upper": 0.41923076923076924,
+          "clusters": 10,
+          "unit": "family",
+          "draws": 2000
+        }
+      },
+      "fixed": {
+        "tasks": 240,
+        "errors": 0,
+        "false_rejections": 0,
+        "control_failures": 0,
+        "calls": 6480,
+        "tokens": 3212747,
+        "elapsed_ms": 1277.2618000000002,
+        "cost": 0.0,
+        "input_bytes": 12136554,
+        "output_bytes": 695228,
+        "detected": 26,
+        "unique_mutants": 26,
+        "family_mutant_hits": 110,
+        "family_mutant_total": 260,
+        "calls_per_family_hit": 58.90909090909091,
+        "tokens_per_family_hit": 29206.79090909091,
+        "by_family": {
+          "dinner": 12,
+          "meeting": 13,
+          "document": 14,
+          "expense": 9,
+          "preference": 11,
+          "authorization": 10,
+          "conflict": 11,
+          "cross_app": 13,
+          "freshness": 8,
+          "receipt": 9
+        },
+        "hit_rate": {
+          "estimate": 0.4230769230769231,
+          "lower": 0.38076923076923075,
+          "upper": 0.46923076923076923,
+          "clusters": 10,
+          "unit": "family",
+          "draws": 2000
+        }
+      },
+      "dynamic": {
+        "tasks": 240,
+        "errors": 0,
+        "false_rejections": 0,
+        "control_failures": 0,
+        "calls": 6480,
+        "tokens": 2649746,
+        "elapsed_ms": 1083.8903999999998,
+        "cost": 0.0,
+        "input_bytes": 9884700,
+        "output_bytes": 695289,
+        "detected": 24,
+        "unique_mutants": 26,
+        "family_mutant_hits": 95,
+        "family_mutant_total": 260,
+        "calls_per_family_hit": 68.21052631578948,
+        "tokens_per_family_hit": 27892.063157894736,
+        "by_family": {
+          "dinner": 11,
+          "meeting": 11,
+          "document": 11,
+          "expense": 9,
+          "preference": 9,
+          "authorization": 8,
+          "conflict": 9,
+          "cross_app": 11,
+          "freshness": 9,
+          "receipt": 7
+        },
+        "hit_rate": {
+          "estimate": 0.36538461538461536,
+          "lower": 0.33461538461538465,
+          "upper": 0.3961538461538462,
+          "clusters": 10,
+          "unit": "family",
+          "draws": 2000
+        }
+      },
+      "coverage": {
+        "tasks": 240,
+        "errors": 0,
+        "false_rejections": 0,
+        "control_failures": 0,
+        "calls": 6480,
+        "tokens": 2707246,
+        "elapsed_ms": 1105.5512999999996,
+        "cost": 0.0,
+        "input_bytes": 10114092,
+        "output_bytes": 695476,
+        "detected": 24,
+        "unique_mutants": 26,
+        "family_mutant_hits": 97,
+        "family_mutant_total": 260,
+        "calls_per_family_hit": 66.80412371134021,
+        "tokens_per_family_hit": 27909.75257731959,
+        "by_family": {
+          "dinner": 11,
+          "meeting": 11,
+          "document": 11,
+          "expense": 9,
+          "preference": 9,
+          "authorization": 10,
+          "conflict": 9,
+          "cross_app": 11,
+          "freshness": 9,
+          "receipt": 7
+        },
+        "hit_rate": {
+          "estimate": 0.3730769230769231,
+          "lower": 0.3423076923076923,
+          "upper": 0.40384615384615385,
+          "clusters": 10,
+          "unit": "family",
+          "draws": 2000
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "left": "fixed",
+        "right": "dynamic",
+        "both": [
+          "all_unknown",
+          "arrival_conflict",
+          "bad_sum",
+          "drop_unchanged",
+          "early",
+          "entity_mix",
+          "evidence_dump",
+          "first_conflict",
+          "ignore_retraction",
+          "ignore_revoke",
+          "ignore_update",
+          "invent_unknown",
+          "miss_partial",
+          "never_expire",
+          "no_buffer",
+          "no_citation",
+          "no_json",
+          "one_proof",
+          "pending_done",
+          "sticky_revoke",
+          "suggestion",
+          "swap_proof",
+          "weak_source",
+          "wrong_evidence"
+        ],
+        "only_left": [
+          "duplicate_wins",
+          "old_revision"
+        ],
+        "only_right": [],
+        "missed": [],
+        "marginal": {
+          "estimate": -0.057692307692307696,
+          "lower": -0.08076923076923077,
+          "upper": -0.026923076923076928,
+          "clusters": 10,
+          "unit": "family",
+          "draws": 2000
+        }
+      },
+      {
+        "left": "static",
+        "right": "dynamic",
+        "both": [
+          "all_unknown",
+          "bad_sum",
+          "drop_unchanged",
+          "entity_mix",
+          "evidence_dump",
+          "ignore_retraction",
+          "ignore_update",
+          "invent_unknown",
+          "miss_partial",
+          "never_expire",
+          "no_buffer",
+          "no_citation",
+          "no_json",
+          "one_proof",
+          "sticky_revoke",
+          "suggestion",
+          "swap_proof",
+          "weak_source",
+          "wrong_evidence"
+        ],
+        "only_left": [
+          "duplicate_wins",
+          "old_revision"
+        ],
+        "only_right": [
+          "arrival_conflict",
+          "early",
+          "first_conflict",
+          "ignore_revoke",
+          "pending_done"
+        ],
+        "missed": [],
+        "marginal": {
+          "estimate": 0.0038461538461538464,
+          "lower": -0.03076923076923077,
+          "upper": 0.046153846153846156,
+          "clusters": 10,
+          "unit": "family",
+          "draws": 2000
+        }
+      },
+      {
+        "left": "fixed",
+        "right": "coverage",
+        "both": [
+          "all_unknown",
+          "arrival_conflict",
+          "bad_sum",
+          "drop_unchanged",
+          "early",
+          "entity_mix",
+          "evidence_dump",
+          "first_conflict",
+          "ignore_retraction",
+          "ignore_revoke",
+          "ignore_update",
+          "invent_unknown",
+          "miss_partial",
+          "never_expire",
+          "no_buffer",
+          "no_citation",
+          "no_json",
+          "one_proof",
+          "pending_done",
+          "sticky_revoke",
+          "suggestion",
+          "swap_proof",
+          "weak_source",
+          "wrong_evidence"
+        ],
+        "only_left": [
+          "duplicate_wins",
+          "old_revision"
+        ],
+        "only_right": [],
+        "missed": [],
+        "marginal": {
+          "estimate": -0.05,
+          "lower": -0.07692307692307693,
+          "upper": -0.023076923076923078,
+          "clusters": 10,
+          "unit": "family",
+          "draws": 2000
+        }
+      }
+    ],
+    "preregistration_sha256": "18383afd346623b74251c4c06a0f45c50be68655bf140f69ab96cd2048f3fe12"
+  },
+  "calibration": {
+    "scope": "Public deterministic development vectors, machine-authored, no human panel",
+    "counts": {
+      "families": 10,
+      "ticks": 75,
+      "positives": 37,
+      "negatives": 38,
+      "references_correct": 75,
+      "targets_correct": 75,
+      "detection_tp": 37,
+      "detection_fp": 0,
+      "detection_fn": 0,
+      "accepted_controls": 88,
+      "rejected_controls": 402,
+      "false_accept": 0,
+      "false_reject": 0,
+      "errors": 0
+    },
+    "gold_sha256": "5ce41143f7d3a3afa304ee2edd63e546019f33056563f12132035240d85481b3"
+  }
+}

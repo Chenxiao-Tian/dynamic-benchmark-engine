@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynamic-benchmark-engine"
+version = "2.0.0rc1"
+license = "MIT"
+description = "Composable context benchmarks with reproducible stateful evaluation"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dynamic = ["fastapi==0.141.1","pydantic==2.13.4","uvicorn==0.52.1","psycopg[binary]==3.3.10","cryptography==50.0.0"]
+
+[project.scripts]
+totem-bench = "totem_bench.cli:main"
+totem-campaign = "totem_bench.campaign:main"
+totem-phase1 = "totem_bench.phase1:main"
+totem-calibrate = "totem_bench.calibration:main"
+totem-context-http = "totem_bench.http_adapter:main"
+totem-diagnostics = "totem_bench.eval_diagnostics:main"
+totem-temporal = "totem_bench.temporal_eval:main"
+totem-review = "totem_bench.temporal_review:main"
+totem-evidence-audit = "totem_bench.release_gate:main"
+
+[tool.setuptools.packages.find]
+include = ["totem_bench*", "dbe*", "web", "examples.sut*", "probes"]
+
+[tool.setuptools.package-data]
+totem_bench = ["data/*.json"]
+
+dbe = ["migrations/*.sql", "data/*.json"]
+web = ["*.html", "*.css", "*.js", "*.svg"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

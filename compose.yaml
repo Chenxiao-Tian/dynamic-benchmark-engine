@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: dbe
+      POSTGRES_USER: dbe
+      POSTGRES_PASSWORD: ${DBE_PG_PASSWORD:?choose a random hex database password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [isolated]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dbe -d dbe"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  control:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DBE_DATABASE: postgresql://dbe:${DBE_PG_PASSWORD:?required}@postgres:5432/dbe
+      DBE_SIGNING_KEY: ${DBE_SIGNING_KEY:?inject a random signing key}
+      DBE_TOKENS: ${DBE_TOKENS:?inject an operator token map}
+      DBE_SEED: ${DBE_SEED:-1}
+      DBE_WORKER: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [isolated]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 768m
+    pids_limit: 96
+networks:
+  isolated:
+    internal: true
+volumes:
+  pgdata:

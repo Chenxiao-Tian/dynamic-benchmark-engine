@@ -1,0 +1,2306 @@
+{
+  "schema": "comparison/1",
+  "source_digests": {
+    "time_manager": "528648e4507eecc9b59cdda71693bb961bcd89dba6d9ab2bdd41dac6d878f76e",
+    "priority_queue": "808b6fedc0e70042a350af1d50f5407a54a4f390ed4b00a2aa57519f1a0c60c3",
+    "expense": "5977bda0b941a9111b290cbf5ffd6d70678a36ddc499b8f153826fd22999337e"
+  },
+  "are": {
+    "revision": "e51adc1c22a5fd3a1f047292fe13b4024f28dfbe",
+    "license": "MIT",
+    "scenario": "55aa6274177327c5a2309aa9c73adf198f086464b60958d0176a0493ade096db",
+    "cases": [
+      {
+        "period": 60,
+        "program": "0736c1de2a6e06fb93c54aa4529d1d0a516e79d88ac9265cccf573ebb7e6c7d5",
+        "native": {
+          "effective_order": [
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d8",
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "projected_ticks": 36,
+          "projection_digest": "9471f3b8ab9730a84636fe69d222d2e205b3eb1fef2e9137db1bf85a1f819c9e",
+          "lag_seconds": [
+            [
+              "d1",
+              0
+            ],
+            [
+              "d3",
+              0
+            ],
+            [
+              "d4",
+              0
+            ],
+            [
+              "d8",
+              0
+            ]
+          ],
+          "dynamic_queries": [
+            [
+              "d4",
+              1380,
+              "C"
+            ]
+          ],
+          "missed": {}
+        },
+        "are": {
+          "effective_order": [
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d8",
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "projected_ticks": 36,
+          "projection_digest": "9471f3b8ab9730a84636fe69d222d2e205b3eb1fef2e9137db1bf85a1f819c9e",
+          "lag_seconds": [
+            [
+              "d1",
+              0
+            ],
+            [
+              "d3",
+              0
+            ],
+            [
+              "d4",
+              0
+            ],
+            [
+              "d8",
+              0
+            ]
+          ],
+          "dynamic_queries": [
+            [
+              "d4",
+              1380,
+              "C"
+            ]
+          ],
+          "missed": {}
+        },
+        "diff": {},
+        "native_ms": 10.298,
+        "are_ms_including_worker": 49.721,
+        "are_peak_rss_kib_linux": 24272
+      },
+      {
+        "period": 300,
+        "program": "a5c81c79d959249ba2e1ffdec95947d452d38355953aa543dae25b74348827cd",
+        "native": {
+          "effective_order": [
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d8",
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "projected_ticks": 8,
+          "projection_digest": "242673fb02349fec243240a990ed19f0f32e924a82dc5c1aea6f4f79b7f95995",
+          "lag_seconds": [
+            [
+              "d1",
+              0
+            ],
+            [
+              "d3",
+              0
+            ],
+            [
+              "d4",
+              180
+            ],
+            [
+              "d8",
+              60
+            ]
+          ],
+          "dynamic_queries": [],
+          "missed": {
+            "d4": "missed_window"
+          }
+        },
+        "are": {
+          "effective_order": [
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d8",
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "projected_ticks": 8,
+          "projection_digest": "242673fb02349fec243240a990ed19f0f32e924a82dc5c1aea6f4f79b7f95995",
+          "lag_seconds": [
+            [
+              "d1",
+              0
+            ],
+            [
+              "d3",
+              0
+            ],
+            [
+              "d4",
+              180
+            ],
+            [
+              "d8",
+              60
+            ]
+          ],
+          "dynamic_queries": [],
+          "missed": {
+            "d4": "missed_window"
+          }
+        },
+        "diff": {},
+        "native_ms": 2.394,
+        "are_ms_including_worker": 48.532,
+        "are_peak_rss_kib_linux": 24272
+      }
+    ],
+    "code_executed": [
+      "TimeManager",
+      "PriorityQueue"
+    ]
+  },
+  "envscaler": {
+    "revision": "7ab81e557c5992d62d4533e81bfec3d2ca0ae24b",
+    "code_license": "MIT",
+    "input": "5977bda0b941a9111b290cbf5ffd6d70678a36ddc499b8f153826fd22999337e",
+    "source_rows": 2550,
+    "scoped_rows": 50,
+    "refused": {},
+    "pending_review": 50,
+    "quarantined_functions": 644,
+    "canary_excluded": true,
+    "new_obligations": [],
+    "generation_executed": false,
+    "ingest_ms": 601.573,
+    "authored_ms": 304.788,
+    "projected_ms": 281.067,
+    "cases": [
+      {
+        "task_fingerprint": "11c31def37cc95d7ed84ad2f0024c0e5c2daa41cb35b11109d6a8791fce66df0",
+        "authored": {
+          "scenario": "a871c202b717c9783566712db72effc796035681a661f93c360b2e5f23d15f8b",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "d712f84a976ddb5e74b0534b7f85777a933b4f81d8b5cc8721ea1854da0149fd",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "d831112a1405ece14af3bc2f68be193de86b3a644c91640ae58e95c55518df96",
+        "authored": {
+          "scenario": "74de3f37f3a299c78cd159e66a191026aecab6027915338dafc15fead2e7febc",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "7303dcd129cb3d8b80fbeb21aea092128119fc765bb5e8c22ae952dcb158c752",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "1581900bbd2d8c5657955c17f5616494afd3ba33204c9013bbdf361913193b80",
+        "authored": {
+          "scenario": "3ed4860844b3f6115ec7bfee7fffd8e977f304a6a6e34108a6e1af3bf9d006f9",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "7cccf5d4163aee0848dbd8798f835561de025e0ec7db576c6826760df6386322",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "4de21efbc4292e3cd280e3d320599fc1a84a940423e691baa692a78fe7fde5b0",
+        "authored": {
+          "scenario": "b0c8f3e44d0e714c2f5a49e261b9feaee3fd9c68d31312081b0344a5ec4eb47f",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "8212aaeeaa5d2c4db30fb3dc429e762edd2aa1b6affae6eee687bfb5b428ce47",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "0ca7d7cc3a6a204b12a91bb7cb0227812084d0bac7796499f64ca6165e381e94",
+        "authored": {
+          "scenario": "3b31511550667aa0fca63e263be5ada8d45f1de49db4957b3ba118a93144d259",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "9faa5ecde93af37fd9c094417d4cb6ef7229812d0ca747ba319c90a98245fded",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "8d10cb1e24866a78268a72ea72c0c76289c5ce2637bd2a656e2ffe3e3b415301",
+        "authored": {
+          "scenario": "1aada5773dfc08530473d1f40d75a16e70b1f3f28852570b13562055375122f9",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "c32fc7c440f3e3e439eda01e10f9cad82b039677bf33facfddeecdcaaea59e9e",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "9adb5b9bad65e8df7013928eee152aa161c37addc28e361c7233f5d5bfac60a7",
+        "authored": {
+          "scenario": "a0081f675fc2100bedbe2379ce6212c709b518e9c62980bf66d63c1a6afd3af6",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "6eb8ea40caf75a3388b462f29649f3f4e77b6dbbaca7de2361a7f125e3a140bc",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "ec183f61a1a278ffe7bbfbbcbd2423910006b06efa6cf6cc059a4460ff588828",
+        "authored": {
+          "scenario": "b680702e8057ac15db974e69e088cb761aa3b614ffcf1a072158dedfac1f2d25",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "2046e7a40209a0dcb20d52c4e08a46c1ed4806be388c0cd2da1528d7b6dd283e",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "ec3c5b0c41acb480bcf8889d9a3021112d7f4b94bc21cda6efa25bf5a222e164",
+        "authored": {
+          "scenario": "76e89d5ea8221fbbfd2991527fbfef3e34b534926316e8bb044d61e6cbd1b495",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "0668834a22c154998f00cce323bdef56b10cd4230c9581570b0c4bb04e0cf322",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "18c8eb1877011719b22bacd4433afa6d178692c676591a0fa5524f4bcf45fb73",
+        "authored": {
+          "scenario": "4841b33939dd6737fdb9ed500e90e226aa598acdd5d2ac231c8c729ba7f67838",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "893a7ec96e1671d7def0da4b3f66ec12d5320e0500ce8ef0a0de0d7c75b1e17c",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "df2c8b816bae596daa65d3ac93e75421557b01c9dba014f3d3e909e72d90f270",
+        "authored": {
+          "scenario": "74a0e2d43efeb273a7870db350fd6a1b9f6bff4a53a52bd20151610e2a5c1a70",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "379f8264dfc9c4ee9e6509bd1f2290e53701b8c405852dd678f2acb906f88c2d",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "6072a211cf6d59076730a30f9b12dedf101af590f28940b35193e20d749a4fd7",
+        "authored": {
+          "scenario": "191e7a430a5d6c7fea78ee2ebde3a85c3196e23b8a78f3245fa4f1fd823c31dc",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "8627f961ec841c7e2ef8e74580ca10d331065fe5a13d4d9984e21b7c995c1155",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "a75a1864e4f05ce02c97f343a0dba00aab2553b8281c713251fd885bb9f961bb",
+        "authored": {
+          "scenario": "6732c69576999958c7773932c2f12d07b59dd9d9fbd084f5005fa795fbe1efd3",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "214b1c01033db33fb8c3825b959e6ffd9dca4787e0782c00a67eecafd9b4394b",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "fc9be86c90228f2d233cd1a000c89ca77a2b4224cbce76695dc69b14075e79bb",
+        "authored": {
+          "scenario": "2c18969360d10c54d163b7e7589a2a558f50302e834f0017f12b7cc32590922c",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "399fa7bf801f8cb2a4cfc2605092e59ff2c35a2e72d4cfec5ca6ad70972784fc",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "46e8fde48a0afa2ff2333869e0c0518819523937e88d8f67791a65cd410a8d12",
+        "authored": {
+          "scenario": "b2152a1d548aabec4f9e4c803135c38dde5d104af95a482ea4ea9147debc15a5",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "050ef1c65f0364bfcf8c9aa3ddc8379da34953446a3c8ed71876d7aaa074f81c",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "bb59cb30ce9d339a094258e819721d5d728981d1b20ac8890c55e0d1db90f05d",
+        "authored": {
+          "scenario": "43a6f470bc8531aa5b08a2dd47074ca39a98baef2057450e140d9c2d81f1581c",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "daf0da8ff6d9f587137aedb130efc01bbd00ec79378349127a5f8e8709fc5322",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "1f364660d206878f72ecf1381a02bf879bf047ee74be9a74d3ebecf8c45aef5d",
+        "authored": {
+          "scenario": "8bde5ea8329ed2145e6b4f39a40fa404058c48d996794bfde49b5736402d05f1",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "2491d1c632242e2564f643fc636182e443e5990c0494823b6023ffeeff5710bb",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "75eb0aafe5838016786d65b3ee1c2b43b3e2c4749e8d56e71c7aedd0ab93163f",
+        "authored": {
+          "scenario": "b2abdce64a5266095b7edf541fe8821e6f4c59347d425e8ab3eb09fd145c4618",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "581fbecf62ed84bbd92ad14373a9461a1186228ebcf4b0c3cf96020341ca2dfd",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "163866561f4a2d6008c8db359fb10b502fd6d99a7409cb5d1f3ca741187bbb3e",
+        "authored": {
+          "scenario": "d3738509a702d24c28465caaaa295f9bd8350cb0c9546c833574012fe0f822ae",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "5f8d6dcc14a671ebff5adbcfce383fb126a28cf66053a1f80e5d347b6b639816",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "692ba00d8cf8f5655d164c29ea2f1377e4cd13a929889e5dcaa503686cb9b576",
+        "authored": {
+          "scenario": "fffc3f0bc8d43d7ae6d17dbe160d3c0b1581e4ea8aed7a691b946e9d424cd812",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "f49fabaaa499135334e6832959421390928fc5e699841953ccf7b9d77b136778",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "25c1a953e214af83ee48c363a16fb26371c7b2925540abc0f6dc803f8f7d2bd6",
+        "authored": {
+          "scenario": "1aaa22c82e74f7a7ea18d1dbe8f577bb19138c64688299bfa4bd8d94c1c2ee5b",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "0cc75ba1ae65f1162b9aa216123348182c8b154d26c6b04e8845f9a26848f19b",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "ebb3c670b0654ced5bc7e8c2c5e85a11b798bb1f87fa900621a831fe1f182042",
+        "authored": {
+          "scenario": "320d986459ad05e34632acc3a5eaa9fdbd3696c00c855ac0d44a017491a4bac1",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "c16e86f598232a54d997d923b01094c896bdc56a4a86da23257c7a88a086f5d8",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "143fa6b86eafe490ee900f08820e838454004beb958353a712b327292b6eff0b",
+        "authored": {
+          "scenario": "dfa75850a01032175d9eb69f14b53d22e2b8bf44ef883bd678326aa6fa8abaec",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "1d5f5c3fd25f07da11c07df511c9f92708ee9f62bb0f8dd3170b8011c5d3a54a",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "7d7569af75942c8b852f567282ba3e78ae71c3c381a7d0c0c551a4cb83d54d4c",
+        "authored": {
+          "scenario": "5b6c65037315edff2fab0f939ddadbb386b1bb496a34312ad0a3faf5f0e5dcdf",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "1becbb2f149b14339a33e4b21c95a7064cd48e14682984391489b1d2b344c1c6",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "6e7c8a3aaac75a58b50384efd3d315500031c675f5c91bab7a860fa73e80b240",
+        "authored": {
+          "scenario": "8e39ba65529441bb004aff06d130f119d4ad46ec38cf79946c3dd1e485080a61",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "2fd60e9ae69c0424e2ec9df9b63fc556b00ce3bbc05ed6a23a56482522238228",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "f773c10028c2d3cc37dc999de42285a90fc0dfa2d06a3a45abb7fd488060ae17",
+        "authored": {
+          "scenario": "be253d7de60b6352ca161139d9fc76ae9ce5f420ef1786de2bce040e79d931e9",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "2f02d0fc6489a4835dfa8386f1b41809ef91806e7a65edc94c1002da397018ce",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "88e583d624f3a74b8e08dd9ae82df18550f38776e77472ccae0a377706787e69",
+        "authored": {
+          "scenario": "779a8bbc515606cfb2f4fe14735147b50f38ee9038ea893ad2867ca6b0bb1c3e",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "b33496de4ff7aa63cb9b59f0e0ccb94689f53390d64abe912ba7f24fe0d21a13",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "5053b6f96d64de3d962ee5c481a954005b942834247014563270592962fcc18e",
+        "authored": {
+          "scenario": "279417b7486331b0f189262438c37d1116edab059342d688542f0778b2c57491",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "e9eec749f027c2bbdb823d10670ef031257d08a2e511a1b33943d8aea1859d62",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "fb0d3bfed32d56cd930828213de5c5d80990b6da2ac7bac0540049ef700a6e30",
+        "authored": {
+          "scenario": "2ab74e1794eefa898987af23c2fc5ebbcb4ea951106544014deaf70eee502a3b",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "762475ec34a98de69d0d683f95c9d017bf217bb3dce3f30e60fc0fdfa093a6b6",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "0e35b1ace734b6f2189ceae979aec5e44476527547a480f6539d4a7ed039c1d6",
+        "authored": {
+          "scenario": "3a50fa9dafaff065e36451391a780ae67ba34fe428166a159901310097f7009a",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "1fcdb6b3607095a26ebcd439cba2671fc9fdf4b213a068c00dce1258d49a447e",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "8c7baf93dca47e55e4c02f69473ab259dce43335076827ce8fb9059fdf43609d",
+        "authored": {
+          "scenario": "d496214b46b441716919729d79f2f3241587a3cafc279faafd4109314a880ec5",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "29a26ba777a899c3c0367103b143d8e4e518034cde82af74814b09da6b31e237",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "8e7990646c21a654d9b3f8b856d6bf2bd5f64946af7bdb4977402a85caa39846",
+        "authored": {
+          "scenario": "306e0b7a49035cf2dbd23ed10ccb664eb440f26d1b3a360efd4940bfcf27c24d",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "c29b1a4a24d0b0b612b43e3f9928271a3b98245eaca76b550d821d4ee19a4bf0",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "4cd7d3b57daecee032b06ae5920cac1ed5caaec0da1fd198356a69d77d2a794a",
+        "authored": {
+          "scenario": "49527af7e43d70be1f4879dd40c086f806ec34f1676cb2a963b2174f054fe307",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "1995815df5c42a669b19947442b59941469eba64344375e6f4caa4c4abc599f4",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "979b82747a0373d54feccc6a6b3d950eb46aa6d9aab7c7f97387070488c03361",
+        "authored": {
+          "scenario": "6894741e6c09bbfc263ab10013b687a0acb55a173fda47241abec9b95ad73e3e",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "02dc90e6da8e2e991063764847a5ad6ab75b498054403a979030b70a2fbcc427",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "002970656b5f49d92f97a62ef61731c865d7d346ea65f8887a1184e4f7aed446",
+        "authored": {
+          "scenario": "82b9229522bc32df3f01aa2a56c468ec85cbc0984ac7b587aad1abf2d7f7e2c0",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "1663d561028a03389d8313a74aba6ed7e941db560c52eed246eb1ec27f872344",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "c4dc6dbe2b6e66a62bd0e307f266309311551c21a032fae124292f14ee8dc9ca",
+        "authored": {
+          "scenario": "f30c0fa4b3ea31b22d67a22c3611ae1b57389d5778738792671886a50ac79b28",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "de7b7561f8421e7cdba656ff347ffdfbcc4e5d3763b9be77f936aee502dc808d",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "3c9459c0cd154a493f16770042823595bcb8afe58bf73a321feb30280a306ca0",
+        "authored": {
+          "scenario": "ef612c7fca3a65d7166c28b4fbe727c6c3a342352743df84ea66c8f6ea1fb906",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "266c4e517b147b8b4959276372516282133ebb263476d58b902acda8509c2240",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "4ea4d1368025f9e7df14be8c99512ee3a9e261feb5388075ae164d679277855f",
+        "authored": {
+          "scenario": "4d561147e976678051ffb6d30ccc0167ba1047f8c5060fe92f747bde18c2ba8e",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "5e4f1e5f8230dd46049bae88291b8eace2b8d218d3ac529f990c0ef0194a5478",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "ebcef28c3f447e6cfdaf3696fbff6be2c0fdd80f0696ce20475ca89d86e3943e",
+        "authored": {
+          "scenario": "ca50c2e542869c5398db7b2c47f42d04bd28fcf6cb031b907bc6cc93432ba54e",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "1c60a8f6b1df10e14d85fdaf5f11700ccf8bc6b734c465c772969b38bcd0be89",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "16a84063c06d808303478295d13761ff36004b9b628d800c8b5a2a3f998734ac",
+        "authored": {
+          "scenario": "51f666b7b46bd49913e5cb4bcb57bfd8ac15256e07e62949799b206ddfb39f46",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "107764c924ed8a3bc9339be4dacd69fb827a51f6bc8f481e3dee76614d90d36b",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "8d7ff94b5877741d48b3ec00eeeddf0ff6b53d289b66f904ad6f246ca39b55af",
+        "authored": {
+          "scenario": "32bb6adb95212987ac89d786c7129ceaeeeccca27f33afa9a6197397d851b25c",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "a26c6be30dd6228b6014b66e6bfe816e2edfd73bc6e9cee6a7be8dffc6139ba5",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "05d5801d85650b83d0e8832c9456f96651a110109f5cc531d53bd29c310d2e54",
+        "authored": {
+          "scenario": "1f8e79c20b87add97186e3ea7f6f78a728cec40fd5a00cd9af26580d8236087b",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "13550ecf7c5eda1924da0564b29d69f5042d33e9430d0be272e6c7185f929083",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "d2862c8628bbefc31fb699aabf7f7a2bd3bb60732fbe2f7e38ee9d067b983450",
+        "authored": {
+          "scenario": "1ee3ae3aaa3b4b2f8719c12809895328645645773be5c2104b010fa58b25c1ee",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "77908a762eb1670c90aa5af887b6f3c1eb44f60c9f9effe45b18768b055911a9",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "76fc1a9d8bc941b387c3a1c9650a3c384843db68d59c77e42d0a112dfaf1a63c",
+        "authored": {
+          "scenario": "38cbe3bd16230210e3adfc71d791825fd051ecaa26691332bd9a939840aff8d0",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "20aefe978b406ea4a47295e14683466cbb8ef49fd506b8764579ab67a9812ae7",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "b295291111fedf496897d7030937d8d8860646a6150fffea1ec07c6103a4dcf8",
+        "authored": {
+          "scenario": "29ce1ae8074258858ab124755a281e4ebd55658c6b4a0f9f83e593421404e263",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "e74d682306ee889fd05bd8f1d1f11d4b0b3f5a70fdc8ba92a7f5594e940758fb",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "2617eac060dd0c6ed7d7c9817e8497df2f0a2ed9cd41fea2e0c92272e0fe13bc",
+        "authored": {
+          "scenario": "24e9f80f6b054cd2677601eb8e6b2f7b9b8370ef6050cff4ffdd34236ca28c37",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "8bff94614b0755e125da751eb4bb96c30b01a1f82d753b68e37a57524b08cc88",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "e9e4cfbb9e1e301d9f976f55dd74a197141b41d8b83319beeee25c631d6430b0",
+        "authored": {
+          "scenario": "cc186e9fe2365e3795992006420444ede6e58f289f2ee57a7930c00ffbbe3576",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "0d5a2db8569ddd6786affe88fcc4f54a042b5382401abf0dc6fbc882605f9cb3",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "370d43c3eaaf27084289aab6cf0a7152bdbb00e8693e0c8c9ad60cea752765b2",
+        "authored": {
+          "scenario": "8da42d864ea18c2646249de763cc5181b4e2ae36248dfaa776ffedf335a14829",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "fe033c75fe64d58db075395c4e7c6df65999f170ecc7d18b310d81a9bfb2b009",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "1734cb7131e0c30ceb6f7f00b4505c28f720ef316ef281511e3c133165f78484",
+        "authored": {
+          "scenario": "026a4850ca120899e64750b523b61d5bdbd5d39f37cdc82556838f4cd9114765",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "ffe285ec4d1b39da6c29b57530e1ddce0e625ae1fafeea2046e5c7b3584e22b2",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      },
+      {
+        "task_fingerprint": "fc4e5432549c2767848443152b6bbe85916a698243a755996d788a5a3c6b7778",
+        "authored": {
+          "scenario": "923d9402df2c206406e3bb0c9cb1c0fd6ccc4894e4775ae46013fe93e5bd7bd3",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "projected": {
+          "scenario": "a0d03491d0c0830cc0b6dbc109c8dd758763a54f3e7b3231b933b8b40f08f6c3",
+          "generated": 8,
+          "validated": 8,
+          "obligations": [
+            [
+              "事实建立",
+              [
+                "total"
+              ]
+            ],
+            [
+              "增量更新",
+              [
+                "total"
+              ]
+            ]
+          ]
+        },
+        "different_metrics": []
+      }
+    ]
+  },
+  "process_peak_rss_kib_linux": 268488
+}

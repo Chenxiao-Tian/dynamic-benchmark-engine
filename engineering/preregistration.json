@@ -1,0 +1,17 @@
+{
+  "protocol":"2.0-dev-1",
+  "registered_before":"first v2 comparison",
+  "population":"public deterministic synthetic fixtures, no hidden holdout or independent product samples",
+  "development_seeds":[0,7,17,31],
+  "families":["dinner","meeting","document","expense","preference","authorization","conflict","cross_app","freshness","receipt"],
+  "primary_pair":["fixed","dynamic"],
+  "diagnostic_arms":["static","coverage"],
+  "maximum_queries_per_adapter_per_stream":6,
+  "selection":"static final snapshot only, fixed schedule chronological, dynamic chronological including fixed, coverage greedy new combinations with trigger priority. Report actual spend. No duplicate padding.",
+  "control":"rule",
+  "mutations":"all single-switch faults registered in examples/sut/baselines.py",
+  "hit":"Same approved packet, rule passes, one mutation changes the answer and fails with no runtime error.",
+  "gate":"All E01 and E02 identity, timing, proof and denominator checks must pass. At least 20 mutants exercised. No claim of advantage from this public development set.",
+  "future_holdout":"Before external superiority claim, require disjoint families, matched costs, lower bound of paired 95% family bootstrap > 0, no authorization errors, no increased false rejection, independent review. No access in this delivery.",
+  "bootstrap":{"seed":1861,"draws":2000,"unit":"scenario family"}
+}

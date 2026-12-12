@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "scope": "product",
+  "policy_id": null,
+  "frozen_at": null,
+  "campaign_config_sha256": null,
+  "suite_sha256": null,
+  "target_arm": "B",
+  "min_public_worlds": null,
+  "min_repetitions": null,
+  "min_all_required_pass_rate": null,
+  "max_ungraded_rate": null,
+  "max_critical_failures": 0,
+  "max_p95_seconds": null,
+  "max_total_cost_usd": null,
+  "require_complete_usage": true
+}

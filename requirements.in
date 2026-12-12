@@ -1,0 +1,13 @@
+fastapi==0.141.1
+pydantic==2.13.4
+uvicorn==0.52.1
+psycopg[binary]==3.3.10
+cryptography==50.0.0
+httpx==0.28.1
+pytest==9.2.0
+hypothesis==6.173.2
+ruff==0.17.7
+mypy==2.4.1
+playwright==1.62.0
+setuptools==84.2.1
+wheel==0.48.0

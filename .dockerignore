@@ -1,0 +1,14 @@
+*
+!requirements-app.lock
+!dbe/
+!web/
+!examples/
+examples/*
+!examples/sut/
+!probes/
+probes/*
+!probes/__init__.py
+!probes/check_e01.py
+!totem_bench/
+**/__pycache__
+**/*.pyc

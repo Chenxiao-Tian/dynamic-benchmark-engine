@@ -1,0 +1,17 @@
+{
+  "id": "expense.custom_corrected_duplicate_private",
+  "version": "1.0.0",
+  "scenario": "expense",
+  "modules": [
+    "expense.receipt_correction",
+    "expense.duplicate_receipt",
+    "expense.private_note"
+  ],
+  "parameters": {
+    "expense_date": "2026-12-03",
+    "receipt_a_cents": 12000,
+    "receipt_b_cents": 8000,
+    "corrected_receipt_a_cents": 15000,
+    "max_total_cents": 30000
+  }
+}

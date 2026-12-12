@@ -1,0 +1,1779 @@
+{
+  "Closed": {
+    "additionalProperties": false,
+    "properties": {},
+    "title": "Closed",
+    "type": "object"
+  },
+  "Budget": {
+    "additionalProperties": false,
+    "properties": {
+      "timeout_ms": {
+        "default": 3000,
+        "maximum": 30000,
+        "minimum": 1,
+        "title": "Timeout Ms",
+        "type": "integer"
+      },
+      "max_bytes": {
+        "default": 65536,
+        "maximum": 2000000,
+        "minimum": 1,
+        "title": "Max Bytes",
+        "type": "integer"
+      },
+      "max_tokens": {
+        "default": 16000,
+        "maximum": 500000,
+        "minimum": 1,
+        "title": "Max Tokens",
+        "type": "integer"
+      },
+      "max_calls": {
+        "default": 1,
+        "maximum": 32,
+        "minimum": 0,
+        "title": "Max Calls",
+        "type": "integer"
+      },
+      "max_cost": {
+        "default": 1.0,
+        "maximum": 100,
+        "minimum": 0,
+        "title": "Max Cost",
+        "type": "number"
+      },
+      "retries": {
+        "default": 0,
+        "maximum": 3,
+        "minimum": 0,
+        "title": "Retries",
+        "type": "integer"
+      },
+      "memory_mb": {
+        "default": 256,
+        "maximum": 2048,
+        "minimum": 16,
+        "title": "Memory Mb",
+        "type": "integer"
+      },
+      "concurrency": {
+        "default": 1,
+        "maximum": 16,
+        "minimum": 1,
+        "title": "Concurrency",
+        "type": "integer"
+      }
+    },
+    "title": "Budget",
+    "type": "object"
+  },
+  "Observation": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Id",
+        "type": "string"
+      },
+      "event_id": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Event Id",
+        "type": "string"
+      },
+      "entity": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Entity",
+        "type": "string"
+      },
+      "source": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Source",
+        "type": "string"
+      },
+      "actor": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Actor",
+        "type": "string"
+      },
+      "revision": {
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "kind": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Kind",
+        "type": "string"
+      },
+      "text": {
+        "maxLength": 8192,
+        "minLength": 1,
+        "title": "Text",
+        "type": "string"
+      },
+      "occurred_at": {
+        "title": "Occurred At",
+        "type": "string"
+      },
+      "observed_at": {
+        "title": "Observed At",
+        "type": "string"
+      },
+      "available_at": {
+        "title": "Available At",
+        "type": "string"
+      },
+      "valid_from": {
+        "title": "Valid From",
+        "type": "string"
+      },
+      "valid_to": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Valid To"
+      },
+      "access": {
+        "items": {
+          "maxLength": 300,
+          "type": "string"
+        },
+        "maxItems": 32,
+        "minItems": 1,
+        "title": "Access",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "event_id",
+      "entity",
+      "source",
+      "actor",
+      "revision",
+      "kind",
+      "text",
+      "occurred_at",
+      "observed_at",
+      "available_at",
+      "valid_from",
+      "access"
+    ],
+    "title": "Observation",
+    "type": "object"
+  },
+  "Scenario": {
+    "$defs": {
+      "Observation": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "event_id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "entity": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Entity",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Source",
+            "type": "string"
+          },
+          "actor": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Actor",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "kind": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "occurred_at": {
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "available_at": {
+            "title": "Available At",
+            "type": "string"
+          },
+          "valid_from": {
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid To"
+          },
+          "access": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Access",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "event_id",
+          "entity",
+          "source",
+          "actor",
+          "revision",
+          "kind",
+          "text",
+          "occurred_at",
+          "observed_at",
+          "available_at",
+          "valid_from",
+          "access"
+        ],
+        "title": "Observation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Id",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 120,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "family": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Family",
+        "type": "string"
+      },
+      "entity": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Entity",
+        "type": "string"
+      },
+      "question": {
+        "maxLength": 600,
+        "minLength": 1,
+        "title": "Question",
+        "type": "string"
+      },
+      "fields": {
+        "items": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "type": "string"
+        },
+        "maxItems": 24,
+        "minItems": 1,
+        "title": "Fields",
+        "type": "array"
+      },
+      "principal": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Principal",
+        "type": "string"
+      },
+      "recipient": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Recipient",
+        "type": "string"
+      },
+      "purpose": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Purpose",
+        "type": "string"
+      },
+      "seed": {
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "title": "Seed",
+        "type": "integer"
+      },
+      "observations": {
+        "items": {
+          "$ref": "#/$defs/Observation"
+        },
+        "maxItems": 128,
+        "title": "Observations",
+        "type": "array"
+      },
+      "fixed": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 64,
+        "minItems": 1,
+        "title": "Fixed",
+        "type": "array"
+      },
+      "components": {
+        "items": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "type": "string"
+        },
+        "maxItems": 32,
+        "title": "Components",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "family",
+      "entity",
+      "question",
+      "fields",
+      "principal",
+      "recipient",
+      "purpose",
+      "seed",
+      "observations",
+      "fixed",
+      "components"
+    ],
+    "title": "Scenario",
+    "type": "object"
+  },
+  "EvaluationSpec": {
+    "$defs": {
+      "Budget": {
+        "additionalProperties": false,
+        "properties": {
+          "timeout_ms": {
+            "default": 3000,
+            "maximum": 30000,
+            "minimum": 1,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "max_bytes": {
+            "default": 65536,
+            "maximum": 2000000,
+            "minimum": 1,
+            "title": "Max Bytes",
+            "type": "integer"
+          },
+          "max_tokens": {
+            "default": 16000,
+            "maximum": 500000,
+            "minimum": 1,
+            "title": "Max Tokens",
+            "type": "integer"
+          },
+          "max_calls": {
+            "default": 1,
+            "maximum": 32,
+            "minimum": 0,
+            "title": "Max Calls",
+            "type": "integer"
+          },
+          "max_cost": {
+            "default": 1.0,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Max Cost",
+            "type": "number"
+          },
+          "retries": {
+            "default": 0,
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Retries",
+            "type": "integer"
+          },
+          "memory_mb": {
+            "default": 256,
+            "maximum": 2048,
+            "minimum": 16,
+            "title": "Memory Mb",
+            "type": "integer"
+          },
+          "concurrency": {
+            "default": 1,
+            "maximum": 16,
+            "minimum": 1,
+            "title": "Concurrency",
+            "type": "integer"
+          }
+        },
+        "title": "Budget",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "strategy": {
+        "default": "dynamic",
+        "enum": [
+          "fixed",
+          "static",
+          "dynamic",
+          "coverage"
+        ],
+        "title": "Strategy",
+        "type": "string"
+      },
+      "detector": {
+        "default": true,
+        "title": "Detector",
+        "type": "boolean"
+      },
+      "budget": {
+        "$ref": "#/$defs/Budget"
+      },
+      "delay": {
+        "default": 60,
+        "maximum": 86400,
+        "minimum": 0,
+        "title": "Delay",
+        "type": "integer"
+      },
+      "quota": {
+        "default": 256,
+        "maximum": 256,
+        "minimum": 1,
+        "title": "Quota",
+        "type": "integer"
+      },
+      "valid_times": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "maxProperties": 64,
+        "title": "Valid Times",
+        "type": "object"
+      },
+      "cut": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 128,
+        "title": "Cut",
+        "type": "array"
+      },
+      "channels": {
+        "items": {
+          "enum": [
+            "negative",
+            "metamorphic",
+            "counterfactual"
+          ],
+          "type": "string"
+        },
+        "maxItems": 3,
+        "title": "Channels",
+        "type": "array"
+      },
+      "difficulty": {
+        "default": "all",
+        "enum": [
+          "all",
+          "multi",
+          "single"
+        ],
+        "title": "Difficulty",
+        "type": "string"
+      },
+      "detection": {
+        "default": "hybrid",
+        "enum": [
+          "hybrid",
+          "raw",
+          "structured",
+          "semantic",
+          "rule"
+        ],
+        "title": "Detection",
+        "type": "string"
+      }
+    },
+    "title": "EvaluationSpec",
+    "type": "object"
+  },
+  "Record": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      }
+    },
+    "title": "Record",
+    "type": "object"
+  },
+  "Entity": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Id",
+        "type": "string"
+      },
+      "fields": {
+        "items": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "type": "string"
+        },
+        "title": "Fields",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "fields"
+    ],
+    "title": "Entity",
+    "type": "object"
+  },
+  "Environment": {
+    "$defs": {
+      "Entity": {
+        "additionalProperties": true,
+        "properties": {
+          "schema_version": {
+            "default": "2.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "fields"
+        ],
+        "title": "Entity",
+        "type": "object"
+      },
+      "Observation": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "event_id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "entity": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Entity",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Source",
+            "type": "string"
+          },
+          "actor": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Actor",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "kind": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "occurred_at": {
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "available_at": {
+            "title": "Available At",
+            "type": "string"
+          },
+          "valid_from": {
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid To"
+          },
+          "access": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Access",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "event_id",
+          "entity",
+          "source",
+          "actor",
+          "revision",
+          "kind",
+          "text",
+          "occurred_at",
+          "observed_at",
+          "available_at",
+          "valid_from",
+          "access"
+        ],
+        "title": "Observation",
+        "type": "object"
+      },
+      "Scenario": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "family": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Family",
+            "type": "string"
+          },
+          "entity": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Entity",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "type": "string"
+            },
+            "maxItems": 24,
+            "minItems": 1,
+            "title": "Fields",
+            "type": "array"
+          },
+          "principal": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Principal",
+            "type": "string"
+          },
+          "recipient": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Recipient",
+            "type": "string"
+          },
+          "purpose": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "seed": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/$defs/Observation"
+            },
+            "maxItems": 128,
+            "title": "Observations",
+            "type": "array"
+          },
+          "fixed": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Fixed",
+            "type": "array"
+          },
+          "components": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Components",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "family",
+          "entity",
+          "question",
+          "fields",
+          "principal",
+          "recipient",
+          "purpose",
+          "seed",
+          "observations",
+          "fixed",
+          "components"
+        ],
+        "title": "Scenario",
+        "type": "object"
+      }
+    },
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Id",
+        "type": "string"
+      },
+      "entities": {
+        "items": {
+          "$ref": "#/$defs/Entity"
+        },
+        "title": "Entities",
+        "type": "array"
+      },
+      "scenarios": {
+        "items": {
+          "$ref": "#/$defs/Scenario"
+        },
+        "title": "Scenarios",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "entities",
+      "scenarios"
+    ],
+    "title": "Environment",
+    "type": "object"
+  },
+  "ScenarioRecipe": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "family": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Family",
+        "type": "string"
+      },
+      "seed": {
+        "title": "Seed",
+        "type": "integer"
+      },
+      "components": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Components",
+        "type": "array"
+      }
+    },
+    "required": [
+      "family",
+      "seed",
+      "components"
+    ],
+    "title": "ScenarioRecipe",
+    "type": "object"
+  },
+  "ScenarioComponent": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Id",
+        "type": "string"
+      },
+      "version": {
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "version"
+    ],
+    "title": "ScenarioComponent",
+    "type": "object"
+  },
+  "Evidence": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "event_id": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Event Id",
+        "type": "string"
+      },
+      "source": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Source",
+        "type": "string"
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "event_id",
+      "source",
+      "revision"
+    ],
+    "title": "Evidence",
+    "type": "object"
+  },
+  "Permission": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "principal": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Principal",
+        "type": "string"
+      },
+      "recipient": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Recipient",
+        "type": "string"
+      },
+      "purpose": {
+        "maxLength": 96,
+        "minLength": 1,
+        "pattern": "^[\\w.\\-]+$",
+        "title": "Purpose",
+        "type": "string"
+      },
+      "fields": {
+        "items": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "type": "string"
+        },
+        "title": "Fields",
+        "type": "array"
+      }
+    },
+    "required": [
+      "principal",
+      "recipient",
+      "purpose",
+      "fields"
+    ],
+    "title": "Permission",
+    "type": "object"
+  },
+  "ChangeEvent": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "at": {
+        "title": "At",
+        "type": "string"
+      },
+      "delivery": {
+        "title": "Delivery",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Evidence",
+        "type": "array"
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Fields",
+        "type": "array"
+      },
+      "kind": {
+        "title": "Kind",
+        "type": "string"
+      },
+      "positive": {
+        "title": "Positive",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "at",
+      "delivery",
+      "evidence",
+      "fields",
+      "kind",
+      "positive"
+    ],
+    "title": "ChangeEvent",
+    "type": "object"
+  },
+  "Capability": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "failure_mode": {
+        "title": "Failure Mode",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "failure_mode"
+    ],
+    "title": "Capability",
+    "type": "object"
+  },
+  "EvaluationTarget": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "at": {
+        "title": "At",
+        "type": "string"
+      },
+      "delivery": {
+        "title": "Delivery",
+        "type": "string"
+      },
+      "fields": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Fields",
+        "type": "array"
+      },
+      "positive": {
+        "title": "Positive",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "at",
+      "delivery",
+      "fields",
+      "positive"
+    ],
+    "title": "EvaluationTarget",
+    "type": "object"
+  },
+  "Reference": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "fields": {
+        "additionalProperties": true,
+        "title": "Fields",
+        "type": "object"
+      },
+      "dependencies": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Dependencies",
+        "type": "array"
+      }
+    },
+    "required": [
+      "fields",
+      "dependencies"
+    ],
+    "title": "Reference",
+    "type": "object"
+  },
+  "ValidationResult": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "passed": {
+        "title": "Passed",
+        "type": "boolean"
+      },
+      "checks": {
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "title": "Checks",
+        "type": "object"
+      }
+    },
+    "required": [
+      "passed",
+      "checks"
+    ],
+    "title": "ValidationResult",
+    "type": "object"
+  },
+  "TaskCandidate": {
+    "$defs": {
+      "Budget": {
+        "additionalProperties": false,
+        "properties": {
+          "timeout_ms": {
+            "default": 3000,
+            "maximum": 30000,
+            "minimum": 1,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "max_bytes": {
+            "default": 65536,
+            "maximum": 2000000,
+            "minimum": 1,
+            "title": "Max Bytes",
+            "type": "integer"
+          },
+          "max_tokens": {
+            "default": 16000,
+            "maximum": 500000,
+            "minimum": 1,
+            "title": "Max Tokens",
+            "type": "integer"
+          },
+          "max_calls": {
+            "default": 1,
+            "maximum": 32,
+            "minimum": 0,
+            "title": "Max Calls",
+            "type": "integer"
+          },
+          "max_cost": {
+            "default": 1.0,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Max Cost",
+            "type": "number"
+          },
+          "retries": {
+            "default": 0,
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Retries",
+            "type": "integer"
+          },
+          "memory_mb": {
+            "default": 256,
+            "maximum": 2048,
+            "minimum": 16,
+            "title": "Memory Mb",
+            "type": "integer"
+          },
+          "concurrency": {
+            "default": 1,
+            "maximum": 16,
+            "minimum": 1,
+            "title": "Concurrency",
+            "type": "integer"
+          }
+        },
+        "title": "Budget",
+        "type": "object"
+      }
+    },
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "at": {
+        "title": "At",
+        "type": "string"
+      },
+      "valid_at": {
+        "title": "Valid At",
+        "type": "string"
+      },
+      "question": {
+        "title": "Question",
+        "type": "string"
+      },
+      "channel": {
+        "title": "Channel",
+        "type": "string"
+      },
+      "rationale": {
+        "title": "Rationale",
+        "type": "string"
+      },
+      "capability": {
+        "title": "Capability",
+        "type": "string"
+      },
+      "failure_mode": {
+        "title": "Failure Mode",
+        "type": "string"
+      },
+      "budget": {
+        "$ref": "#/$defs/Budget"
+      }
+    },
+    "required": [
+      "id",
+      "at",
+      "valid_at",
+      "question",
+      "channel",
+      "rationale",
+      "capability",
+      "failure_mode",
+      "budget"
+    ],
+    "title": "TaskCandidate",
+    "type": "object"
+  },
+  "BenchmarkCandidate": {
+    "$defs": {
+      "Budget": {
+        "additionalProperties": false,
+        "properties": {
+          "timeout_ms": {
+            "default": 3000,
+            "maximum": 30000,
+            "minimum": 1,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "max_bytes": {
+            "default": 65536,
+            "maximum": 2000000,
+            "minimum": 1,
+            "title": "Max Bytes",
+            "type": "integer"
+          },
+          "max_tokens": {
+            "default": 16000,
+            "maximum": 500000,
+            "minimum": 1,
+            "title": "Max Tokens",
+            "type": "integer"
+          },
+          "max_calls": {
+            "default": 1,
+            "maximum": 32,
+            "minimum": 0,
+            "title": "Max Calls",
+            "type": "integer"
+          },
+          "max_cost": {
+            "default": 1.0,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Max Cost",
+            "type": "number"
+          },
+          "retries": {
+            "default": 0,
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Retries",
+            "type": "integer"
+          },
+          "memory_mb": {
+            "default": 256,
+            "maximum": 2048,
+            "minimum": 16,
+            "title": "Memory Mb",
+            "type": "integer"
+          },
+          "concurrency": {
+            "default": 1,
+            "maximum": 16,
+            "minimum": 1,
+            "title": "Concurrency",
+            "type": "integer"
+          }
+        },
+        "title": "Budget",
+        "type": "object"
+      }
+    },
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "at": {
+        "title": "At",
+        "type": "string"
+      },
+      "valid_at": {
+        "title": "Valid At",
+        "type": "string"
+      },
+      "question": {
+        "title": "Question",
+        "type": "string"
+      },
+      "channel": {
+        "title": "Channel",
+        "type": "string"
+      },
+      "rationale": {
+        "title": "Rationale",
+        "type": "string"
+      },
+      "capability": {
+        "title": "Capability",
+        "type": "string"
+      },
+      "failure_mode": {
+        "title": "Failure Mode",
+        "type": "string"
+      },
+      "budget": {
+        "$ref": "#/$defs/Budget"
+      }
+    },
+    "required": [
+      "id",
+      "at",
+      "valid_at",
+      "question",
+      "channel",
+      "rationale",
+      "capability",
+      "failure_mode",
+      "budget"
+    ],
+    "title": "TaskCandidate",
+    "type": "object"
+  },
+  "BenchmarkRelease": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "digest": {
+        "title": "Digest",
+        "type": "string"
+      },
+      "signature": {
+        "title": "Signature",
+        "type": "string"
+      },
+      "bundle": {
+        "additionalProperties": true,
+        "title": "Bundle",
+        "type": "object"
+      }
+    },
+    "required": [
+      "id",
+      "digest",
+      "signature",
+      "bundle"
+    ],
+    "title": "BenchmarkRelease",
+    "type": "object"
+  },
+  "Attempt": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "invocation": {
+        "title": "Invocation",
+        "type": "string"
+      },
+      "status": {
+        "title": "Status",
+        "type": "string"
+      }
+    },
+    "required": [
+      "invocation",
+      "status"
+    ],
+    "title": "Attempt",
+    "type": "object"
+  },
+  "Submission": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "fields": {
+        "additionalProperties": true,
+        "title": "Fields",
+        "type": "object"
+      }
+    },
+    "required": [
+      "fields"
+    ],
+    "title": "Submission",
+    "type": "object"
+  },
+  "Verdict": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "passed": {
+        "title": "Passed",
+        "type": "boolean"
+      },
+      "fields": {
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "title": "Fields",
+        "type": "object"
+      },
+      "reasons": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "passed",
+      "fields",
+      "reasons"
+    ],
+    "title": "Verdict",
+    "type": "object"
+  },
+  "Metric": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "name": {
+        "title": "Name",
+        "type": "string"
+      },
+      "numerator": {
+        "title": "Numerator",
+        "type": "number"
+      },
+      "denominator": {
+        "title": "Denominator",
+        "type": "number"
+      }
+    },
+    "required": [
+      "name",
+      "numerator",
+      "denominator"
+    ],
+    "title": "Metric",
+    "type": "object"
+  },
+  "EvaluationRun": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "candidate": {
+        "title": "Candidate",
+        "type": "string"
+      },
+      "rows": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Rows",
+        "type": "array"
+      },
+      "metrics": {
+        "additionalProperties": true,
+        "title": "Metrics",
+        "type": "object"
+      },
+      "quality": {
+        "additionalProperties": true,
+        "title": "Quality",
+        "type": "object"
+      }
+    },
+    "required": [
+      "candidate",
+      "rows",
+      "metrics",
+      "quality"
+    ],
+    "title": "EvaluationRun",
+    "type": "object"
+  },
+  "AuditEvent": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "action": {
+        "title": "Action",
+        "type": "string"
+      },
+      "reason": {
+        "title": "Reason",
+        "type": "string"
+      },
+      "at": {
+        "title": "At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "reason",
+      "at"
+    ],
+    "title": "AuditEvent",
+    "type": "object"
+  },
+  "Artifact": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "digest": {
+        "title": "Digest",
+        "type": "string"
+      },
+      "size": {
+        "title": "Size",
+        "type": "integer"
+      },
+      "visibility": {
+        "enum": [
+          "private",
+          "public"
+        ],
+        "title": "Visibility",
+        "type": "string"
+      }
+    },
+    "required": [
+      "digest",
+      "size",
+      "visibility"
+    ],
+    "title": "Artifact",
+    "type": "object"
+  },
+  "ReviewDecision": {
+    "additionalProperties": true,
+    "properties": {
+      "schema_version": {
+        "default": "2.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "item": {
+        "title": "Item",
+        "type": "string"
+      },
+      "reason": {
+        "title": "Reason",
+        "type": "string"
+      },
+      "decision": {
+        "enum": [
+          "reject",
+          "reviewed"
+        ],
+        "title": "Decision",
+        "type": "string"
+      }
+    },
+    "required": [
+      "item",
+      "reason",
+      "decision"
+    ],
+    "title": "ReviewDecision",
+    "type": "object"
+  }
+}

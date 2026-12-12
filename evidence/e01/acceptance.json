@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "arms": [
+    {
+      "arm": "A",
+      "targets": 1,
+      "generated": 1,
+      "validated": 1,
+      "published": 1,
+      "executed": 1,
+      "scored": 1,
+      "coverage": 1.0,
+      "later": [
+        "C",
+        "C",
+        "C"
+      ],
+      "calls": 7,
+      "loss": null,
+      "passed": true
+    },
+    {
+      "arm": "B",
+      "targets": 0,
+      "generated": 0,
+      "validated": 0,
+      "published": 0,
+      "executed": 0,
+      "scored": 0,
+      "coverage": null,
+      "later": [
+        "B",
+        "B",
+        "B"
+      ],
+      "calls": 6,
+      "loss": null,
+      "passed": true
+    },
+    {
+      "arm": "C",
+      "targets": 0,
+      "generated": 0,
+      "validated": 0,
+      "published": 0,
+      "executed": 0,
+      "scored": 0,
+      "coverage": null,
+      "later": [
+        "B",
+        "B",
+        "B"
+      ],
+      "calls": 6,
+      "loss": null,
+      "passed": true
+    },
+    {
+      "arm": "D",
+      "targets": 1,
+      "generated": 0,
+      "validated": 0,
+      "published": 0,
+      "executed": 0,
+      "scored": 0,
+      "coverage": 0.0,
+      "later": [
+        "C",
+        "C",
+        "C"
+      ],
+      "calls": 6,
+      "loss": "emitter_cut",
+      "passed": true
+    }
+  ],
+  "transient": {
+    "passed": true,
+    "fixed_passed": 6,
+    "fixed_total": 6,
+    "dynamic_passed": 6,
+    "dynamic_total": 7,
+    "at": "2026-12-08T09:23:00+08:00",
+    "expected": "C",
+    "actual": "B",
+    "expected_proof": "e3",
+    "actual_proof": "e2",
+    "restored": [
+      "2026-12-12T18:00:00+08:00",
+      "e2",
+      "B",
+      "e4"
+    ],
+    "prefix_equal": true,
+    "late_dispatch_missed": true,
+    "failure_reasons": [
+      "location:value",
+      "location:evidence"
+    ]
+  },
+  "linked": 25,
+  "adapter": "http",
+  "receipt_source": "independent loopback HTTP service + examiner join",
+  "synthetic": true,
+  "service_receipts": 25
+}

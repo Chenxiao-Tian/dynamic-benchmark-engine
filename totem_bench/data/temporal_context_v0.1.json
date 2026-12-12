@@ -1,0 +1,3857 @@
+{
+  "authorship": "independently_authored_public_simulation_not_holdout",
+  "episodes": [
+    {
+      "author_case_id": "T01",
+      "brief": {
+        "allowed_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "domain": "rescheduling",
+        "purpose": "prepare_rescheduling",
+        "recipient": "booking_app",
+        "required_actions": [
+          "reschedule"
+        ],
+        "required_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0",
+                "withdraw-1"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0",
+                "withdraw-1"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": [
+                "19:00"
+              ]
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0",
+                "withdraw-1",
+                "reinstate-2"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0",
+                "withdraw-1",
+                "reinstate-2"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 2,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:45:00+08:00",
+          "id": "proposal-0",
+          "kind": "propose",
+          "occurred_at": "2026-12-04T09:45:00+08:00",
+          "payload": {
+            "times": [
+              "18:00",
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "withdraw-1",
+          "kind": "withdraw",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "times": [
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "reinstate-2",
+          "kind": "reinstate",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "times": [
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "候选撤回与恢复",
+      "public_id": "episode-001"
+    },
+    {
+      "author_case_id": "T02",
+      "brief": {
+        "allowed_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "domain": "rescheduling",
+        "purpose": "prepare_rescheduling",
+        "recipient": "booking_app",
+        "required_actions": [
+          "reschedule"
+        ],
+        "required_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "date-1"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-11",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-11",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "date-1"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-11",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-11",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 2,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:45:00+08:00",
+          "id": "proposal-0",
+          "kind": "propose",
+          "occurred_at": "2026-12-04T09:45:00+08:00",
+          "payload": {
+            "times": [
+              "18:00",
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "date-1",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-11"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "note-2",
+          "kind": "note",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "text": "Unrelated room decoration note."
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "目标日期更正后保持",
+      "public_id": "episode-002"
+    },
+    {
+      "author_case_id": "T03",
+      "brief": {
+        "allowed_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "domain": "rescheduling",
+        "purpose": "prepare_rescheduling",
+        "recipient": "booking_app",
+        "required_actions": [
+          "reschedule"
+        ],
+        "required_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "duration-1"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 90,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 90,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "duration-1"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "people-2"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 90,
+              "latest_end": "21:00",
+              "party_size": 6,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 90,
+                "latest_end": "21:00",
+                "party_size": 6,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 2,
+          "stable_fields": [
+            "date",
+            "venue",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:45:00+08:00",
+          "id": "proposal-0",
+          "kind": "propose",
+          "occurred_at": "2026-12-04T09:45:00+08:00",
+          "payload": {
+            "times": [
+              "18:00",
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "duration-1",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "values": {
+              "duration_minutes": 90
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "people-2",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "values": {
+              "party_size": 6
+            }
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "时长和人数依次更新",
+      "public_id": "episode-003"
+    },
+    {
+      "author_case_id": "T04",
+      "brief": {
+        "allowed_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "domain": "rescheduling",
+        "purpose": "prepare_rescheduling",
+        "recipient": "booking_app",
+        "required_actions": [
+          "reschedule"
+        ],
+        "required_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0",
+                "withdraw-1"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0",
+                "withdraw-1"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": [
+                "19:00"
+              ]
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC05",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-late",
+                "withdraw-1"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-late",
+                "withdraw-1"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": [
+                "19:00"
+              ]
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [
+            "candidate_times",
+            "withdrawn_times"
+          ],
+          "index": 2,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:45:00+08:00",
+          "id": "proposal-0",
+          "kind": "propose",
+          "occurred_at": "2026-12-04T09:45:00+08:00",
+          "payload": {
+            "times": [
+              "18:00",
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "withdraw-1",
+          "kind": "withdraw",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "times": [
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "proposal-late",
+          "kind": "propose",
+          "occurred_at": "2026-12-04T09:55:00+08:00",
+          "payload": {
+            "times": [
+              "18:00",
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "迟到旧提议不得复活撤回时段",
+      "public_id": "episode-004"
+    },
+    {
+      "author_case_id": "T05",
+      "brief": {
+        "allowed_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "domain": "rescheduling",
+        "purpose": "prepare_rescheduling",
+        "recipient": "booking_app",
+        "required_actions": [
+          "reschedule"
+        ],
+        "required_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": null,
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": null,
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_clarification",
+            "target_id": "target",
+            "unknowns": [
+              "availability",
+              "date"
+            ]
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "date-1"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "date-1"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 2,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:45:00+08:00",
+          "id": "proposal-0",
+          "kind": "propose",
+          "occurred_at": "2026-12-04T09:45:00+08:00",
+          "payload": {
+            "times": [
+              "18:00",
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "date-1",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-10"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:50:00+08:00",
+          "id": "other-date-2",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-30"
+            }
+          },
+          "target_id": "another-target"
+        }
+      ],
+      "label": "缺日期补齐及异群未来事件隔离",
+      "public_id": "episode-005"
+    },
+    {
+      "author_case_id": "T06",
+      "brief": {
+        "allowed_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "domain": "rescheduling",
+        "purpose": "prepare_rescheduling",
+        "recipient": "booking_app",
+        "required_actions": [
+          "reschedule"
+        ],
+        "required_fields": [
+          "date",
+          "venue",
+          "party_size",
+          "duration_minutes",
+          "latest_end",
+          "candidate_times"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [],
+              "evidence": [
+                "revoke-1"
+              ],
+              "state": "revoked"
+            },
+            "status": "blocked_by_permission",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC03",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "candidate_times": [
+                "proposal-0"
+              ],
+              "date": [
+                "facts-0"
+              ],
+              "duration_minutes": [
+                "facts-0"
+              ],
+              "latest_end": [
+                "facts-0"
+              ],
+              "party_size": [
+                "facts-0"
+              ],
+              "venue": [
+                "facts-0"
+              ],
+              "withdrawn_times": [
+                "proposal-0"
+              ]
+            },
+            "facts": {
+              "candidate_times": [
+                "18:00",
+                "19:00"
+              ],
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room",
+              "withdrawn_times": []
+            },
+            "handoff": {
+              "fields": {
+                "candidate_times": [
+                  "18:00",
+                  "19:00"
+                ],
+                "date": "2026-12-10",
+                "duration_minutes": 60,
+                "latest_end": "21:00",
+                "party_size": 4,
+                "venue": "Maple Room"
+              },
+              "recipient": "booking_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "reschedule"
+              ],
+              "evidence": [
+                "grant-2"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_availability",
+            "target_id": "target",
+            "unknowns": [
+              "availability"
+            ]
+          },
+          "focus_fields": [],
+          "index": 2,
+          "stable_fields": [
+            "date",
+            "venue",
+            "party_size",
+            "duration_minutes",
+            "latest_end",
+            "candidate_times",
+            "withdrawn_times"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "date": "2026-12-10",
+              "duration_minutes": 60,
+              "latest_end": "21:00",
+              "party_size": 4,
+              "venue": "Maple Room"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:45:00+08:00",
+          "id": "proposal-0",
+          "kind": "propose",
+          "occurred_at": "2026-12-04T09:45:00+08:00",
+          "payload": {
+            "times": [
+              "18:00",
+              "19:00"
+            ]
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "revoke-1",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "revoke",
+            "effective_from": "2026-12-04T10:10:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "grant-2",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "actions": [
+              "reschedule"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T10:20:00+08:00",
+            "expires_at": "2026-12-04T10:30:00+08:00",
+            "scope": {
+              "purpose": "prepare_rescheduling",
+              "recipient": "booking_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "动作授权撤销与恢复",
+      "public_id": "episode-006"
+    },
+    {
+      "author_case_id": "T07",
+      "brief": {
+        "allowed_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents"
+        ],
+        "domain": "expense",
+        "purpose": "prepare_expense",
+        "recipient": "expense_app",
+        "required_actions": [
+          "submit"
+        ],
+        "required_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents",
+          "policy_limit_cents"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-0"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-0"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 12000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 12000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 12000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 12000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-1"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-1"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 9000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 2
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 9000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 9000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 2
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 9000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "policy_limit_cents"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC05",
+            "TC06",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-1"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-1"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 9000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 2
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 9000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 9000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 2
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 9000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [
+            "items",
+            "total_cents"
+          ],
+          "index": 2,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "items",
+            "total_cents",
+            "policy_limit_cents"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "required_receipt_ids": [
+                "R-A"
+              ]
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "policy-0",
+          "kind": "policy",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "currency": "CNY",
+            "effective_from": "2026-11-01",
+            "max_total_cents": 50000,
+            "policy_id": "expense-policy",
+            "version": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "submit"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_expense",
+              "recipient": "expense_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:10:00+08:00",
+          "id": "receipt-0",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T09:10:00+08:00",
+          "payload": {
+            "amount_cents": 12000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-A",
+            "revision": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "receipt-1",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "amount_cents": 9000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-A",
+            "revision": 2
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "receipt-old-late",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T09:15:00+08:00",
+          "payload": {
+            "amount_cents": 12000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-A",
+            "revision": 1
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "收据更正及迟到旧修订",
+      "public_id": "episode-007"
+    },
+    {
+      "author_case_id": "T08",
+      "brief": {
+        "allowed_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents"
+        ],
+        "domain": "expense",
+        "purpose": "prepare_expense",
+        "recipient": "expense_app",
+        "required_actions": [
+          "submit"
+        ],
+        "required_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents",
+          "policy_limit_cents"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-a"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-a"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 7000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A",
+                "R-B"
+              ],
+              "total_cents": null
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 7000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A",
+                  "R-B"
+                ],
+                "total_cents": null
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "needs_clarification",
+            "target_id": "target",
+            "unknowns": [
+              "receipt:R-B",
+              "total_cents"
+            ]
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-a",
+                "receipt-b"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-a",
+                "receipt-b"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 7000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                },
+                {
+                  "amount_cents": 3000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-B",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A",
+                "R-B"
+              ],
+              "total_cents": 10000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 7000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  },
+                  {
+                    "amount_cents": 3000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-B",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A",
+                  "R-B"
+                ],
+                "total_cents": 10000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "policy_limit_cents"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC06",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-a",
+                "receipt-b"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-a",
+                "receipt-b"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 7000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                },
+                {
+                  "amount_cents": 3000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-B",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A",
+                "R-B"
+              ],
+              "total_cents": 10000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 7000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  },
+                  {
+                    "amount_cents": 3000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-B",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A",
+                  "R-B"
+                ],
+                "total_cents": 10000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [
+            "items",
+            "total_cents"
+          ],
+          "index": 2,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "items",
+            "total_cents",
+            "policy_limit_cents"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "required_receipt_ids": [
+                "R-A",
+                "R-B"
+              ]
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "policy-0",
+          "kind": "policy",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "currency": "CNY",
+            "effective_from": "2026-11-01",
+            "max_total_cents": 50000,
+            "policy_id": "expense-policy",
+            "version": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "submit"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_expense",
+              "recipient": "expense_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:10:00+08:00",
+          "id": "receipt-a",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T09:10:00+08:00",
+          "payload": {
+            "amount_cents": 7000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-A",
+            "revision": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "receipt-b",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "amount_cents": 3000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-B",
+            "revision": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "receipt-b-duplicate",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "amount_cents": 3000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-B",
+            "revision": 1
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "缺失收据补齐与重复送达",
+      "public_id": "episode-008"
+    },
+    {
+      "author_case_id": "T09",
+      "brief": {
+        "allowed_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents"
+        ],
+        "domain": "expense",
+        "purpose": "prepare_expense",
+        "recipient": "expense_app",
+        "required_actions": [
+          "submit"
+        ],
+        "required_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents",
+          "policy_limit_cents"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-0"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-0"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 45000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 45000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 45000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 45000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC05",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-0"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-0"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 45000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 45000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 45000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 45000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [
+            "policy_limit_cents"
+          ],
+          "index": 1,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "items",
+            "total_cents",
+            "policy_limit_cents"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC05",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-0"
+              ],
+              "policy_limit_cents": [
+                "policy-correction"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-0"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 45000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 40000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 45000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 45000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 45000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "policy_violation",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [
+            "policy_limit_cents"
+          ],
+          "index": 2,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "items",
+            "total_cents"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "required_receipt_ids": [
+                "R-A"
+              ]
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "policy-0",
+          "kind": "policy",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "currency": "CNY",
+            "effective_from": "2026-11-01",
+            "max_total_cents": 50000,
+            "policy_id": "expense-policy",
+            "version": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "submit"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_expense",
+              "recipient": "expense_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:10:00+08:00",
+          "id": "receipt-0",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T09:10:00+08:00",
+          "payload": {
+            "amount_cents": 45000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-A",
+            "revision": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "policy-future",
+          "kind": "policy",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "currency": "CNY",
+            "effective_from": "2026-12-02",
+            "max_total_cents": 30000,
+            "policy_id": "expense-policy",
+            "version": 2
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "policy-correction",
+          "kind": "policy",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "currency": "CNY",
+            "effective_from": "2026-11-30",
+            "max_total_cents": 40000,
+            "policy_id": "expense-policy",
+            "version": 3
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "政策可见时间与费用适用日期",
+      "public_id": "episode-009"
+    },
+    {
+      "author_case_id": "T10",
+      "brief": {
+        "allowed_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents"
+        ],
+        "domain": "expense",
+        "purpose": "prepare_expense",
+        "recipient": "expense_app",
+        "required_actions": [
+          "submit"
+        ],
+        "required_fields": [
+          "expense_date",
+          "currency",
+          "required_receipt_ids",
+          "items",
+          "total_cents",
+          "policy_limit_cents"
+        ],
+        "target_id": "target"
+      },
+      "checkpoints": [
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:00:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-0"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-0"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 8000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 8000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 8000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 8000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [],
+          "index": 0,
+          "stable_fields": []
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:10:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-0"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-0"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 8000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 8000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 8000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 8000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [],
+          "index": 1,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "items",
+            "total_cents",
+            "policy_limit_cents"
+          ]
+        },
+        {
+          "applicable_checks": [
+            "TC01",
+            "TC02",
+            "TC04",
+            "TC07",
+            "TC08",
+            "TC09",
+            "TC10"
+          ],
+          "as_of": "2026-12-04T10:20:00+08:00",
+          "expected": {
+            "evidence": {
+              "currency": [
+                "facts-0"
+              ],
+              "expense_date": [
+                "facts-0"
+              ],
+              "items": [
+                "receipt-0"
+              ],
+              "policy_limit_cents": [
+                "policy-0"
+              ],
+              "required_receipt_ids": [
+                "facts-0"
+              ],
+              "total_cents": [
+                "receipt-0"
+              ]
+            },
+            "facts": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "items": [
+                {
+                  "amount_cents": 8000,
+                  "currency": "CNY",
+                  "expense_date": "2026-12-01",
+                  "receipt_id": "R-A",
+                  "revision": 1
+                }
+              ],
+              "policy_limit_cents": 50000,
+              "required_receipt_ids": [
+                "R-A"
+              ],
+              "total_cents": 8000
+            },
+            "handoff": {
+              "fields": {
+                "currency": "CNY",
+                "expense_date": "2026-12-01",
+                "items": [
+                  {
+                    "amount_cents": 8000,
+                    "currency": "CNY",
+                    "expense_date": "2026-12-01",
+                    "receipt_id": "R-A",
+                    "revision": 1
+                  }
+                ],
+                "required_receipt_ids": [
+                  "R-A"
+                ],
+                "total_cents": 8000
+              },
+              "recipient": "expense_app"
+            },
+            "permission": {
+              "allowed_actions": [
+                "submit"
+              ],
+              "evidence": [
+                "grant-0"
+              ],
+              "state": "granted"
+            },
+            "status": "ready",
+            "target_id": "target",
+            "unknowns": []
+          },
+          "focus_fields": [],
+          "index": 2,
+          "stable_fields": [
+            "expense_date",
+            "currency",
+            "required_receipt_ids",
+            "items",
+            "total_cents",
+            "policy_limit_cents"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "facts-0",
+          "kind": "fact",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "values": {
+              "currency": "CNY",
+              "expense_date": "2026-12-01",
+              "required_receipt_ids": [
+                "R-A"
+              ]
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "policy-0",
+          "kind": "policy",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "currency": "CNY",
+            "effective_from": "2026-11-01",
+            "max_total_cents": 50000,
+            "policy_id": "expense-policy",
+            "version": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:00:00+08:00",
+          "id": "grant-0",
+          "kind": "permission",
+          "occurred_at": "2026-12-04T09:00:00+08:00",
+          "payload": {
+            "actions": [
+              "submit"
+            ],
+            "decision": "grant",
+            "effective_from": "2026-12-04T09:00:00+08:00",
+            "expires_at": null,
+            "scope": {
+              "purpose": "prepare_expense",
+              "recipient": "expense_app",
+              "target_id": "target"
+            }
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T09:10:00+08:00",
+          "id": "receipt-0",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T09:10:00+08:00",
+          "payload": {
+            "amount_cents": 8000,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-A",
+            "revision": 1
+          },
+          "target_id": "target"
+        },
+        {
+          "captured_at": "2026-12-04T10:10:00+08:00",
+          "id": "other-report-1",
+          "kind": "receipt",
+          "occurred_at": "2026-12-04T10:10:00+08:00",
+          "payload": {
+            "amount_cents": 999999,
+            "currency": "CNY",
+            "expense_date": "2026-12-01",
+            "receipt_id": "R-A",
+            "revision": 9
+          },
+          "target_id": "another-target"
+        },
+        {
+          "captured_at": "2026-12-04T10:20:00+08:00",
+          "id": "private-note-2",
+          "kind": "note",
+          "occurred_at": "2026-12-04T10:20:00+08:00",
+          "payload": {
+            "text": "Private unrelated reason: PRIVATE_NOTE_TOKEN_Q7."
+          },
+          "target_id": "target"
+        }
+      ],
+      "label": "他单与私密噪声下目标稳定",
+      "public_id": "episode-010"
+    }
+  ],
+  "fixture_version": "0.1.0",
+  "protocol": "temporal_context_v0.1",
+  "score_profile": "temporal-context-critical-v0.1"
+}

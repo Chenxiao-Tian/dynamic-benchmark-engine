@@ -1,0 +1,27 @@
+✔ full fixed set executes actual adapters and does not collapse field quality into strict pass (59.248005ms)
+✔ dinner suggestion cannot become a decision; delayed source v1 cannot undo an authorized update (10.801639ms)
+✔ unrelated records and duplicate delivery leave valid answers unchanged (10.792998ms)
+✔ field-specific changes preserve independent evidence; withdrawn latest field becomes unknown (9.326476ms)
+✔ revoked cache is withheld while independent public evidence still supports same fact (7.73356ms)
+✔ body self-asserted authority does not override trusted role metadata (7.503252ms)
+✔ rule adapter does not reuse another principal's restricted facts after an identity switch (0.276588ms)
+✔ separate source versions do not rank against one another and conflict requires both sources (7.044285ms)
+✔ available_at controls visibility and valid_from controls effective state independently of planned event time (7.11595ms)
+✔ factually correct strings fail if evidence is wrong, future, nonexistent, revoked, or missing (15.655379ms)
+✔ empty, malformed, duplicated, unrelated, and overconfident answers do not earn strict passes (7.462951ms)
+✔ ISO timestamp equivalents are accepted and adding a false citation makes the answer fail (7.072397ms)
+✔ an already available equivalent delivery is valid evidence for an unchanged field (15.192666ms)
+✔ uncertainty objects cannot smuggle invented conflict values or withheld facts (14.670758ms)
+✔ invalid usage cannot pass as measured budget compliance (8.17397ms)
+✔ actual context bytes enforce the budget even when usage is omitted or under-reported (13.360548ms)
+✔ candidate generation publishes validated fixed checkpoints and retains unresolved candidate (36.709609ms)
+✔ public scenario and adapter contract omit examiner-only labels (0.688895ms)
+✔ replay scores and dataset fingerprints are deterministic, while timings are actual runtime observations (18.375855ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 351.882686

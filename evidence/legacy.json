@@ -1,0 +1,64 @@
+{
+  "scope": "Synthetic legacy bundle only. Controlled variants in memory. No product, framework integration or production tests.",
+  "commit": "22998af4c1a2ba11a9c1023db50686a0519b9e35",
+  "blob": "ffff5dffa81163f11ecab7bf3a6795e1fb8c75fd",
+  "node": "v24.24.0",
+  "control": {
+    "published": 25,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12
+  },
+  "noRaw": {
+    "published": 25,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12,
+    "sameTaskReferenceDecision": true
+  },
+  "noDetectorFeed": {
+    "published": 25,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12
+  },
+  "bypassCandidateList": {
+    "published": 0,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12
+  },
+  "unlabelledNewObservation": {
+    "type": "TypeError",
+    "message": "Cannot read properties of undefined (reading '0')"
+  },
+  "labelledCorrection": {
+    "published": 6,
+    "executed": 6,
+    "passed": 3,
+    "lastThreeActualReferencePass": [
+      [
+        "dinner_04",
+        "C 餐厅",
+        "B 餐厅",
+        false
+      ],
+      [
+        "dinner_05",
+        "C 餐厅",
+        "B 餐厅",
+        false
+      ],
+      [
+        "dinner_06",
+        "C 餐厅",
+        "B 餐厅",
+        false
+      ]
+    ]
+  },
+  "disclosedHint": {
+    "publishedWithFailedCheck": 6,
+    "inspected": 6
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Dynamic Benchmark Engine</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/studio.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <aside id="side" aria-label="导航"></aside>
+    <div id="shade" data-act="close-menu"></div>
+    <div class="workspace">
+      <header id="top"></header>
+      <main id="screen">
+        <div class="empty"><span class="spinner"></span>正在读取工作区数据…</div>
+      </main>
+    </div>
+    <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+    <div id="message" role="status" aria-live="polite"></div>
+  </body>
+</html>

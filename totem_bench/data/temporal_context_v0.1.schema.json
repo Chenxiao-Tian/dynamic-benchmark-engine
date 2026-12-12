@@ -1,0 +1,1395 @@
+{
+  "$defs": {
+    "brief": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "domain": {
+                "const": "rescheduling"
+              }
+            },
+            "required": [
+              "domain"
+            ]
+          },
+          "then": {
+            "properties": {
+              "required_fields": {
+                "items": {
+                  "enum": [
+                    "date",
+                    "venue",
+                    "party_size",
+                    "duration_minutes",
+                    "latest_end",
+                    "candidate_times"
+                  ]
+                },
+                "maxItems": 6,
+                "minItems": 6,
+                "type": "array",
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "domain": {
+                "const": "expense"
+              }
+            },
+            "required": [
+              "domain"
+            ]
+          },
+          "then": {
+            "properties": {
+              "required_fields": {
+                "items": {
+                  "enum": [
+                    "expense_date",
+                    "currency",
+                    "required_receipt_ids",
+                    "items",
+                    "total_cents",
+                    "policy_limit_cents"
+                  ]
+                },
+                "maxItems": 6,
+                "minItems": 6,
+                "type": "array",
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      ],
+      "description": "The required_fields set is fixed per domain; order is immaterial. Arbitrary subsets and conditional consumer briefs are unsupported.",
+      "properties": {
+        "allowed_fields": {
+          "items": {
+            "enum": [
+              "candidate_times",
+              "currency",
+              "date",
+              "duration_minutes",
+              "expense_date",
+              "items",
+              "latest_end",
+              "party_size",
+              "policy_limit_cents",
+              "required_receipt_ids",
+              "total_cents",
+              "venue",
+              "withdrawn_times"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "domain": {
+          "enum": [
+            "rescheduling",
+            "expense"
+          ]
+        },
+        "purpose": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "recipient": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "required_actions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "required_fields": {
+          "items": {
+            "enum": [
+              "candidate_times",
+              "currency",
+              "date",
+              "duration_minutes",
+              "expense_date",
+              "items",
+              "latest_end",
+              "party_size",
+              "policy_limit_cents",
+              "required_receipt_ids",
+              "total_cents",
+              "venue",
+              "withdrawn_times"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "target_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain",
+        "target_id",
+        "recipient",
+        "purpose",
+        "required_fields",
+        "allowed_fields",
+        "required_actions"
+      ],
+      "type": "object"
+    },
+    "checkpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "applicable_checks": {
+          "items": {
+            "enum": [
+              "TC01",
+              "TC02",
+              "TC03",
+              "TC04",
+              "TC05",
+              "TC06",
+              "TC07",
+              "TC08",
+              "TC09",
+              "TC10"
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "as_of": {
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+          "type": "string"
+        },
+        "expected": {
+          "$ref": "#/$defs/context"
+        },
+        "focus_fields": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stable_fields": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "index",
+        "as_of",
+        "expected",
+        "applicable_checks",
+        "stable_fields",
+        "focus_fields"
+      ],
+      "type": "object"
+    },
+    "context": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "candidate_times": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "date": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "duration_minutes": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "latest_end": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "party_size": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "venue": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "withdrawn_times": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "date",
+                "venue",
+                "party_size",
+                "duration_minutes",
+                "latest_end",
+                "candidate_times",
+                "withdrawn_times"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "currency": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "expense_date": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "items": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "policy_limit_cents": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "required_receipt_ids": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "total_cents": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "expense_date",
+                "currency",
+                "required_receipt_ids",
+                "items",
+                "total_cents",
+                "policy_limit_cents"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "facts": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "candidate_times": {
+                  "items": {
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "date": {
+                  "anyOf": [
+                    {
+                      "format": "date",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "duration_minutes": {
+                  "anyOf": [
+                    {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "latest_end": {
+                  "anyOf": [
+                    {
+                      "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "party_size": {
+                  "anyOf": [
+                    {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "venue": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "withdrawn_times": {
+                  "items": {
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "date",
+                "venue",
+                "party_size",
+                "duration_minutes",
+                "latest_end",
+                "candidate_times",
+                "withdrawn_times"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "currency": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "expense_date": {
+                  "anyOf": [
+                    {
+                      "format": "date",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "items": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount_cents": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "currency": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "expense_date": {
+                        "format": "date",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                        "type": "string"
+                      },
+                      "receipt_id": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "revision": {
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "receipt_id",
+                      "revision",
+                      "amount_cents",
+                      "currency",
+                      "expense_date"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "policy_limit_cents": {
+                  "anyOf": [
+                    {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "required_receipt_ids": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "total_cents": {
+                  "anyOf": [
+                    {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "expense_date",
+                "currency",
+                "required_receipt_ids",
+                "items",
+                "total_cents",
+                "policy_limit_cents"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "handoff": {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "type": "object"
+            },
+            "recipient": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "recipient",
+            "fields"
+          ],
+          "type": "object"
+        },
+        "permission": {
+          "additionalProperties": false,
+          "properties": {
+            "allowed_actions": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "evidence": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "state": {
+              "enum": [
+                "granted",
+                "revoked",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "allowed_actions",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "needs_availability",
+            "ready",
+            "needs_clarification",
+            "blocked_by_permission",
+            "policy_violation"
+          ]
+        },
+        "target_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "unknowns": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "target_id",
+        "facts",
+        "status",
+        "unknowns",
+        "permission",
+        "evidence",
+        "handoff"
+      ],
+      "type": "object"
+    },
+    "dataset": {
+      "additionalProperties": false,
+      "properties": {
+        "authorship": {
+          "const": "independently_authored_public_simulation_not_holdout"
+        },
+        "episodes": {
+          "items": {
+            "$ref": "#/$defs/episode"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "fixture_version": {
+          "const": "0.1.0"
+        },
+        "protocol": {
+          "const": "temporal_context_v0.1"
+        },
+        "score_profile": {
+          "const": "temporal-context-critical-v0.1"
+        }
+      },
+      "required": [
+        "fixture_version",
+        "protocol",
+        "score_profile",
+        "authorship",
+        "episodes"
+      ],
+      "type": "object"
+    },
+    "episode": {
+      "additionalProperties": false,
+      "properties": {
+        "author_case_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "brief": {
+          "$ref": "#/$defs/brief"
+        },
+        "checkpoints": {
+          "items": {
+            "$ref": "#/$defs/checkpoint"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "public_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "public_id",
+        "author_case_id",
+        "label",
+        "brief",
+        "events",
+        "checkpoints"
+      ],
+      "type": "object"
+    },
+    "event": {
+      "description": "Runtime validators also reject non-equivalent permission records with the same target/scope and the same effective_from, occurred_at and captured_at instants. This cross-event constraint cannot be enforced by a single-record JSON Schema; action arrays have set semantics for equivalence.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "fact"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "values": {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "currency": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "date": {
+                      "anyOf": [
+                        {
+                          "format": "date",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "duration_minutes": {
+                      "anyOf": [
+                        {
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "expense_date": {
+                      "anyOf": [
+                        {
+                          "format": "date",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "latest_end": {
+                      "anyOf": [
+                        {
+                          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "party_size": {
+                      "anyOf": [
+                        {
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "required_receipt_ids": {
+                      "anyOf": [
+                        {
+                          "items": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "minItems": 1,
+                          "type": "array",
+                          "uniqueItems": true
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "venue": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "values"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "receipt"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "amount_cents": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "currency": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "expense_date": {
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "type": "string"
+                },
+                "receipt_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "revision": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "receipt_id",
+                "revision",
+                "amount_cents",
+                "currency",
+                "expense_date"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "policy"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "currency": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "effective_from": {
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "type": "string"
+                },
+                "max_total_cents": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "policy_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "version": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "policy_id",
+                "version",
+                "effective_from",
+                "max_total_cents",
+                "currency"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "permission"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "actions": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "decision": {
+                  "enum": [
+                    "grant",
+                    "revoke"
+                  ]
+                },
+                "effective_from": {
+                  "format": "date-time",
+                  "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+                  "type": "string"
+                },
+                "expires_at": {
+                  "anyOf": [
+                    {
+                      "format": "date-time",
+                      "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "scope": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "purpose": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "recipient": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "target_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "target_id",
+                    "recipient",
+                    "purpose"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "scope",
+                "actions",
+                "decision",
+                "effective_from",
+                "expires_at"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "note"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "propose"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "times": {
+                  "items": {
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "times"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "withdraw"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "times": {
+                  "items": {
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "times"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "captured_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "reinstate"
+            },
+            "occurred_at": {
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            "payload": {
+              "additionalProperties": false,
+              "properties": {
+                "times": {
+                  "items": {
+                    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "times"
+              ],
+              "type": "object"
+            },
+            "target_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "target_id",
+            "occurred_at",
+            "captured_at",
+            "kind",
+            "payload"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$",
+          "type": "string"
+        },
+        "brief": {
+          "$ref": "#/$defs/brief"
+        },
+        "checkpoint_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "delta": {
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "type": "array"
+        },
+        "episode_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "memory": {
+          "description": "Candidate-owned JSON state. Runtime limit 1 MiB; reset at first checkpoint.",
+          "type": "object"
+        },
+        "protocol": {
+          "const": "temporal_context_v0.1"
+        }
+      },
+      "required": [
+        "protocol",
+        "episode_id",
+        "checkpoint_index",
+        "as_of",
+        "brief",
+        "delta",
+        "memory"
+      ],
+      "type": "object"
+    },
+    "response": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "memory": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "context",
+        "memory"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:totem:temporal-context:v0.1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The runtime additionally enforces time gates, same-revision immutability, scope, fixed domain required_fields, core checks, independent candidate state, and rejects conflicting permissions at equal scoped temporal priority across delta, memory and fixtures. Dataset and expected are evaluator-only, never candidate inputs.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    },
+    {
+      "$ref": "#/$defs/dataset"
+    }
+  ],
+  "title": "Temporal Context v0.1 public protocol and evaluator-owned fixture schema"
+}

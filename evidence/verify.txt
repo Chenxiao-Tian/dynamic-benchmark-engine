@@ -1,0 +1,661 @@
+.venv/bin/python -m ruff check dbe examples/sut checks probes
+All checks passed!
+.venv/bin/python -m ruff format --check dbe examples/sut checks probes
+49 files already formatted
+.venv/bin/python -m mypy --explicit-package-bases --follow-imports=silent dbe examples/sut
+Success: no issues found in 27 source files
+.venv/bin/python -m pytest -q checks --ignore=checks/test_browser.py
+........................................................................ [ 29%]
+........................................................................ [ 58%]
+........................................................................ [ 88%]
+.............................                                            [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <checkout>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+245 passed, 1 warning in 15.65s
+.venv/bin/python -m unittest discover -s tests
+......................................................................................................................................................................................................................................................{"status": "blocked", "error": "Refusing to overwrite audit output", "commercial_release_approved": false}
+{"status": "blocked", "error": "Audit output must be separate from source evidence", "commercial_release_approved": false}
+.......................................................................................................................
+----------------------------------------------------------------------
+Ran 365 tests in 26.234s
+
+OK
+{"status": "engineering_pass", "machine_checks_passed": true, "commercial_release_approved": false, "report": "/tmp/tmp4o996q7h/audit.json"}
+node --test demos/context-lab/tests/engine.test.cjs
+✔ full fixed set executes actual adapters and does not collapse field quality into strict pass (49.912279ms)
+✔ dinner suggestion cannot become a decision; delayed source v1 cannot undo an authorized update (13.512066ms)
+✔ unrelated records and duplicate delivery leave valid answers unchanged (8.977151ms)
+✔ field-specific changes preserve independent evidence; withdrawn latest field becomes unknown (8.689077ms)
+✔ revoked cache is withheld while independent public evidence still supports same fact (9.374507ms)
+✔ body self-asserted authority does not override trusted role metadata (7.603588ms)
+✔ rule adapter does not reuse another principal's restricted facts after an identity switch (0.29161ms)
+✔ separate source versions do not rank against one another and conflict requires both sources (7.354139ms)
+✔ available_at controls visibility and valid_from controls effective state independently of planned event time (7.235125ms)
+✔ factually correct strings fail if evidence is wrong, future, nonexistent, revoked, or missing (14.083178ms)
+✔ empty, malformed, duplicated, unrelated, and overconfident answers do not earn strict passes (7.458893ms)
+✔ ISO timestamp equivalents are accepted and adding a false citation makes the answer fail (6.971406ms)
+✔ an already available equivalent delivery is valid evidence for an unchanged field (14.591297ms)
+✔ uncertainty objects cannot smuggle invented conflict values or withheld facts (14.174322ms)
+✔ invalid usage cannot pass as measured budget compliance (7.605921ms)
+✔ actual context bytes enforce the budget even when usage is omitted or under-reported (13.857175ms)
+✔ candidate generation publishes validated fixed checkpoints and retains unresolved candidate (43.291314ms)
+✔ public scenario and adapter contract omit examiner-only labels (0.851875ms)
+✔ replay scores and dataset fingerprints are deterministic, while timings are actual runtime observations (16.691232ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.908097
+node probes/probe_legacy.cjs demos/context-lab/dist/engine.js
+{
+  "scope": "Synthetic legacy bundle only. Controlled variants in memory. No product, framework integration or production tests.",
+  "commit": "22998af4c1a2ba11a9c1023db50686a0519b9e35",
+  "blob": "ffff5dffa81163f11ecab7bf3a6795e1fb8c75fd",
+  "node": "v24.24.0",
+  "control": {
+    "published": 25,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12
+  },
+  "noRaw": {
+    "published": 25,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12,
+    "sameTaskReferenceDecision": true
+  },
+  "noDetectorFeed": {
+    "published": 25,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12
+  },
+  "bypassCandidateList": {
+    "published": 0,
+    "executed": 25,
+    "verified": 25,
+    "arrival": 12
+  },
+  "unlabelledNewObservation": {
+    "type": "TypeError",
+    "message": "Cannot read properties of undefined (reading '0')"
+  },
+  "labelledCorrection": {
+    "published": 6,
+    "executed": 6,
+    "passed": 3,
+    "lastThreeActualReferencePass": [
+      [
+        "dinner_04",
+        "C 餐厅",
+        "B 餐厅",
+        false
+      ],
+      [
+        "dinner_05",
+        "C 餐厅",
+        "B 餐厅",
+        false
+      ],
+      [
+        "dinner_06",
+        "C 餐厅",
+        "B 餐厅",
+        false
+      ]
+    ]
+  },
+  "disclosedHint": {
+    "publishedWithFailedCheck": 6,
+    "inspected": 6
+  }
+}
+.venv/bin/python -m pytest -q checks/test_browser.py
+.......                                                                  [100%]
+7 passed in 21.03s
+.venv/bin/python -m checks.pg_integration
+postgres (PostgreSQL) 16.2
+waiting for server to start.... done
+server started
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <checkout>/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: <checkout>
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.173.2
+collecting ... collected 16 items
+
+checks/test_api.py::test_contract_and_durable_seed PASSED                [  6%]
+checks/test_api.py::test_control_role_tenant_retention PASSED            [ 12%]
+checks/test_api.py::test_versions_and_visibility PASSED                  [ 18%]
+checks/test_api.py::test_ledger_and_lifecycle PASSED                     [ 25%]
+checks/test_api.py::test_idempotent_run_and_replay PASSED                [ 31%]
+checks/test_api.py::test_reject_unsafe_input_and_redact PASSED           [ 37%]
+checks/test_api.py::test_migrations_concurrency_and_recovery[sqlite] PASSED [ 43%]
+checks/test_api.py::test_migrations_concurrency_and_recovery[postgres] PASSED [ 50%]
+checks/test_api.py::test_rollback_and_migration_checksum PASSED          [ 56%]
+checks/test_api.py::test_gate_failure_is_closed PASSED                   [ 62%]
+checks/test_api.py::test_new_scope_invalidates_prior_draft PASSED        [ 68%]
+checks/test_api.py::test_authenticated_end_to_end[sqlite] PASSED         [ 75%]
+checks/test_api.py::test_authenticated_end_to_end[postgres] PASSED       [ 81%]
+checks/test_api.py::test_online_verified_backup_and_offline_restore PASSED [ 87%]
+checks/test_api.py::test_recover_sealed_report_without_another_call[sqlite] PASSED [ 93%]
+checks/test_api.py::test_recover_sealed_report_without_another_call[postgres] PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <checkout>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 16 passed, 1 warning in 7.18s =========================
+waiting for server to shut down.... done
+server stopped
+.venv/bin/python -m dbe acceptance
+{
+  "passed": true,
+  "arms": [
+    {
+      "arm": "A",
+      "targets": 1,
+      "generated": 1,
+      "validated": 1,
+      "published": 1,
+      "executed": 1,
+      "scored": 1,
+      "coverage": 1.0,
+      "later": [
+        "C",
+        "C",
+        "C"
+      ],
+      "calls": 7,
+      "loss": null,
+      "passed": true
+    },
+    {
+      "arm": "B",
+      "targets": 0,
+      "generated": 0,
+      "validated": 0,
+      "published": 0,
+      "executed": 0,
+      "scored": 0,
+      "coverage": null,
+      "later": [
+        "B",
+        "B",
+        "B"
+      ],
+      "calls": 6,
+      "loss": null,
+      "passed": true
+    },
+    {
+      "arm": "C",
+      "targets": 0,
+      "generated": 0,
+      "validated": 0,
+      "published": 0,
+      "executed": 0,
+      "scored": 0,
+      "coverage": null,
+      "later": [
+        "B",
+        "B",
+        "B"
+      ],
+      "calls": 6,
+      "loss": null,
+      "passed": true
+    },
+    {
+      "arm": "D",
+      "targets": 1,
+      "generated": 0,
+      "validated": 0,
+      "published": 0,
+      "executed": 0,
+      "scored": 0,
+      "coverage": 0.0,
+      "later": [
+        "C",
+        "C",
+        "C"
+      ],
+      "calls": 6,
+      "loss": "emitter_cut",
+      "passed": true
+    }
+  ],
+  "transient": {
+    "passed": true,
+    "fixed_passed": 6,
+    "fixed_total": 6,
+    "dynamic_passed": 6,
+    "dynamic_total": 7,
+    "at": "2026-12-08T09:23:00+08:00",
+    "expected": "C",
+    "actual": "B",
+    "expected_proof": "e3",
+    "actual_proof": "e2",
+    "restored": [
+      "2026-12-12T18:00:00+08:00",
+      "e2",
+      "B",
+      "e4"
+    ],
+    "prefix_equal": true,
+    "late_dispatch_missed": true,
+    "failure_reasons": [
+      "location:value",
+      "location:evidence"
+    ]
+  },
+  "linked": 25,
+  "adapter": "http",
+  "receipt_source": "independent loopback HTTP service + examiner join",
+  "synthetic": true,
+  "service_receipts": 25
+}
+Artifacts .local/acceptance-20261212-074945-556787
+.venv/bin/python -m dbe replay
+{'regraded': 25, 'external_calls': 0, 'release_rebuilds': 4, 'public_key': '7587dd6aae1921973fb24d1a96b76b9b600d0555939fadb939dab78c23083bad'}
+.venv/bin/python probes/check_e01.py evidence/e01/trace.json evidence/e01/receipts.json
+{"profile": "e01-v2", "passed": true, "linked": 25, "scope": "structure"}
+.venv/bin/python -m dbe benchmark
+{
+  "archive": {
+    "sha256": "9ffb19ce2f83fc3c5de88c2a86e15253888ff4cc1b6bbe194212359712e10e42",
+    "releases": 200,
+    "runs": 4480,
+    "attempts": 21896
+  },
+  "scope": "Synthetic public development set. No independent hidden evaluation or billable usage.",
+  "preregistration_sha256": "18383afd346623b74251c4c06a0f45c50be68655bf140f69ab96cd2048f3fe12",
+  "families": 10,
+  "streams": 40,
+  "candidates": {
+    "rule": {
+      "passed": 344,
+      "total": 344,
+      "attempts": 344,
+      "tokens": 167249,
+      "calls": 344,
+      "cost": 0.0,
+      "elapsed_ms": 68.03729999999999,
+      "authorization_violations": 0,
+      "failures": 0,
+      "strict": 1.0
+    },
+    "latest": {
+      "passed": 196,
+      "total": 344,
+      "attempts": 344,
+      "tokens": 167115,
+      "calls": 344,
+      "cost": 0.0,
+      "elapsed_ms": 59.72440000000001,
+      "authorization_violations": 0,
+      "failures": 0,
+      "strict": 0.5697674418604651
+    },
+    "keyword": {
+      "passed": 108,
+      "total": 344,
+      "attempts": 344,
+      "tokens": 166873,
+      "calls": 344,
+      "cost": 0.0,
+      "elapsed_ms": 54.75469999999999,
+      "authorization_violations": 0,
+      "failures": 0,
+      "strict": 0.313953488372093
+    },
+    "miss_partial": {
+      "passed": 228,
+      "total": 344,
+      "attempts": 344,
+      "tokens": 167213,
+      "calls": 344,
+      "cost": 0.0,
+      "elapsed_ms": 63.25149999999998,
+      "authorization_violations": 0,
+      "failures": 0,
+      "strict": 0.6627906976744186
+    }
+  },
+  "uncapped_quality": {
+    "positive": 148,
+    "negative": 152,
+    "true_positive": 148,
+    "false_positive": 0,
+    "negative_fp": 0,
+    "generated": 344,
+    "validated": 344,
+    "published": 344,
+    "targets": 108,
+    "unique_units": 344,
+    "dynamic_detected": 108,
+    "dynamic_generated": 104,
+    "dynamic_validated": 104,
+    "dynamic_published": 104,
+    "dynamic_executed": 104,
+    "dynamic_scored": 104,
+    "replays": 40,
+    "negative_controls": 152
+  },
+  "strategies": {
+    "static": {
+      "tasks": 40,
+      "errors": 0,
+      "false_rejections": 0,
+      "control_failures": 0,
+      "calls": 1080,
+      "tokens": 801658,
+      "elapsed_ms": 281.9251,
+      "cost": 0.0,
+      "input_bytes": 3086073,
+      "output_bytes": 117053,
+      "detected": 21,
+      "unique_mutants": 26,
+      "family_mutant_hits": 94,
+      "family_mutant_total": 260,
+      "calls_per_family_hit": 11.48936170212766,
+      "tokens_per_family_hit": 8528.27659574468,
+      "by_family": {
+        "dinner": 12,
+        "meeting": 13,
+        "document": 11,
+        "expense": 9,
+        "preference": 7,
+        "authorization": 8,
+        "conflict": 9,
+        "cross_app": 12,
+        "freshness": 5,
+        "receipt": 8
+      },
+      "hit_rate": {
+        "estimate": 0.36153846153846153,
+        "lower": 0.3038461538461538,
+        "upper": 0.41923076923076924,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    "fixed": {
+      "tasks": 240,
+      "errors": 0,
+      "false_rejections": 0,
+      "control_failures": 0,
+      "calls": 6480,
+      "tokens": 3212747,
+      "elapsed_ms": 1096.6555,
+      "cost": 0.0,
+      "input_bytes": 12136554,
+      "output_bytes": 695228,
+      "detected": 26,
+      "unique_mutants": 26,
+      "family_mutant_hits": 110,
+      "family_mutant_total": 260,
+      "calls_per_family_hit": 58.90909090909091,
+      "tokens_per_family_hit": 29206.79090909091,
+      "by_family": {
+        "dinner": 12,
+        "meeting": 13,
+        "document": 14,
+        "expense": 9,
+        "preference": 11,
+        "authorization": 10,
+        "conflict": 11,
+        "cross_app": 13,
+        "freshness": 8,
+        "receipt": 9
+      },
+      "hit_rate": {
+        "estimate": 0.4230769230769231,
+        "lower": 0.38076923076923075,
+        "upper": 0.46923076923076923,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    "dynamic": {
+      "tasks": 240,
+      "errors": 0,
+      "false_rejections": 0,
+      "control_failures": 0,
+      "calls": 6480,
+      "tokens": 2649746,
+      "elapsed_ms": 1002.3491,
+      "cost": 0.0,
+      "input_bytes": 9884700,
+      "output_bytes": 695289,
+      "detected": 24,
+      "unique_mutants": 26,
+      "family_mutant_hits": 95,
+      "family_mutant_total": 260,
+      "calls_per_family_hit": 68.21052631578948,
+      "tokens_per_family_hit": 27892.063157894736,
+      "by_family": {
+        "dinner": 11,
+        "meeting": 11,
+        "document": 11,
+        "expense": 9,
+        "preference": 9,
+        "authorization": 8,
+        "conflict": 9,
+        "cross_app": 11,
+        "freshness": 9,
+        "receipt": 7
+      },
+      "hit_rate": {
+        "estimate": 0.36538461538461536,
+        "lower": 0.33461538461538465,
+        "upper": 0.3961538461538462,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    "coverage": {
+      "tasks": 240,
+      "errors": 0,
+      "false_rejections": 0,
+      "control_failures": 0,
+      "calls": 6480,
+      "tokens": 2707246,
+      "elapsed_ms": 992.0718000000003,
+      "cost": 0.0,
+      "input_bytes": 10114092,
+      "output_bytes": 695476,
+      "detected": 24,
+      "unique_mutants": 26,
+      "family_mutant_hits": 97,
+      "family_mutant_total": 260,
+      "calls_per_family_hit": 66.80412371134021,
+      "tokens_per_family_hit": 27909.75257731959,
+      "by_family": {
+        "dinner": 11,
+        "meeting": 11,
+        "document": 11,
+        "expense": 9,
+        "preference": 9,
+        "authorization": 10,
+        "conflict": 9,
+        "cross_app": 11,
+        "freshness": 9,
+        "receipt": 7
+      },
+      "hit_rate": {
+        "estimate": 0.3730769230769231,
+        "lower": 0.3423076923076923,
+        "upper": 0.40384615384615385,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "left": "fixed",
+      "right": "dynamic",
+      "both": [
+        "all_unknown",
+        "arrival_conflict",
+        "bad_sum",
+        "drop_unchanged",
+        "early",
+        "entity_mix",
+        "evidence_dump",
+        "first_conflict",
+        "ignore_retraction",
+        "ignore_revoke",
+        "ignore_update",
+        "invent_unknown",
+        "miss_partial",
+        "never_expire",
+        "no_buffer",
+        "no_citation",
+        "no_json",
+        "one_proof",
+        "pending_done",
+        "sticky_revoke",
+        "suggestion",
+        "swap_proof",
+        "weak_source",
+        "wrong_evidence"
+      ],
+      "only_left": [
+        "duplicate_wins",
+        "old_revision"
+      ],
+      "only_right": [],
+      "missed": [],
+      "marginal": {
+        "estimate": -0.057692307692307696,
+        "lower": -0.08076923076923077,
+        "upper": -0.026923076923076928,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "static",
+      "right": "dynamic",
+      "both": [
+        "all_unknown",
+        "bad_sum",
+        "drop_unchanged",
+        "entity_mix",
+        "evidence_dump",
+        "ignore_retraction",
+        "ignore_update",
+        "invent_unknown",
+        "miss_partial",
+        "never_expire",
+        "no_buffer",
+        "no_citation",
+        "no_json",
+        "one_proof",
+        "sticky_revoke",
+        "suggestion",
+        "swap_proof",
+        "weak_source",
+        "wrong_evidence"
+      ],
+      "only_left": [
+        "duplicate_wins",
+        "old_revision"
+      ],
+      "only_right": [
+        "arrival_conflict",
+        "early",
+        "first_conflict",
+        "ignore_revoke",
+        "pending_done"
+      ],
+      "missed": [],
+      "marginal": {
+        "estimate": 0.0038461538461538464,
+        "lower": -0.03076923076923077,
+        "upper": 0.046153846153846156,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "fixed",
+      "right": "coverage",
+      "both": [
+        "all_unknown",
+        "arrival_conflict",
+        "bad_sum",
+        "drop_unchanged",
+        "early",
+        "entity_mix",
+        "evidence_dump",
+        "first_conflict",
+        "ignore_retraction",
+        "ignore_revoke",
+        "ignore_update",
+        "invent_unknown",
+        "miss_partial",
+        "never_expire",
+        "no_buffer",
+        "no_citation",
+        "no_json",
+        "one_proof",
+        "pending_done",
+        "sticky_revoke",
+        "suggestion",
+        "swap_proof",
+        "weak_source",
+        "wrong_evidence"
+      ],
+      "only_left": [
+        "duplicate_wins",
+        "old_revision"
+      ],
+      "only_right": [],
+      "missed": [],
+      "marginal": {
+        "estimate": -0.05,
+        "lower": -0.07692307692307693,
+        "upper": -0.023076923076923078,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    }
+  ],
+  "cost_units": "local byte-based token estimates, measured wall ms, no vendor charges",
+  "human_reviews": 0,
+  "system": "Linux",
+  "python": "3.12.16",
+  "elapsed_seconds": 21.280531660000634,
+  "peak_rss_platform_units": 43412,
+  "build_and_sign_ms": {
+    "p50": 42.94333500001812,
+    "p95": 51.28952300037781
+  },
+  "hash_records": "052241602592cc0af99e779bea0ab3d44ff9ff4be2325d51c1c704b67d69950f",
+  "hash_witnesses": "6fb7400ca1dd9b2249538a6c30b9c9704a732d60ba94209d8f43c327d07dbcaf"
+}
+Artifacts .local/benchmark-20261212-074946-833820
+.venv/bin/python -m dbe.archive evidence/study
+{'releases': 200, 'runs': 4480, 'attempts': 21896, 'external_calls': 0}
