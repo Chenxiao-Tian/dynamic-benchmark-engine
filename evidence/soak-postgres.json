@@ -1,0 +1,58 @@
+{
+  "profile": "local PostgreSQL / one API / separate worker processes / synthetic E02 / reserved-7",
+  "requested_seconds": 180,
+  "wall_seconds": 180.675,
+  "tenants": 3,
+  "clients": 6,
+  "workers": 2,
+  "jobs": 1430,
+  "attempts": 10010,
+  "replays": 144,
+  "idempotent_retries": 1430,
+  "errors": 0,
+  "audits_valid": 3,
+  "by_tenant": [
+    {
+      "jobs": 477,
+      "latency_ms": {
+        "p50": 728.53,
+        "p95": 1025.1,
+        "p99": 1378.41,
+        "max": 1582.34
+      }
+    },
+    {
+      "jobs": 477,
+      "latency_ms": {
+        "p50": 727.52,
+        "p95": 995.76,
+        "p99": 1574.5,
+        "max": 2093.49
+      }
+    },
+    {
+      "jobs": 476,
+      "latency_ms": {
+        "p50": 726.34,
+        "p95": 1031.65,
+        "p99": 1574.62,
+        "max": 1982.08
+      }
+    }
+  ],
+  "jobs_per_second": 7.915,
+  "enqueue_ms": {
+    "p50": 31.14,
+    "p95": 68.59,
+    "p99": 142.62,
+    "max": 451.14
+  },
+  "latency_ms": {
+    "p50": 727.08,
+    "p95": 1022.11,
+    "p99": 1456.67,
+    "max": 2093.49
+  },
+  "poll_ms": 80,
+  "rpm_per_tenant": 60000
+}

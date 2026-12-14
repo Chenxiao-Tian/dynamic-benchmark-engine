@@ -1,0 +1,26 @@
+{
+  "source_tree": "0738dae4a8d1f52bbc8dd3556c2df14d627cc232",
+  "scope": "synthetic local, drained queue, same signing root, old application created each fixture",
+  "checks": [
+    {
+      "backend": "sqlite",
+      "previous": 3,
+      "after": 5,
+      "old_report_digest_preserved": true,
+      "old_audit_prefix_preserved": true,
+      "legacy_idempotency_preserved_before_stop": true,
+      "new_run_passed": 7,
+      "stop_hides_both": true
+    },
+    {
+      "backend": "postgres",
+      "previous": 3,
+      "after": 5,
+      "old_report_digest_preserved": true,
+      "old_audit_prefix_preserved": true,
+      "legacy_idempotency_preserved_before_stop": true,
+      "new_run_passed": 7,
+      "stop_hides_both": true
+    }
+  ]
+}

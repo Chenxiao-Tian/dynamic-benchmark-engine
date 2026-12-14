@@ -8,14 +8,14 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, fetch-depth: 0}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
       - run: sha256sum --check --quiet SHA256SUMS
       - run: make setup
       - run: .venv/bin/python -m playwright install --with-deps chromium
-      - run: PG_BINDIR="$(pg_config --bindir)" make verify schema-check field-test restore-drill
+      - run: PG_BINDIR="$(pg_config --bindir)" make verify schema-check field-test restore-drill upgrade-test
       - run: PG_BINDIR="$(pg_config --bindir)" make soak-test SOAK_SECONDS=12
       - if: github.event_name == 'workflow_dispatch'
         run: make budget-test

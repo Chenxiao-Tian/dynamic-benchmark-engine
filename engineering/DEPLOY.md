@@ -16,7 +16,7 @@ PYTEST_ADDOPTS='-k test_deploy' .venv/bin/python -m checks.pg_integration
 | 独立进程 | 真实 HTTP、独立 API 与执行器、SQLite 以及临时 PostgreSQL | 同租户配置检查、迁移比对、最小权限断言、重启后重判。PostgreSQL 分支另用 `pg_dump` 和 `pg_restore` 切换到同一集群的空库 |
 | Compose | PostgreSQL、一次性迁移、API、执行器四项服务 | 需要镜像构建、真实容器健康检查、宿主回环端口访问、逻辑恢复、容器重建和完整业务断言全部成功。清理成功后才写出 JSON |
 
-2026-12-14 在本机 Python 3.12.16、PostgreSQL 16.2 下第一条路径 4 项通过。未在这个本机环境运行 Docker。容器验收以目标提交对应的 CI 或部署记录为准。两条路径都未覆盖跨主机故障、异地备份、真实用户数据、第三方模型账单或不受信代码。
+2026-12-14 在本机 Python 3.12.16、PostgreSQL 16.2 下第一条路径 4 项通过。另在 [GitHub Actions](https://github.com/Chenxiao-Tian/dynamic-benchmark-engine/actions/runs/49228757635/job/151447449052) 使用 Compose 2.38.2 跑通第二条路径，恢复报告与离线重判均逐项一致。后续变更需核对对应提交的 CI。两条路径都未覆盖跨主机故障、异地备份、真实用户数据、第三方模型账单或不受信代码。
 
 ## 业务断言
 

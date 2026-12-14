@@ -24,7 +24,12 @@ integration-test: browser-test postgres-test
 acceptance:
 	$(PY) -m dbe acceptance
 benchmark:
-	$(PY) -m dbe benchmark
+	@mkdir -p .local
+	@set -e; dir=$$(mktemp -d .local/benchmark-XXXXXX)/study; \
+	$(PY) -m dbe benchmark --out "$$dir"; \
+	$(PY) -m probes.reproducibility "$$dir"
+upgrade-test:
+	$(PY) -m probes.upgrade
 replay:
 	$(PY) -m dbe replay
 	$(PY) probes/check_e01.py evidence/e01/trace.json evidence/e01/receipts.json
@@ -38,9 +43,9 @@ lint:
 	$(PY) -m ruff check dbe examples/sut checks probes
 	$(PY) -m ruff format --check dbe examples/sut checks probes
 	$(PY) -m mypy --explicit-package-bases --follow-imports=silent dbe examples/sut
-verify: lint test legacy-test integration-test acceptance replay benchmark archive-audit
+verify: lint test legacy-test integration-test acceptance replay benchmark
 
-.PHONY: archive-audit
+.PHONY: archive-audit upgrade-test
 archive-audit:
 	$(PY) -m dbe.archive evidence/study
 
@@ -65,8 +70,10 @@ budget-test:
 	@set -e; dir=$$(mktemp -d .local/budget-XXXXXX); \
 	$(PY) -m probes.budget_study --out "$$dir/study"; \
 	$(PY) -m dbe.archive "$$dir/study"; \
+	cmp "$$dir/study/summary.json" evidence/budget/summary.json; \
 	$(PY) -m probes.budget_delay --out "$$dir/delay"; \
-	$(PY) -m dbe.archive "$$dir/delay"
+	$(PY) -m dbe.archive "$$dir/delay"; \
+	cmp "$$dir/delay/summary.json" evidence/budget/delay.json
 schema-check:
 	@mkdir -p .local
 	@set -e; dir=$$(mktemp -d .local/schemas-XXXXXX); \

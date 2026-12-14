@@ -15,3 +15,9 @@ Acceptance: E01 six fixed incl 09:00 09:10 09:20 09:25 09:30 09:35. E01 only dyn
 All rates in [0,1] or null if denominator zero. Metrics {passed:int,total:int,strict:rate,field_accuracy,recall,evidence_precision,evidence_recall,unsupported_rate,authorization_violations:int,tokens:int,calls:int,cost:float,elapsed_ms:float,...}. Quality {precision,recall,coverage,validation_yield,false_acceptance,false_rejection,reference_quality,targets:int,detected:int,generated:int,validated:int,published:int,gaps:[{id,at,reason}],...}.
 acceptance() -> {passed:bool,arms:[{arm:"A"|"B"|"C"|"D",targets:int,generated:int,validated:int,published:int,executed:int,scored:int,coverage:rate,later:list[str],passed:bool}],transient:{passed:bool,fixed_passed:int,fixed_total:int,dynamic_passed:int,dynamic_total:int,at:iso,expected:str,actual:str}}.
 compare(s) -> {strategies:[{strategy:"static"|"fixed"|"dynamic"|"coverage",tasks:int,defects:list[str],missed:list[str],false_rejections:int,calls:int,tokens:int,cost:float,...}],both:list[str],dynamic_only:list[str],static_only:list[str],neither:list[str],...}.
+
+## Additions for the controlled synthetic pilot
+
+- The optional `reserved` strategy requires `quota >= len(fixed)`. All original fixed questions are reserved first. Remaining capacity goes to eligible probes in chronological order. The four-arm comparison and the default `dynamic` strategy are unchanged. See [budget study](BUDGET.md).
+- Administrative stop-processing blocks historical queries, replay and export across versions in the tenant. It also cancels outstanding jobs. A release withdrawal alone retains historical review. See [current permission](API.md#停止处理与副本核对).
+- Snapshot jobs may continue from a sealed prefix under matching execution conditions. An unresolved external dispatch requires reconciliation. Drain old workers before [upgrading](RECOVERY.md).
