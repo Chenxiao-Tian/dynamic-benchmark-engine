@@ -247,3 +247,31 @@ def test_review_rollback_and_withdrawal(page: Page) -> None:
     expect(page.locator("#screen")).to_contain_text("已撤回")
     action(page, "verify-chain")
     expect(page.locator("#message")).to_contain_text("审计链完整性校验通过")
+
+
+def test_reserved_quota_validation_and_dispatch(page: Page) -> None:
+    go(page, "lab", "实验室")
+    page.locator("#strategy").select_option("reserved")
+    page.locator("#quota").fill("5")
+    action(page, "apply-lab")
+    expect(page.locator("#message")).to_contain_text("至少需要 6 道题")
+    page.locator("#quota").fill("6")
+    action(page, "apply-lab")
+    expect(page.locator("#message")).to_contain_text("6 / 6 题通过验证")
+    page.locator("#quota").fill("7")
+    action(page, "lab-run")
+    page.locator("#candidate").select_option("rule")
+    submit(page)
+    expect(page.locator("#judgment")).to_contain_text("逐字段判决", timeout=15_000)
+    with page.expect_download() as info:
+        action(page, "export-run")
+    rows = json.loads(info.value.path().read_text())["rows"]
+    assert [r["at"][11:16] for r in rows if r["channel"] == "fixed"] == [
+        "09:00",
+        "09:10",
+        "09:20",
+        "09:25",
+        "09:30",
+        "09:35",
+    ]
+    assert [r["at"][11:16] for r in rows if r["channel"] == "dynamic"] == ["09:23"]

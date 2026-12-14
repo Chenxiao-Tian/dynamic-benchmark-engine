@@ -323,7 +323,9 @@ export function lab({ bundle: b, scenario: s, data, acceptance, comparison, chos
       spec.detection,
     )}
     ${field('调度延迟（秒）', 'delay', spec.delay, 'number', 'min="0"') + field('题数上限', 'quota', spec.quota, 'number', 'min="1" max="256"')}
-    </div>${check('启用变化检测', 'detector', spec.detector)}
+    </div>
+    <p class="subtitle">「保留固定时点＋动态」先保留全部 ${s.fixed.length} 个固定检查点，再按时序用剩余额度增补变化题及所选诊断题。上限等于固定题数时不会增补。</p>
+    ${check('启用变化检测', 'detector', spec.detector)}
     <div class="group">${['negative', 'counterfactual', 'metamorphic'].map((k) => check(name(k), k, spec.channels.includes(k))).join('')}</div>
     ${select('被测系统与故障注入', 'inject', candidateOptions(data), chosen || 'rule')}
     <div class="actions">${btn('apply-lab', '验证试卷', 'check') + btn('lab-run', '开始评测', 'play', 'btn primary')}</div></div>`
@@ -347,11 +349,13 @@ export function lab({ bundle: b, scenario: s, data, acceptance, comparison, chos
       '策略与缺陷检出',
       compare(comparison),
       btn('compare', '比较四种策略', 'signal', 'btn'),
-      esc(s.title) + ' · 相同题数上限，实际调用与成本分别统计',
+      esc(s.title) + ' · 原四种策略各限六题，独立于上方实验配置，按实际调用统计',
     )
   )
 }
 export function labSpec(b) {
+  if ($('strategy').value === 'reserved' && Number($('quota').value) < b.scenario.fixed.length)
+    throw new Error('保留全部固定时点至少需要 ' + b.scenario.fixed.length + ' 道题，请提高题数上限。')
   return {
     ...b.spec,
     strategy: $('strategy').value,

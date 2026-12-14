@@ -40,6 +40,7 @@ export const routes = {
 }
 export const strategies = {
   dynamic: '变化驱动',
+  reserved: '保留固定时点＋动态',
   fixed: '固定时点',
   static: '静态',
   coverage: '覆盖引导',

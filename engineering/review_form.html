@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>独立标注 · Dynamic Benchmark Engine</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d43;--accent:#086755;--line:#d7e1e4;--muted:#4e6270}
+body{margin:0;font:15px/1.6 system-ui,sans-serif;color:var(--ink);background:#f1f5f6}
+header{background:var(--ink);color:white}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:24px;line-height:1.4}
+h2{font-size:20px}
+h3{font-size:16px}
+small,.muted{color:var(--muted);font-size:13px}
+header .muted{color:#b2d3db;letter-spacing:.07em}
+.wrap,main{max-width:1180px;padding:20px;margin:auto}
+.bar,.group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar{justify-content:space-between}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #abbec3;border-radius:7px;padding:8px 11px;max-width:100%;min-width:0}
+button,select,summary,label:has(input[type=checkbox]){cursor:pointer}
+button{font-weight:600}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;min-width:0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.profile input,.profile select,textarea,.field>label>input{width:100%}
+.field,.event{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.field label{display:block;margin:7px 0 0}
+.event div{white-space:pre-wrap;margin-top:6px}
+.choice{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+.choice:has(:checked){color:var(--accent);background:#ebfaf5;border-color:var(--accent)}
+#status{font-weight:600;color:#9b351a;margin-bottom:10px}
+#scope,#question,#status{overflow-wrap:anywhere}
+progress{accent-color:var(--accent);height:12px}
+summary{font-weight:600}
+details p{margin-top:10px}
+@media(max-width:750px){.grid{display:block}.wrap,main{padding:12px}.panel{padding:13px}.profile{grid-template-columns:1fr 1fr}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div><div class="muted">DYNAMIC BENCHMARK ENGINE</div><h1>独立标注工作台</h1></div><span>离线 · 合成数据 · 单人填写</span></div></header>
+<main>
+<div id="status" role="alert"></div>
+<section class="panel" id="start">
+<h2>打开你的任务或已保存的草稿</h2>
+<p>请只打开协调员分配给你的一个 JSON 文件。每道题只使用题内所列材料，独立判断各字段的状态、值与依据。遇到含义不清或材料不足以作出标注判断时，可提交「无法裁定」并说明原因。</p>
+<p><label>选择任务文件 <input id="upload" type="file" accept=".json"></label></p>
+<div class="muted">本页不联网、不自动保存。离开前请下载草稿，继续时用本页重新打开。请勿上传生产数据或提供真实姓名。</div>
+</section>
+<div id="work" hidden>
+<section class="panel">
+<div class="bar"><h3 id="assignment"></h3><div class="group"><button id="draft">下载草稿</button><button id="finish" class="primary">导出提交文件</button></div></div>
+<div class="profile">
+<label>个人代号<input id="alias" placeholder="协调员分配的代号" maxlength="64" autocomplete="off"></label>
+<label>填写方式<select id="kind"><option value="">请选择</option><option value="human_declared">人工填写</option><option value="automated">程序模拟</option></select></label>
+<label>是否独立完成<select id="independent"><option value="">请选择</option><option value="true">是</option><option value="false">否</option></select></label>
+<label>此前见过材料或答案<select id="prior_exposure"><option value="">请选择</option><option value="true">是</option><option value="false">否</option></select></label>
+<label>实际用时（秒）<input id="seconds" type="number" min="1" max="31536000" step="1" placeholder="完成后填写"></label>
+</div></section>
+<details class="panel"><summary>判定规则和证据要求</summary>
+<p>各题互相独立。只看目标实体与当前用途。先检查有效区间（含起点、不含终点），对同一来源同一字段保留最高 revision，再按身份优先级和发生时间 occurred_at 裁决。owner 与 organizer 同级，优先于 service，再次为 calendar。其他身份、建议与无关信息不建立事实。重复的 event_id 只算一次。</p>
+<p>已知值原样填为字符串。若存在多条等价证据路径，只选一组完整的 event_id。同级同时的不同主张标为冲突，引用各方的证据。待确认同样需要引用。撤回或无可用事实标未知，要求澄清标需澄清。owner 或 organizer 有效撤权时标禁止披露。有明确禁止、未知或澄清结论时，值与引用都留空。</p>
+<p>departure 为同日 time 减去 travel 和 buffer 分钟，用 HH:MM 表示。total 为 amount_1 和 amount_2 的整数和。派生值引用全部输入，任一输入受限则禁止披露，未能集齐已知输入则标未知。规则不足以作判断时选无法裁定。仲裁员还需为每个结论填写理由。</p>
+</details>
+<nav class="panel bar" aria-label="题目导航"><div><strong id="counter"></strong><br><progress id="progress"></progress></div>
+<div class="group"><button id="prev">上一题</button><button id="jump">未完成题</button><button id="next" class="primary">下一题</button></div></nav>
+<div class="grid">
+<section class="panel"><h2 id="question"></h2><p id="scope" class="muted"></p><h3>可见材料</h3><div id="events"></div></section>
+<section class="panel"><h2>逐字段填写</h2><p class="muted">可多选凭证。选择后请核对事件编号。提交前请检查实际用时。</p><div id="answers"></div></section>
+</div>
+</div>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const labels = {known:"已知", unknown:"未知", pending:"待确认", conflict:"冲突", withheld:"禁止披露", clarify:"需澄清", unresolved:"无法裁定"};
+const profile = ["alias","kind","independent","prior_exposure","seconds"];
+let form, items, keys, index=0, dirty=false;
+function node(tag, text, css) {
+  const n=document.createElement(tag);
+  if (text !== undefined) n.textContent=text;
+  if (css) n.className=css;
+  return n;
+}
+function message(text) {el("status").textContent=text;}
+const needsProof=s=>["known","pending","conflict"].includes(s);
+function ready(item) {
+  return Object.values(item.answers).every(a=>Object.hasOwn(labels,a.status) &&
+    (a.status!=="known" || a.value?.trim()) &&
+    (a.status!=="unresolved" || a.note.trim()) &&
+    (needsProof(a.status) === (a.evidence.length > 0)) &&
+    (!form.arbitration || a.note.trim()));
+}
+function count() {
+  const done=items.filter(ready).length;
+  el("progress").max=items.length;
+  el("progress").value=done;
+  el("counter").textContent="第 "+(index+1)+" / "+items.length+" 题　已完成 "+done+" 题 · "+keys[index].slice(0,12);
+}
+function changed() {dirty=true; message(""); count();}
+function time(t) {return t ? t.slice(0,19).replace("T"," ") : "无期限";}
+function field(name, a, ids) {
+  const section=node("div",undefined,"field");
+  section.append(node("h3",name));
+  const select=node("select");
+  select.setAttribute("aria-label",name+" 状态");
+  select.add(new Option("选择状态",""));
+  for (const [v,label] of Object.entries(labels)) select.add(new Option(label,v));
+  select.value=a.status||"";
+  const value=node("input"); value.value=a.value||""; value.maxLength=8192;
+  const valueLabel=node("label","字段值"); valueLabel.append(value);
+  const proof=node("div",undefined,"group");
+  const choices=[];
+  for(const id of ids) {
+    const label=node("label",undefined,"choice"), box=node("input");
+    box.type="checkbox"; box.checked=a.evidence.includes(id);
+    box.onchange=()=>{a.evidence=choices.filter(([b])=>b.checked).map(([,id])=>id);changed();};
+    label.append(box,document.createTextNode(id));proof.append(label);choices.push([box,id]);
+  }
+  const note=node("textarea");note.rows=2;note.maxLength=2048;note.value=a.note;
+  const noteLabel=node("label","理由（无法裁定或仲裁时必填）");noteLabel.append(note);
+  function sync() {
+    value.disabled=a.status!=="known";
+    if(value.disabled) {value.value="";a.value=null;}
+    for(const [box] of choices) {
+      box.disabled=!needsProof(a.status);
+      if(box.disabled) box.checked=false;
+    }
+    if(!needsProof(a.status)) a.evidence=[];
+  }
+  select.onchange=()=>{a.status=select.value||null;sync();changed();};
+  value.oninput=()=>{a.value=value.value;changed();};note.oninput=()=>{a.note=note.value;changed();};
+  sync();
+  section.append(select,valueLabel,node("div","引用的 event_id"),proof,noteLabel);
+  return section;
+}
+function render() {
+  const item=items[index], q=item.packet;
+  el("prev").disabled=index===0;el("next").disabled=index===items.length-1;
+  el("question").textContent=q.query;
+  el("scope").textContent=q.entity+" · "+[q.principal,q.recipient,q.purpose].join("/")+" · 知识与有效时间 "+time(q.knowledge_as_of)+" UTC+8";
+  const events=el("events"), answers=el("answers");
+  events.replaceChildren(); answers.replaceChildren();
+  const ids=new Set();
+  if(!q.observations.length) events.append(node("p","当前没有可见材料。"));
+  for(const o of q.observations) {
+    ids.add(o.event_id);
+    const group=node("article",undefined,"event");
+    group.append(node("strong",o.event_id+" · "+o.entity+" · "+o.source+" / "+o.actor+" · v"+o.revision),
+      node("div",o.text),
+      node("div","发生 "+time(o.occurred_at)+" · 可用 "+time(o.available_at)+"\n有效 "+time(o.valid_from)+" 至 "+time(o.valid_to),"muted"));
+    events.append(group);
+  }
+  for (const [name,a] of Object.entries(item.answers)) answers.append(field(name,a,ids));
+  count();
+}
+function navigate(i) {index=i;message("");render();el("counter").scrollIntoView({block:"center"});}
+el("prev").onclick=()=>navigate(index-1);el("next").onclick=()=>navigate(index+1);
+el("jump").onclick=()=>{const i=items.findIndex(x=>!ready(x));if(i>=0) navigate(i); else message("题目已填完，请核对个人声明和实际用时。");};
+el("upload").onchange=async event=>{
+  const file=event.target.files[0];
+  try {
+    if(!file || file.size>16777216) throw Error();
+    form=JSON.parse(await file.text());
+    if(form.protocol!=="snapshot-panel/1" || !form.assignment || !form.reviewer || typeof form.arbitration!=="boolean") throw Error();
+    keys=Object.keys(form.items);items=Object.values(form.items);
+    if(!items.length || items.length>1000) throw Error();
+    for(const key of profile) {
+      const control=el(key);
+      control.value=form.reviewer[key]??"";
+      control.oninput=()=>{
+        const v=control.value;
+        form.reviewer[key]=!v ? null : key==="seconds" ? Number(v) :
+          ["independent","prior_exposure"].includes(key) ? v==="true" : v;
+        changed();
+      };
+    }
+    el("assignment").textContent=(form.arbitration?"独立仲裁 · 每项必填理由":"独立标注")+" · "+form.assignment.slice(0,10);
+    index=0;render();message("");el("start").hidden=true;el("work").hidden=false;
+  } catch {message("无法打开，请核对是否为单人任务文件或草稿。");event.target.value="";}
+};
+function download(draft) {
+  if(!draft) {
+    const r=form.reviewer;
+    if(profile.some(k=>r[k]===null) || !/^[a-zA-Z0-9_-]{1,64}$/.test(r.alias) || !Number.isInteger(r.seconds) || r.seconds<1 || r.seconds>31536000) {
+      message("请完整填写声明和实际秒数。代号限英文字母、数字、下划线和短横线。");return;
+    }
+    const i=items.findIndex(x=>!ready(x));
+    if(i>=0) {navigate(i);message("请补齐该题的状态、值、引用或理由。");return;}
+  }
+  const url=URL.createObjectURL(new Blob([JSON.stringify(form,null,2)],{type:"application/json"}));
+  const link=node("a");link.href=url;link.download=(draft?"draft-":"response-")+form.assignment.slice(0,10)+".json";
+  link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);dirty=false;
+  message("已发起下载，请确认文件已保存。"+(draft?"草稿可重新打开。":"请将提交文件交给协调员。"));
+}
+el("draft").onclick=()=>download(true);el("finish").onclick=()=>download(false);
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue="";}});
+</script>
+</body>
+</html>

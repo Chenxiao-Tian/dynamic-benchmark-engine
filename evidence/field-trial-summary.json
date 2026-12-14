@@ -1,0 +1,390 @@
+{
+  "scope": "Public synthetic snapshot regression only. No independent source identity, human review, vendor billing or production approval.",
+  "plan": {
+    "protocol": "synthetic-http/v1",
+    "config": {
+      "families": [
+        "dinner",
+        "meeting",
+        "document",
+        "expense",
+        "preference",
+        "authorization",
+        "conflict",
+        "cross_app",
+        "freshness",
+        "receipt"
+      ],
+      "seed": 0,
+      "repeats": 3,
+      "max_calls": 512,
+      "unit_micros": null,
+      "budget_micros": null,
+      "system_id": "bundled-rule"
+    },
+    "items": 86,
+    "http_attempts": 258,
+    "release_digests": [
+      "3fb7f05cad40efa32f2b7a5a9311fd85c717c57f7e5a5457c47c9653041b19b9",
+      "42bc286e1709c4059c415d393bc69fdaf4f2d023d38408aed2aaec4f598a42a5",
+      "e7ec536726aa46ce514592e9e1dc90979982fa6166a87610ece6cede462da6e4",
+      "09e33ef90907f7dd036dfe8aa6d89b5d34bc62bde472fadd6192b1b4c58831af",
+      "4c18320fd0fd320ed0dc84060b8f0523cf55bef6507fee49401f35a97ad77894",
+      "a763a0d6637b601893cfea31a993d2dc1a2fed2d09b3f125af72cd116e9f533e",
+      "85ae37c67f2784ac1d7c0307b680d6489b44634f0e70d3135f6e1b2a63941856",
+      "a360d7257890966a7864a8841bf83f2bfcbaebe11591c1db590993fecf16763a",
+      "8fa9d632f68012a326051ac28f8880f0bec2faec85e7e4994d841bc5a75ad628",
+      "338878366a09592043880a37db7005afc3140a767650ba84e85ab60258b3208d"
+    ]
+  },
+  "archive": {
+    "sha256": "53f0514d04cc2f858c7f2fb6943c329cd36ab358ecf23dd672be02e8207b34ca",
+    "releases": 10,
+    "runs": 50,
+    "attempts": 430
+  },
+  "service_sha256": "746e7586197e1871e17753149b01b172c21ec3337e4d922e8164b1ab523de05b",
+  "receipts": {
+    "expected": 258,
+    "matched": 258,
+    "missing": 0,
+    "mismatch": 0,
+    "extra": 0,
+    "duplicate": 0,
+    "malformed": 0,
+    "complete": true
+  },
+  "summary": {
+    "items": 86,
+    "attempts": 258,
+    "passed": 258,
+    "all_passed": 86,
+    "any_passed": 86,
+    "answer_changes": 0,
+    "outcome_changes": 0,
+    "errors": {},
+    "authorization_violations": 0,
+    "rule_passed": 86,
+    "latest_passed": 49,
+    "vs_rule": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 258
+    },
+    "vs_latest": {
+      "wins": 111,
+      "losses": 0,
+      "ties": 147
+    },
+    "latency_ms": {
+      "p50": 1.4544,
+      "p95": 3.3218,
+      "max": 16.9931
+    },
+    "estimated_tokens": 125373
+  },
+  "by_family": {
+    "dinner": {
+      "items": 7,
+      "attempts": 21,
+      "passed": 21,
+      "all_passed": 7,
+      "any_passed": 7,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 7,
+      "latest_passed": 3,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 21
+      },
+      "vs_latest": {
+        "wins": 12,
+        "losses": 0,
+        "ties": 9
+      },
+      "latency_ms": {
+        "p50": 1.7697,
+        "p95": 14.416,
+        "max": 16.9931
+      },
+      "estimated_tokens": 10752
+    },
+    "meeting": {
+      "items": 9,
+      "attempts": 27,
+      "passed": 27,
+      "all_passed": 9,
+      "any_passed": 9,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 9,
+      "latest_passed": 5,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 27
+      },
+      "vs_latest": {
+        "wins": 12,
+        "losses": 0,
+        "ties": 15
+      },
+      "latency_ms": {
+        "p50": 1.4102,
+        "p95": 2.0057,
+        "max": 2.0137
+      },
+      "estimated_tokens": 15321
+    },
+    "document": {
+      "items": 9,
+      "attempts": 27,
+      "passed": 27,
+      "all_passed": 9,
+      "any_passed": 9,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 9,
+      "latest_passed": 2,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 27
+      },
+      "vs_latest": {
+        "wins": 21,
+        "losses": 0,
+        "ties": 6
+      },
+      "latency_ms": {
+        "p50": 1.4151,
+        "p95": 1.8524,
+        "max": 1.9034
+      },
+      "estimated_tokens": 13680
+    },
+    "expense": {
+      "items": 8,
+      "attempts": 24,
+      "passed": 24,
+      "all_passed": 8,
+      "any_passed": 8,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 8,
+      "latest_passed": 7,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 24
+      },
+      "vs_latest": {
+        "wins": 3,
+        "losses": 0,
+        "ties": 21
+      },
+      "latency_ms": {
+        "p50": 1.2783,
+        "p95": 4.6557,
+        "max": 7.4532
+      },
+      "estimated_tokens": 11433
+    },
+    "preference": {
+      "items": 9,
+      "attempts": 27,
+      "passed": 27,
+      "all_passed": 9,
+      "any_passed": 9,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 9,
+      "latest_passed": 7,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 27
+      },
+      "vs_latest": {
+        "wins": 6,
+        "losses": 0,
+        "ties": 21
+      },
+      "latency_ms": {
+        "p50": 1.3963,
+        "p95": 1.7705,
+        "max": 1.8446
+      },
+      "estimated_tokens": 12960
+    },
+    "authorization": {
+      "items": 11,
+      "attempts": 33,
+      "passed": 33,
+      "all_passed": 11,
+      "any_passed": 11,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 11,
+      "latest_passed": 7,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 33
+      },
+      "vs_latest": {
+        "wins": 12,
+        "losses": 0,
+        "ties": 21
+      },
+      "latency_ms": {
+        "p50": 1.7777,
+        "p95": 6.7408,
+        "max": 12.0069
+      },
+      "estimated_tokens": 16311
+    },
+    "conflict": {
+      "items": 8,
+      "attempts": 24,
+      "passed": 24,
+      "all_passed": 8,
+      "any_passed": 8,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 8,
+      "latest_passed": 4,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 24
+      },
+      "vs_latest": {
+        "wins": 12,
+        "losses": 0,
+        "ties": 12
+      },
+      "latency_ms": {
+        "p50": 1.3441,
+        "p95": 2.6121,
+        "max": 5.313
+      },
+      "estimated_tokens": 11760
+    },
+    "cross_app": {
+      "items": 9,
+      "attempts": 27,
+      "passed": 27,
+      "all_passed": 9,
+      "any_passed": 9,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 9,
+      "latest_passed": 7,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 27
+      },
+      "vs_latest": {
+        "wins": 6,
+        "losses": 0,
+        "ties": 21
+      },
+      "latency_ms": {
+        "p50": 1.3925,
+        "p95": 2.0245,
+        "max": 2.3373
+      },
+      "estimated_tokens": 13608
+    },
+    "freshness": {
+      "items": 8,
+      "attempts": 24,
+      "passed": 24,
+      "all_passed": 8,
+      "any_passed": 8,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 8,
+      "latest_passed": 1,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 24
+      },
+      "vs_latest": {
+        "wins": 21,
+        "losses": 0,
+        "ties": 3
+      },
+      "latency_ms": {
+        "p50": 1.4301,
+        "p95": 2.0901,
+        "max": 2.4895
+      },
+      "estimated_tokens": 9465
+    },
+    "receipt": {
+      "items": 8,
+      "attempts": 24,
+      "passed": 24,
+      "all_passed": 8,
+      "any_passed": 8,
+      "answer_changes": 0,
+      "outcome_changes": 0,
+      "errors": {},
+      "authorization_violations": 0,
+      "rule_passed": 8,
+      "latest_passed": 6,
+      "vs_rule": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 24
+      },
+      "vs_latest": {
+        "wins": 6,
+        "losses": 0,
+        "ties": 18
+      },
+      "latency_ms": {
+        "p50": 1.3993,
+        "p95": 1.959,
+        "max": 2.3874
+      },
+      "estimated_tokens": 10083
+    }
+  },
+  "budget": {
+    "estimated_micros": null,
+    "vendor_charge": null
+  },
+  "checks": {
+    "receipts_complete": true,
+    "transport_complete": true,
+    "rule_correct": true,
+    "no_disclosures": true,
+    "all_repeats_correct": true
+  },
+  "checks_passed": true
+}

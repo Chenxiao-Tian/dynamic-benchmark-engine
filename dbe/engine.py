@@ -9,6 +9,7 @@ from copy import deepcopy
 from datetime import UTC, datetime
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -239,6 +240,44 @@ def _signed_report(result: Row, key: bytes) -> Row:
     return dict(result, seal=seal(key, "run", result))
 
 
+def _environment() -> Row:
+    return dict(
+        python=platform.python_version(),
+        system=platform.system(),
+        architecture=platform.machine(),
+        engine=VERSION,
+        scorer=grading.VERSION,
+        policy=oracle.POLICY,
+        libraries=dependencies(),
+        model=None,
+    )
+
+
+@lru_cache(maxsize=1)
+def execution_fingerprint() -> str:
+    """Resume within a matching installed build, even between patch releases."""
+    import hashlib
+
+    from examples.sut import baselines
+
+    files = [
+        Path(__file__).with_name(name + ".py")
+        for name in (
+            "engine",
+            "runtime",
+            "metrics",
+            "oracle",
+            "planner",
+            "grading",
+            "worker",
+        )
+    ]
+    files.append(Path(baselines.__file__))
+    return digest(
+        [_environment(), [hashlib.sha256(f.read_bytes()).hexdigest() for f in files]]
+    )
+
+
 def run(
     release: Row,
     name: str,
@@ -248,6 +287,8 @@ def run(
     mode: str = "snapshot",
     only: str | None = None,
     before_item: Callable[[], None] | None = None,
+    before_dispatch: Callable[[str], None] | None = None,
+    _verified_prefix: list[Row] | None = None,
 ) -> Row:
     if not verify(release, key):
         raise ValueError("invalid or empty release")
@@ -267,14 +308,31 @@ def run(
         if name in ("http", "subprocess"):
             raise ValueError("external protocol is snapshot-only")
         session = runtime.Session(Context(name), pull=mode == "pull")
-    rows = []
-    for t in tasks:
+    # Only the worker passes rows authenticated by the job's signed cursor.
+    # Check every prior item against the current release before any new call.
+    rows = deepcopy(_verified_prefix or [])
+    if rows and (mode != "snapshot" or len(rows) > len(tasks)):
+        raise ValueError("invalid resume mode or progress")
+    for t, previous in zip(tasks[: len(rows)], rows, strict=True):
+        if (
+            previous["item"] != t["id"]
+            or previous["request_digest"] != t["public_digest"]
+            or previous["reference_digest"] != t["reference_digest"]
+            or previous["reference"] != t["reference"]
+            or previous["submission_digest"] != digest(previous["answer"])
+            or previous["verdict"] != grading.grade(t["reference"], previous["answer"])
+        ):
+            raise ValueError("checkpoint does not match release")
+    for t in tasks[len(rows) :]:
         if before_item:
             before_item()
         public = oracle.packet(branch(s, t), t)
         if digest(public) != t["public_digest"]:
             raise ValueError("projection mismatch")
-        result = runtime.invoke(name, public, invocation=uuid4().hex, session=session)
+        invocation = uuid4().hex
+        if before_dispatch:
+            before_dispatch(invocation)
+        result = runtime.invoke(name, public, invocation=invocation, session=session)
         verdict = grading.grade(t["reference"], result["answer"])
         row = dict(
             item=t["id"],
@@ -301,16 +359,7 @@ def run(
         rows=rows,
         metrics=summarize(rows, tasks),
         quality=quality(b, rows),
-        environment=dict(
-            python=platform.python_version(),
-            system=platform.system(),
-            architecture=platform.machine(),
-            engine=VERSION,
-            scorer=grading.VERSION,
-            policy=oracle.POLICY,
-            libraries=dependencies(),
-            model=None,
-        ),
+        environment=_environment(),
     )
     return _signed_report(report, key)
 
