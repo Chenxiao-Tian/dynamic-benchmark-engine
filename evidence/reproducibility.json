@@ -1,0 +1,8 @@
+{
+  "streams": 40,
+  "stable_sha256": "29fb9261b46ce53f7a4e090791ac0b21deafa266156914068c56258d5fd0e94b",
+  "releases": 200,
+  "runs": 4480,
+  "attempts": 21896,
+  "external_calls": 0
+}

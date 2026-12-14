@@ -1,0 +1,87 @@
+{
+  "scope": "Exploratory synthetic replay. Logical dispatch only. Rule adapter, no model charges.",
+  "streams": 40,
+  "streams_digest": "86cf545a0ffbaeb0e860067f073aa6f0abc9f5d23948877e7308190e83788e71",
+  "arms": [
+    {
+      "quota": 7,
+      "delay_s": 30,
+      "calls": 280,
+      "tokens": 133343,
+      "passed": 280,
+      "failures": 0,
+      "scored": 40,
+      "targets": 108,
+      "gaps": {
+        "quota": 68
+      }
+    },
+    {
+      "quota": 7,
+      "delay_s": 60,
+      "calls": 280,
+      "tokens": 133695,
+      "passed": 280,
+      "failures": 0,
+      "scored": 40,
+      "targets": 108,
+      "gaps": {
+        "quota": 64,
+        "missed_window": 4
+      }
+    },
+    {
+      "quota": 7,
+      "delay_s": 180,
+      "calls": 279,
+      "tokens": 134315,
+      "passed": 279,
+      "failures": 0,
+      "scored": 39,
+      "targets": 108,
+      "gaps": {
+        "scheduled_overlap": 36,
+        "quota": 29,
+        "missed_window": 4
+      }
+    },
+    {
+      "quota": 11,
+      "delay_s": 30,
+      "calls": 348,
+      "tokens": 168773,
+      "passed": 348,
+      "failures": 0,
+      "scored": 108,
+      "targets": 108,
+      "gaps": {}
+    },
+    {
+      "quota": 11,
+      "delay_s": 60,
+      "calls": 344,
+      "tokens": 167249,
+      "passed": 344,
+      "failures": 0,
+      "scored": 104,
+      "targets": 108,
+      "gaps": {
+        "missed_window": 4
+      }
+    },
+    {
+      "quota": 11,
+      "delay_s": 180,
+      "calls": 308,
+      "tokens": 149604,
+      "passed": 308,
+      "failures": 0,
+      "scored": 68,
+      "targets": 108,
+      "gaps": {
+        "scheduled_overlap": 36,
+        "missed_window": 4
+      }
+    }
+  ]
+}

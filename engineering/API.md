@@ -40,13 +40,27 @@ assert api(path + "/replay", {}) == api(path + "/export")
 print(job["report"]["metrics"])
 ```
 
+## 调度与预算
+
+`POST /preview` 和 `POST /releases` 的 strategy 支持 static、fixed、dynamic、coverage、reserved。默认 dynamic。reserved 先保留全部固定时点，剩余额度再按时间分配。例如 `{"strategy":"reserved","quota":9,"delay":60}` 与 scenario 一并提交。额度小于固定时点数返回 422。delay 使用模拟秒，quota 限整卷题数，budget 控制每题资源。历史四策略比较保持原有实验设计。见[预算试验](BUDGET.md)。
+
+## 停止处理与副本核对
+
+撤回单张试卷后，评审者仍能按历史版本重判。需要停止处理某个场景时，管理员向 `/scenarios/{id}/stop-processing` 发送 `{"reason":"withdrawn"}`，另可选 expired 或 operator_hold。三个原因均为持久停用，当前没有恢复入口。相同原因重提返回最新处置状态，换原因返回 409。停止令和副本回执各自按业务标识去重。
+
+同一租户、同一场景 ID 下的所有试卷在同一写事务内撤回，排队和运行中作业取消，已提交的旧答卷无法再经控制面读取、导出或重判。停用后新请求返回 404，列表在分页前过滤。已启动的读事务和在途外部调用可能继续完成，必须单独核对。该机制无法识别改名后重新输入的数据，也不能控制数据库管理员、既有导出或其他服务的独立副本。合成配方和静态研究摘要仍可使用。
+
+用响应中的 `scope` 查询处置进度。只有保留期已过并成功执行 DELETE 才会清除 online 待办。backups、candidate、exports 三类副本须分别核实，在 /receipts 提交 target、disposition（deleted 或 not_applicable）及外部证明文件的小写 64 位十六进制 SHA-256。重复相同凭据可重试，覆盖原回执返回 409。审计记录保留原对象标识，禁止在 ID 中使用个人信息。删除后保留租户范围的停用摘要，拒绝同一 ID 再次进入。迁移签名材料时须同步验证历史停止令。
+
+pending 为空仅代表已记录处置声明。返回值 `external_deletion_verified` 始终为 false，外部证据本体和独立核验由数据负责人保管。恢复旧备份前要比对[审计见证](ANCHOR.md)、最新停用清单和在途请求。
+
 ## 身份、配额与幂等
 
 - `DBE_TOKENS` 是令牌到身份的 JSON 映射，值为 `{"tenant":"lab","role":"reviewer"}` 等记录。每个令牌最少 16 个 ASCII 字符，建议用密码学随机数生成至少 32 字节。客户端发送 `Authorization: Bearer <token>`。令牌由服务端映射到唯一租户，客户端不能提交租户字段切换权限。
 - `viewer` 仅可读取 `/bootstrap` 汇总和受保护的根路径 `/metrics`。查看参考、预览、创建、运行、审查与发布均要求 `reviewer` 或 `admin`。`admin` 还可以执行保留期满后的删除。当前演示未做独立作者、复核员和签发人分权。
 - 单机无配置模式只适合可信进程共用的开发机，仅开放回环请求。不要将此模式经代理转发，也不要让未受信任的服务与控制面共享网络。HTTP 考生要求启用令牌、配置 `DBE_SUT_URL` 且该端点通过运行器白名单。
 - 控制面 POST 限制 1,000,000 字节，拒绝重复 JSON 键和分块上传。列表参数为 `limit`（1 至 100，默认 50）、`offset`（默认 0）。每个进程按租户限流，默认每分钟 600 次，可调整 `DBE_RPM`。队列每租户至多 64 个待执行或执行中作业。
-- 持久化写请求可带 `Idempotency-Key`，最长 128 字符。租户内同键同内容返回原始响应。同键换请求返回 409。轮询作业状态时请查询作业 ID。纯预览、制卷对照和实验每次都会重新计算。删除会清空该租户的幂等响应缓存，客户端应同步废弃旧键。
+- 持久化写请求可带 `Idempotency-Key`，最长 128 字符。租户内同键同内容返回原始响应。同键换请求返回 409。轮询作业状态时请查询作业 ID。纯预览、制卷对照和实验每次都会重新计算。停用或删除时只清理对应场景的新版幂等响应。升级前未记录所属场景的旧缓存会在该租户首次停用或删除时一并清理，升级前须排空旧请求和重试。
 - 错误响应形如 `{"detail":"record unavailable"}`，跟踪编号在 `X-Request-ID`。401 为凭证无效，403 为拒绝访问，404 为查无记录，409 为状态冲突，413 为超限，422 为输入错误，429 为限流，503 为未通过启动门禁。
 
 ## 端点
@@ -64,6 +78,9 @@ print(job["report"]["metrics"])
 | GET /scenarios/{id}/versions | 分页 | revision、created_at、digest |
 | POST /scenarios/{id}/observations | Observation | 按投递 ID 幂等追加，返回新版本。重复投递用新 id、同 event_id |
 | GET /scenarios/{id}/changes | 无 | 重新运行默认检测器 |
+| POST /scenarios/{id}/stop-processing | reason | 管理员永久停用场景全部版本，返回处置状态和 scope |
+| GET /processing-stops/{scope} | 无 | 管理员查询处理停止令和待处置副本 |
+| POST /processing-stops/{scope}/receipts | target、disposition、evidence_sha256 | 管理员登记已核对凭据的摘要 |
 | DELETE /scenarios/{id} | 无 | 须先撤回活跃发布并满足保留期限。返回删除审计 |
 | POST /releases | 同 /preview | 通过校验后原子保存场景、签名和发布摘要 |
 | GET /releases | 分页 | 发布摘要数组 |
@@ -91,11 +108,11 @@ print(job["report"]["metrics"])
 
 ## 持久化和恢复
 
-默认 `DBE_DATABASE=.local/dbe.sqlite3`。SQLite 使用 WAL 与外键，写入时使用立即事务。PostgreSQL 使用 `postgresql://` 连接字符串、租户事务级 advisory lock 和一致性读快照。数据库维护者需配置 `DBE_SIGNING_KEY` 及 `DBE_TOKENS`。三次迁移的 SQL 摘要记录在 migrations 表。已应用的 SQL 被改写会阻止启动。生产环境仍需最小权限数据库角色、RLS、独立密钥托管和正式迁移窗口。
+默认 `DBE_DATABASE=.local/dbe.sqlite3`。SQLite 使用 WAL 与外键，写入时使用立即事务。PostgreSQL 使用 `postgresql://` 连接字符串、租户事务级 advisory lock 和一致性读快照。数据库维护者需配置 `DBE_SIGNING_KEY` 及 `DBE_TOKENS`。五次迁移的 SQL 摘要记录在 migrations 表。已应用的 SQL 被改写会阻止启动。Compose 在独立迁移后使用受限应用角色。生产环境仍需核对租户隔离、独立密钥托管和正式迁移窗口。
 
 持久化的场景版本按投递索引，发布内容与摘要同事务保存。保存新场景立即停用旧发布。常规发布不能隐式恢复历史草稿。显式保存是授权编辑操作，真实生产环境还需将处理权接入外部政策服务。按租户派生 HMAC 密钥，签署发布、检查点、报告和审计链。HMAC 校验要求共享密钥，外部审查者不能仅凭发行包确认来源。审计尾部截断仍需外部可信锚点。
 
-`DBE_WORKER=1` 时每个应用进程内运行一个执行线程。租约 120 秒，提交检查点续约。每次调度前检查租约和取消状态，过期代次不得写入。已封存完整报告在单独事务中确认。若完整报告已写入而进程退出，恢复时校验并重判，再确认一次，无需重新调用。若仅保存部分检查点，本地候选重跑整卷，保留前一代记录，至多三代。HTTP 未知结果进入 dead，须按调用 ID 对账，不能自动重新发出。
+`DBE_WORKER=1` 时每个应用进程内运行一个执行线程。租约 120 秒，提交检查点续约。每次调度前检查租约和取消状态，过期代次不得写入。已封存完整报告在单独事务中确认。若完整报告已写入而进程退出，恢复时校验并重判，再确认一次，无需重新调用。独立快照可从已验证前缀续跑。部分外部快照须固定 DBE_SUT_REVISION，未知投递结果进入 dead，不自动重发。推送和拉取需重建会话。详见[恢复规则](RECOVERY.md)。
 
 `DBE_RETENTION_DAYS` 默认为 30，约束主动删除的最低数据年龄，从最新场景版本起算。删除级联移除场景、投递、发布、审查正文、作业和检查点，保留审计链和非敏感对象 ID。不要在 ID 中存放隐私。备份、日志和外部候选的独立副本须另行处置。没有自动定时清理或物理擦除保证。
 
@@ -122,4 +139,4 @@ PG_BINDIR="$(pg_config --bindir)" python -m checks.pg_integration
 DBE_TEST_POSTGRES=postgresql://localhost/dbe_test python -m pytest -q checks/test_api.py
 ```
 
-本次临时集群使用 pgserver 0.1.4 提供的 PostgreSQL 16.2 二进制。仅限测试。启动器以随机密码在回环端口创建临时 SCRAM 集群并在退出时关闭。16 项包含 13 个常规测试和 3 个额外 PostgreSQL 回归，原始输出见 `evidence/postgres.txt`。运行环境的 Unix 套接字创建被拒绝，因此采用本机 TCP。未做 PostgreSQL 高可用、备库切换、压力或灾备演练。
+临时集群使用 pgserver 0.1.4 提供的 PostgreSQL 16.2，限本机测试。历史输出见 `evidence/postgres.txt`。本轮脚本运行控制、恢复、双进程、处理许可和见证共 60 项检查，包含部分 SQLite 重复项。[部署说明](DEPLOY.md)与[上线复核](READINESS.md)列出了覆盖范围。生产高可用与跨机切换待验证。

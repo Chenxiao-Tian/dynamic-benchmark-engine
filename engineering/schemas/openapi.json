@@ -559,6 +559,173 @@
         ]
       }
     },
+    "/api/v1/scenarios/{sid}/stop-processing": {
+      "post": {
+        "summary": "Stop Processing",
+        "operationId": "stop_processing_api_v1_scenarios__sid__stop_processing_post",
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Sid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Stop"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Stop Processing Api V1 Scenarios  Sid  Stop Processing Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/v1/processing-stops/{scope}": {
+      "get": {
+        "summary": "Processing State",
+        "operationId": "processing_state_api_v1_processing_stops__scope__get",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Processing State Api V1 Processing Stops  Scope  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/v1/processing-stops/{scope}/receipts": {
+      "post": {
+        "summary": "Receipt",
+        "operationId": "receipt_api_v1_processing_stops__scope__receipts_post",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Scope"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Receipt Api V1 Processing Stops  Scope  Receipts Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
     "/api/v1/scenarios/{sid}/observations": {
       "post": {
         "summary": "Append",
@@ -2061,6 +2228,40 @@
         ],
         "title": "Observation"
       },
+      "Receipt": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "backups",
+              "candidate",
+              "exports"
+            ],
+            "title": "Target"
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "deleted",
+              "not_applicable"
+            ],
+            "title": "Disposition"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Evidence Sha256"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target",
+          "disposition",
+          "evidence_sha256"
+        ],
+        "title": "Receipt"
+      },
       "Review": {
         "properties": {
           "scenario_id": {
@@ -2245,7 +2446,8 @@
               "fixed",
               "static",
               "dynamic",
-              "coverage"
+              "coverage",
+              "reserved"
             ],
             "title": "Strategy",
             "default": "dynamic"
@@ -2382,6 +2584,25 @@
           "candidate"
         ],
         "title": "Start"
+      },
+      "Stop": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "withdrawn",
+              "expired",
+              "operator_hold"
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "Stop"
       },
       "ValidationError": {
         "properties": {

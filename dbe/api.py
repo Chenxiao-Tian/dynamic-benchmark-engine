@@ -24,7 +24,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
-from . import oracle, runtime, scenarios
+from . import grants, oracle, runtime, scenarios
 from .models import ID, Closed, EvaluationSpec, Observation, Scenario, Time
 from .research import research_snapshot
 from .store import Conflict, Record, Store, Tx, digest, encode
@@ -157,17 +157,48 @@ def _seed(store: Store, tenant: str) -> None:
         process(store, tenant, "initial-demo")
 
 
+def _scope(req: Request, tx: Tx, payload: Any = None) -> str:
+    """Resolve server-side ownership before any cached response or historical read."""
+    args = req.path_params
+    if "jid" in args:
+        return grants.job_scope(tx, args["jid"])
+    if "rid" in args:
+        return grants.release_scope(tx, args["rid"])
+    if "sid" in args:
+        if req.method == "DELETE":
+            return tx.seal("processing", args["sid"])
+        return grants.enforce(tx, args["sid"])
+    if isinstance(payload, dict):
+        if "scenario" in payload:
+            return grants.enforce(tx, payload["scenario"]["id"])
+        if "scenario_id" in payload:
+            return grants.enforce(tx, payload["scenario_id"])
+        if "release_id" in payload:
+            return grants.release_scope(tx, payload["release_id"])
+        if "id" in payload:
+            return grants.enforce(tx, payload["id"])
+    return ""
+
+
 def mutate(req: Request, payload: Any, fn: Callable[[Tx], Any]) -> Any:
     token = req.headers.get("Idempotency-Key")
     if token and len(token) > 128:
         raise HTTPException(400, "key too long")
     with req.app.state.store.transaction(req.state.user.tenant, True) as tx:
-        return tx.once(token, [req.method, req.url.path, payload], lambda: fn(tx))
+        scope = _scope(req, tx, payload)
+        return tx.once(
+            token, [req.method, req.url.path, payload], lambda: fn(tx), scope=scope
+        )
 
 
 def read(req: Request, fn: Callable[[Tx], Any]) -> Any:
     with req.app.state.store.transaction(req.state.user.tenant) as tx:
+        _scope(req, tx)
         return fn(tx)
+
+
+def check_input(req: Request, scenario: Scenario) -> None:
+    read(req, lambda tx: grants.enforce(tx, scenario.id))
 
 
 def _pairs(pairs: list[tuple[str, Any]]) -> Record:
@@ -194,6 +225,10 @@ def create_app() -> FastAPI:
         app.state.counters = Counter()
         app.state.rates = {}
         tenants = sorted({u.tenant for u in users.values()} or {"demo"})
+        if "DBE_WORKER_TENANTS" in os.environ:
+            from .deploy_worker import check_tenants
+
+            check_tenants(tenants)
         from .experiments import acceptance
 
         try:
@@ -324,20 +359,21 @@ def create_app() -> FastAPI:
     @app.get("/metrics", response_class=PlainTextResponse)
     def metrics(req: Request) -> str:
         tenant = req.state.user.tenant
-        states = read(
-            req,
-            lambda tx: tx.all(
-                "SELECT status,count(*) AS n FROM jobs WHERE tenant=? GROUP BY status",
-                tx.tenant,
-            ),
-        )
-        lines = [f"dbe_worker_up {int(app.state.thread.is_alive())}"]
+        queue = read(req, lambda tx: tx.queue_metrics())
+        lines = [
+            f"dbe_worker_up {int(app.state.thread.is_alive())}",
+            f"dbe_embedded_worker_enabled {int(app.state.enabled)}",
+            f"dbe_processing_pending {queue['pending']}",
+            f"dbe_oldest_queued_seconds {queue['wait']}",
+        ]
         lines += [
             f'dbe_requests_total{{status="{code}"}} {total}'
             for (t, code), total in list(app.state.counters.items())
             if t == tenant
         ]
-        lines += [f'dbe_jobs{{status="{row["status"]}"}} {row["n"]}' for row in states]
+        for state in ("queued", "running", "completed", "failed", "cancelled", "dead"):
+            count = queue["counts"].get(state, 0)
+            lines.append(f'dbe_jobs{{status="{state}"}} {count}')
         return "\n".join(lines) + "\n"
 
     @router.get("/bootstrap")
@@ -381,17 +417,20 @@ def create_app() -> FastAPI:
             )
 
     @router.post("/preview")
-    def preview(spec: Spec) -> Record:
+    def preview(req: Request, spec: Spec) -> Record:
+        check_input(req, spec.scenario)
         return _build(spec)
 
     @router.post("/compose")
-    def compose(spec: Composition) -> Scenario:
+    def compose(req: Request, spec: Composition) -> Scenario:
+        check_input(req, spec.scenario)
         return Scenario.model_validate(
             scenarios.compose(spec.scenario.model_dump(), spec.components)
         )
 
     @router.post("/view")
-    def view(spec: View) -> Record:
+    def view(req: Request, spec: View) -> Record:
+        check_input(req, spec.scenario)
         args = spec.scenario.model_dump(), spec.at, spec.valid_at or spec.at
         return {
             "observations": oracle.visible(*args),
@@ -404,6 +443,7 @@ def create_app() -> FastAPI:
 
     @router.post("/scenarios")
     def save_scenario(req: Request, body: Scenario) -> Record:
+        check_input(req, body)
         scenario = scenarios.compile_scenario(body.model_dump())
 
         def save(tx: Tx) -> Record:
@@ -429,10 +469,30 @@ def create_app() -> FastAPI:
             ),
         )
 
-    @router.delete("/scenarios/{sid}")
-    def delete(req: Request, sid: ID) -> Record:
+    def admin(req: Request) -> None:
         if req.state.user.role != "admin":
             raise HTTPException(403, "admin required")
+
+    @router.post("/scenarios/{sid}/stop-processing")
+    def stop_processing(req: Request, sid: ID, body: grants.Stop) -> Record:
+        admin(req)
+        with req.app.state.store.transaction(req.state.user.tenant, True) as tx:
+            return grants.stop(tx, sid, body)
+
+    @router.get("/processing-stops/{scope}")
+    def processing_state(req: Request, scope: ID) -> Record:
+        admin(req)
+        return read(req, lambda tx: grants.status(tx, scope))
+
+    @router.post("/processing-stops/{scope}/receipts")
+    def receipt(req: Request, scope: ID, body: grants.Receipt) -> Record:
+        admin(req)
+        with req.app.state.store.transaction(req.state.user.tenant, True) as tx:
+            return grants.acknowledge(tx, scope, body)
+
+    @router.delete("/scenarios/{sid}")
+    def delete(req: Request, sid: ID) -> Record:
+        admin(req)
         cutoff = datetime.now(UTC) - timedelta(
             days=max(0, int(os.getenv("DBE_RETENTION_DAYS", "30")))
         )
@@ -463,6 +523,7 @@ def create_app() -> FastAPI:
     @router.post("/releases")
     def publish(req: Request, spec: Spec) -> Record:
         gate_required()
+        check_input(req, spec.scenario)
         bundle = _build(spec)
         return mutate(req, spec.model_dump(), lambda tx: _publish(tx, bundle, spec))
 
@@ -474,6 +535,7 @@ def create_app() -> FastAPI:
     def compare(req: Request, left: ID, right: ID) -> Record:
         def compare_sets(tx: Tx) -> Record:
             def items(rid: str) -> dict[str, str]:
+                grants.release_scope(tx, rid)
                 release = _checked(tx.release(rid), tx.key)
                 return {
                     t["id"]: digest(t["reference"]) for t in release["bundle"]["tasks"]
@@ -504,6 +566,7 @@ def create_app() -> FastAPI:
 
     @router.post("/releases/{rid}/revise")
     def revise(req: Request, rid: ID, spec: Source) -> Record:
+        check_input(req, spec.scenario)
         from .engine import revise as rebuild
 
         bundle = read(req, lambda tx: _checked(tx.release(rid), tx.key)["bundle"])
@@ -634,7 +697,8 @@ def create_app() -> FastAPI:
         return acceptance()
 
     @router.post("/experiments/compare")
-    def experiment(spec: Source) -> Record:
+    def experiment(req: Request, spec: Source) -> Record:
+        check_input(req, spec.scenario)
         from .experiments import compare
 
         return compare(spec.scenario.model_dump())
@@ -653,7 +717,9 @@ def create_app() -> FastAPI:
                 if path.startswith(PREFIX) or path == "/metrics":
                     for method, op in methods.items():
                         op["security"] = [{"token": []}]
-                        if method == "post":
+                        if method == "post" and not path.endswith(
+                            ("/stop-processing", "/receipts")
+                        ):
                             op.setdefault("parameters", []).append(
                                 {
                                     "name": "Idempotency-Key",

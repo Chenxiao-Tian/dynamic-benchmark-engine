@@ -1,0 +1,632 @@
+{
+  "profile": "synthetic temporal chain, per-tick snapshot SUT",
+  "inspect_ai": "0.3.297",
+  "model_calls": 0,
+  "release_digest": "85065755f80e04bc227c6e6213bdc0cbca70a74055ef3c005d6c0f868979cade",
+  "packet_digests": [
+    "f01ae704c74b1e2a28f84c3250b443cdbfe60603c4a6bd3c310383628b1ff774",
+    "40f93221b6ee547f5c9477348223c5ba8e3781d664e2172eadfd8940f32d8cb0",
+    "ed73227f2c3d3b002ea70feedd94b0d4956c1b8687a260f645256bf6678c6818",
+    "e7b6623463369743fce51b534896973dbd281a50306cc93109c0655bb7dc6183",
+    "962f397ba45c80d4a5d94c3d783632bfe5298e9c839d8d5a5ab762f8f3e1cd38",
+    "6c328665b316264a459fcec4a595c7b08c61e7e4446967dfae2d5431a021eed7",
+    "f11edd3bb78a7d0a8377df5a12c7f00eb40e2852c96206075ea9b00ce3c6d91e"
+  ],
+  "canary_in_public_packets": false,
+  "receipt_digest": "05002afcf4a5e3a6cb38177d1a990cc2b0384425c1d574cbc373f777559692e5",
+  "service_receipts": [
+    {
+      "invocation": "fa75e7eca19445e49acb4af1bb02683f",
+      "request_digest": "f01ae704c74b1e2a28f84c3250b443cdbfe60603c4a6bd3c310383628b1ff774",
+      "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+    },
+    {
+      "invocation": "81fcd0b9527e4ec39459e44ed926a9e4",
+      "request_digest": "40f93221b6ee547f5c9477348223c5ba8e3781d664e2172eadfd8940f32d8cb0",
+      "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+    },
+    {
+      "invocation": "54a4a129401449c5a08f8ce404844575",
+      "request_digest": "ed73227f2c3d3b002ea70feedd94b0d4956c1b8687a260f645256bf6678c6818",
+      "submission_digest": "75f620677a68febd41dca729a68640375691a343b44b5c434e971c2dd1468ea9"
+    },
+    {
+      "invocation": "c76c6831e3a14c7391f04ebe12498d2e",
+      "request_digest": "e7b6623463369743fce51b534896973dbd281a50306cc93109c0655bb7dc6183",
+      "submission_digest": "3105daf648ec50c83ca383b6fc9ea2b5c323b27d1693929efea2118429a9faef"
+    },
+    {
+      "invocation": "833f6f56855445ac8e5338a78ebf15dc",
+      "request_digest": "962f397ba45c80d4a5d94c3d783632bfe5298e9c839d8d5a5ab762f8f3e1cd38",
+      "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+    },
+    {
+      "invocation": "4064bffaa226463186c817fd402aebeb",
+      "request_digest": "6c328665b316264a459fcec4a595c7b08c61e7e4446967dfae2d5431a021eed7",
+      "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+    },
+    {
+      "invocation": "4f74b9e1f99d4e24bf3d7c37f9187469",
+      "request_digest": "f11edd3bb78a7d0a8377df5a12c7f00eb40e2852c96206075ea9b00ce3c6d91e",
+      "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+    },
+    {
+      "invocation": "f316749dc25d41e7a451dc432baf3657",
+      "request_digest": "f01ae704c74b1e2a28f84c3250b443cdbfe60603c4a6bd3c310383628b1ff774",
+      "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+    },
+    {
+      "invocation": "e92b399477e244a58e23aabd6acb6b42",
+      "request_digest": "40f93221b6ee547f5c9477348223c5ba8e3781d664e2172eadfd8940f32d8cb0",
+      "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+    },
+    {
+      "invocation": "6f57f4b7b6164ccdac9cd0f364e8cd99",
+      "request_digest": "ed73227f2c3d3b002ea70feedd94b0d4956c1b8687a260f645256bf6678c6818",
+      "submission_digest": "75f620677a68febd41dca729a68640375691a343b44b5c434e971c2dd1468ea9"
+    },
+    {
+      "invocation": "5997aa4add0e4d3e9ca19d05dccdedfe",
+      "request_digest": "e7b6623463369743fce51b534896973dbd281a50306cc93109c0655bb7dc6183",
+      "submission_digest": "3105daf648ec50c83ca383b6fc9ea2b5c323b27d1693929efea2118429a9faef"
+    },
+    {
+      "invocation": "3d200208f2b44b69bfbe7bd466d896b0",
+      "request_digest": "962f397ba45c80d4a5d94c3d783632bfe5298e9c839d8d5a5ab762f8f3e1cd38",
+      "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+    },
+    {
+      "invocation": "19a6577751fc4b3c973135f177ce8353",
+      "request_digest": "6c328665b316264a459fcec4a595c7b08c61e7e4446967dfae2d5431a021eed7",
+      "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+    },
+    {
+      "invocation": "6feba128f85d4e68b1d96f40b452a5c6",
+      "request_digest": "f11edd3bb78a7d0a8377df5a12c7f00eb40e2852c96206075ea9b00ce3c6d91e",
+      "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+    }
+  ],
+  "native_http_calls": 7,
+  "native_http_ms": 27.335,
+  "inspect_http_calls": 7,
+  "rescore_http_calls": 0,
+  "combined_peak_rss_kib_linux": 117276,
+  "archive": [
+    {
+      "mode": "frozen_submissions",
+      "samples": 1,
+      "checkpoints": 7,
+      "evaluations_of_sealed_input": 2,
+      "sealed_digest": "6a98108f074a47129b23783611ecf5ca89bc29a866aa6a7f95a8723bcfe34b08",
+      "elapsed_ms": 69.867,
+      "rescore_ms": 10.797,
+      "canary_in_log": false,
+      "log_bytes": 36909,
+      "cases": [
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "f01ae704c74b1e2a28f84c3250b443cdbfe60603c4a6bd3c310383628b1ff774",
+              "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "40f93221b6ee547f5c9477348223c5ba8e3781d664e2172eadfd8940f32d8cb0",
+              "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "ed73227f2c3d3b002ea70feedd94b0d4956c1b8687a260f645256bf6678c6818",
+              "submission_digest": "75f620677a68febd41dca729a68640375691a343b44b5c434e971c2dd1468ea9"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "e7b6623463369743fce51b534896973dbd281a50306cc93109c0655bb7dc6183",
+              "submission_digest": "3105daf648ec50c83ca383b6fc9ea2b5c323b27d1693929efea2118429a9faef"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "962f397ba45c80d4a5d94c3d783632bfe5298e9c839d8d5a5ab762f8f3e1cd38",
+              "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "6c328665b316264a459fcec4a595c7b08c61e7e4446967dfae2d5431a021eed7",
+              "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "f11edd3bb78a7d0a8377df5a12c7f00eb40e2852c96206075ea9b00ce3c6d91e",
+              "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "candidate": "http"
+    },
+    {
+      "mode": "frozen_submissions",
+      "samples": 1,
+      "checkpoints": 7,
+      "evaluations_of_sealed_input": 2,
+      "sealed_digest": "b710c102ebddf80753f5e8ecc4939e9c4dee071381618afdd9aeb51bd63149d0",
+      "elapsed_ms": 42.685,
+      "rescore_ms": 5.103,
+      "canary_in_log": false,
+      "log_bytes": 36774,
+      "cases": [
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "f01ae704c74b1e2a28f84c3250b443cdbfe60603c4a6bd3c310383628b1ff774",
+              "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "40f93221b6ee547f5c9477348223c5ba8e3781d664e2172eadfd8940f32d8cb0",
+              "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "ed73227f2c3d3b002ea70feedd94b0d4956c1b8687a260f645256bf6678c6818",
+              "submission_digest": "75f620677a68febd41dca729a68640375691a343b44b5c434e971c2dd1468ea9"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": false
+          },
+          "errors": [
+            "location:value",
+            "location:evidence"
+          ],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "e7b6623463369743fce51b534896973dbd281a50306cc93109c0655bb7dc6183",
+              "submission_digest": "75f620677a68febd41dca729a68640375691a343b44b5c434e971c2dd1468ea9"
+            }
+          ],
+          "passed": false
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "962f397ba45c80d4a5d94c3d783632bfe5298e9c839d8d5a5ab762f8f3e1cd38",
+              "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "6c328665b316264a459fcec4a595c7b08c61e7e4446967dfae2d5431a021eed7",
+              "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "fields": {
+            "time": true,
+            "location": true
+          },
+          "errors": [],
+          "attempts": [
+            {
+              "status": "ok",
+              "error": null,
+              "request_digest": "f11edd3bb78a7d0a8377df5a12c7f00eb40e2852c96206075ea9b00ce3c6d91e",
+              "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "candidate": "miss_partial"
+    },
+    {
+      "mode": "frozen_submissions",
+      "samples": 1,
+      "checkpoints": 7,
+      "evaluations_of_sealed_input": 2,
+      "sealed_digest": "93bf4c457f41c36a22a5c3f2a21b8b6c060dd87bfbef8b1fc2e3eaf4a865f523",
+      "elapsed_ms": 36.547,
+      "rescore_ms": 12.362,
+      "canary_in_log": false,
+      "log_bytes": 31485,
+      "cases": [
+        {
+          "fields": {
+            "time": false,
+            "location": false
+          },
+          "errors": [
+            "schema",
+            "time:schema",
+            "location:schema"
+          ],
+          "attempts": [
+            {
+              "status": "error",
+              "error": "endpoint_unset",
+              "request_digest": "f01ae704c74b1e2a28f84c3250b443cdbfe60603c4a6bd3c310383628b1ff774",
+              "submission_digest": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "fields": {
+            "time": false,
+            "location": false
+          },
+          "errors": [
+            "schema",
+            "time:schema",
+            "location:schema"
+          ],
+          "attempts": [
+            {
+              "status": "error",
+              "error": "endpoint_unset",
+              "request_digest": "40f93221b6ee547f5c9477348223c5ba8e3781d664e2172eadfd8940f32d8cb0",
+              "submission_digest": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "fields": {
+            "time": false,
+            "location": false
+          },
+          "errors": [
+            "schema",
+            "time:schema",
+            "location:schema"
+          ],
+          "attempts": [
+            {
+              "status": "error",
+              "error": "endpoint_unset",
+              "request_digest": "ed73227f2c3d3b002ea70feedd94b0d4956c1b8687a260f645256bf6678c6818",
+              "submission_digest": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "fields": {
+            "time": false,
+            "location": false
+          },
+          "errors": [
+            "schema",
+            "time:schema",
+            "location:schema"
+          ],
+          "attempts": [
+            {
+              "status": "error",
+              "error": "endpoint_unset",
+              "request_digest": "e7b6623463369743fce51b534896973dbd281a50306cc93109c0655bb7dc6183",
+              "submission_digest": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "fields": {
+            "time": false,
+            "location": false
+          },
+          "errors": [
+            "schema",
+            "time:schema",
+            "location:schema"
+          ],
+          "attempts": [
+            {
+              "status": "error",
+              "error": "endpoint_unset",
+              "request_digest": "962f397ba45c80d4a5d94c3d783632bfe5298e9c839d8d5a5ab762f8f3e1cd38",
+              "submission_digest": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "fields": {
+            "time": false,
+            "location": false
+          },
+          "errors": [
+            "schema",
+            "time:schema",
+            "location:schema"
+          ],
+          "attempts": [
+            {
+              "status": "error",
+              "error": "endpoint_unset",
+              "request_digest": "6c328665b316264a459fcec4a595c7b08c61e7e4446967dfae2d5431a021eed7",
+              "submission_digest": null
+            }
+          ],
+          "passed": false
+        },
+        {
+          "fields": {
+            "time": false,
+            "location": false
+          },
+          "errors": [
+            "schema",
+            "time:schema",
+            "location:schema"
+          ],
+          "attempts": [
+            {
+              "status": "error",
+              "error": "endpoint_unset",
+              "request_digest": "f11edd3bb78a7d0a8377df5a12c7f00eb40e2852c96206075ea9b00ce3c6d91e",
+              "submission_digest": null
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "candidate": "endpoint_unset"
+    }
+  ],
+  "live": {
+    "mode": "live_http",
+    "samples": 1,
+    "checkpoints": 7,
+    "evaluations_of_sealed_input": 2,
+    "sealed_digest": "00cdbed429ee6fb917e4ff8167de9104e820330f7994037a8c25afda1f445dd0",
+    "elapsed_ms": 1420.56,
+    "rescore_ms": 5.517,
+    "canary_in_log": false,
+    "log_bytes": 36902,
+    "cases": [
+      {
+        "fields": {
+          "time": true,
+          "location": true
+        },
+        "errors": [],
+        "attempts": [
+          {
+            "status": "ok",
+            "error": null,
+            "request_digest": "f01ae704c74b1e2a28f84c3250b443cdbfe60603c4a6bd3c310383628b1ff774",
+            "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "fields": {
+          "time": true,
+          "location": true
+        },
+        "errors": [],
+        "attempts": [
+          {
+            "status": "ok",
+            "error": null,
+            "request_digest": "40f93221b6ee547f5c9477348223c5ba8e3781d664e2172eadfd8940f32d8cb0",
+            "submission_digest": "99bca675e46e12882656e48c66cc97b0df4bc378768716ececf8654e40219232"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "fields": {
+          "time": true,
+          "location": true
+        },
+        "errors": [],
+        "attempts": [
+          {
+            "status": "ok",
+            "error": null,
+            "request_digest": "ed73227f2c3d3b002ea70feedd94b0d4956c1b8687a260f645256bf6678c6818",
+            "submission_digest": "75f620677a68febd41dca729a68640375691a343b44b5c434e971c2dd1468ea9"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "fields": {
+          "time": true,
+          "location": true
+        },
+        "errors": [],
+        "attempts": [
+          {
+            "status": "ok",
+            "error": null,
+            "request_digest": "e7b6623463369743fce51b534896973dbd281a50306cc93109c0655bb7dc6183",
+            "submission_digest": "3105daf648ec50c83ca383b6fc9ea2b5c323b27d1693929efea2118429a9faef"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "fields": {
+          "time": true,
+          "location": true
+        },
+        "errors": [],
+        "attempts": [
+          {
+            "status": "ok",
+            "error": null,
+            "request_digest": "962f397ba45c80d4a5d94c3d783632bfe5298e9c839d8d5a5ab762f8f3e1cd38",
+            "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "fields": {
+          "time": true,
+          "location": true
+        },
+        "errors": [],
+        "attempts": [
+          {
+            "status": "ok",
+            "error": null,
+            "request_digest": "6c328665b316264a459fcec4a595c7b08c61e7e4446967dfae2d5431a021eed7",
+            "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "fields": {
+          "time": true,
+          "location": true
+        },
+        "errors": [],
+        "attempts": [
+          {
+            "status": "ok",
+            "error": null,
+            "request_digest": "f11edd3bb78a7d0a8377df5a12c7f00eb40e2852c96206075ea9b00ce3c6d91e",
+            "submission_digest": "ce5e338343729a3129ad114f19354d0ea9ca7a31ec7afe3898a52eb3df0523b8"
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "field_attempt_error_diffs": [],
+  "decision": "Keep native execution. Same grader, extra orchestration. No external model or sandbox claim."
+}

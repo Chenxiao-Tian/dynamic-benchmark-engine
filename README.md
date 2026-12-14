@@ -4,11 +4,19 @@
 
 An event-driven evaluation engine for data and context systems. Replay synthetic observations, generate new tests from meaningful changes, validate independent references and score each claim against its evidence. Includes a Chinese web console and an HTTP example. All published results use synthetic development data.
 
-**Data & Context · 2.0.0rc1 · 本地工程演示**
+**Data & Context · 2.0.0rc1 · 受控合成试点 · 未获生产放行**
 
 独立的命题与评测平台。可用合成观测创建试卷，跟踪证据和授权，调用独立 HTTP 考生，逐字段判分并离线重判。无需 Totem 凭据、模型密钥或外部数据库。当前覆盖有限语法和十个合成场景族，未获生产放行。
 
-[交付报告](engineering/Dynamic_Benchmark_Engineering_Report.pdf) · [需求及证据矩阵](engineering/TRACEABILITY.md) · [交互指南](engineering/ui.md) · [架构](engineering/ARCHITECTURE.md) · [API](engineering/API.md) · [独立复核](engineering/REVIEW.md) · [部署与安全](engineering/OPERATIONS.md)
+[上线复核与阻塞项](engineering/READINESS.md) · [原版交付报告](engineering/Dynamic_Benchmark_Engineering_Report.pdf) · [需求及证据矩阵](engineering/TRACEABILITY.md) · [交互指南](engineering/ui.md) · [架构](engineering/ARCHITECTURE.md) · [API](engineering/API.md) · [独立复核](engineering/REVIEW.md) · [部署与安全](engineering/OPERATIONS.md)
+
+## 2026-12-14 更新
+
+- **评测质量**　新增 `reserved`，先保留固定检查点，再把剩余额度分给变化题。七问同调用量下，组合命中从 99/260 升至 112/260，估算 Token 增加 9.4%，动态目标评分从 96/108 降至 40/108。固定加问 09:15 同样命中 112 个组合。保留原有默认策略，参见[预算和窗口对照](engineering/BUDGET.md)。
+- **版本验收**　[HTTP 试验与两版对比](engineering/FIELD_TRIAL.md)按题列出改善、退化、持续失败与授权违规。十族 86 题重复三次，共 258 份示例回执。[离线双人标注及仲裁](engineering/REVIEW_PROTOCOL.md)可交接 91 个快照与 138 个字段，真实盲审尚未进行。
+- **运行保障**　新增[断点恢复](engineering/RECOVERY.md)、[场景停用与副本核对](engineering/API.md#停止处理与副本核对)、[审计见证](engineering/ANCHOR.md)、[独立执行器与容器恢复](engineering/DEPLOY.md)。[单机三租户负载](evidence/soak-postgres.json)完成 1,430 个作业，无错误。尚未验证跨主机切换或长期容量。
+
+已有数据库需先停接单、排空旧执行器、核对备份，再升级迁移 004 与 005。Compose 新增独立应用数据库账号。见[运维流程](engineering/OPERATIONS.md)。原合成证据和 `dbe/2.0.0rc1` 协议标识保留，部署请同时记录 Git 提交和构建制品摘要。
 
 ## 快速启动 · Quick start
 
@@ -47,13 +55,18 @@ make demo
 | `make archive-audit` | 逐条重建公开输入并重判 200 份试卷记录、4,480 次运行和 21,896 次尝试。[离线审计](evidence/archive-audit.txt) |
 | `.venv/bin/python -m checks.oracle_audit` | 在隔离解释器中复核 [75 个开发向量](evidence/oracle-audit.json)、88 个合法及 402 个错误答案 |
 | `.venv/bin/python -m probes.load_local --output "$(mktemp -d)/load.json"` | [短时本机负载](engineering/load.md)，四个客户端，预览与作业各 20 次 |
-| `make lint test` | Ruff、mypy 和 245 项非浏览器检查 |
+| `make lint test` | Ruff、mypy 和非浏览器检查 |
 | `make legacy-test` | 原交付分支 365 项 Python 回归、Context Lab 19 项 Node 回归和内存干预试验 |
-| `make integration-test` | 7 项 Chromium 交互和临时 PostgreSQL 16 项测试。部分数据库用例与常规套件重叠 |
-| `make verify` | 依次运行上述静态检查、主套件、历史及集成检查、验收、回放、预算实验和归档审计。见[控制台记录](evidence/verify.txt) |
+| `make integration-test` | 9 项 Chromium 交互及 60 项含临时 PostgreSQL 的检查。部分用例与常规套件重叠 |
+| `make verify` | 依次运行上述静态检查、主套件、历史及集成检查、验收、回放、原四策略实验和新旧归档逐条对照。见[原版控制台记录](evidence/verify.txt) |
+| `make schema-check field-test` | 比对生成的 API 和数据模型，重新采集并离线核对十族 HTTP 快照 |
+| `make budget-test` | 重跑 13 组预算与 6 组延迟试验，重判并对照两份稳定汇总 |
+| `make restore-drill upgrade-test` | 临时双后端恢复与原版非空库升级，需要包含原始提交的完整 Git 历史 |
+| `make soak-test SOAK_SECONDS=180` | 临时 PostgreSQL、三个租户、两个独立执行器、六个并行客户端 |
+| `make deploy-test` | Docker Compose 启动、实际入队执行、备份恢复到新库、重建并重判 |
 | `make schemas` 与 `make preview` | 重新导出模式与[实机截图](evidence/screens/)，会更新工作目录中的对应制品 |
 
-若要验证新采集，使用 `.venv/bin/python -m dbe replay --out .local/acceptance-实际目录名` 和 `.venv/bin/python -m dbe.archive .local/benchmark-实际目录名`。Inspect AI 的独立虚拟环境和运行命令见[复核报告](engineering/REVIEW.md)，ARE 时钟和 EnvScaler 初值探针见[框架试验](engineering/frameworks.md)。它们均不在默认运行路径内。
+`make benchmark` 在临时目录的 `study` 子目录保存新研究。若要验证新采集，使用 `.venv/bin/python -m dbe replay --out .local/acceptance-实际目录名` 和 `.venv/bin/python -m dbe.archive .local/benchmark-实际目录名/study`。Inspect AI 的独立虚拟环境和运行命令见[复核报告](engineering/REVIEW.md)，ARE 时钟和 EnvScaler 初值探针见[框架试验](engineering/frameworks.md)。它们均不在默认运行路径内。
 
 ### 完整测试前置条件
 
@@ -71,7 +84,7 @@ make verify
 DBE_CHROMIUM="$(command -v chromium)" PG_BINDIR="$(pg_config --bindir)" make verify
 ```
 
-需要 Playwright 系统依赖时可在允许安装系统包的测试机使用 `.venv/bin/python -m playwright install --with-deps chromium`。仅启动工作台不需要以上测试组件。[主套件日志](evidence/pytest.txt)记录 252 项通过和一条 Starlette 测试客户端依赖弃用警告。[PostgreSQL 记录](evidence/postgres.txt)单列，不重复累加。
+需要 Playwright 系统依赖时可在允许安装系统包的测试机使用 `.venv/bin/python -m playwright install --with-deps chromium`。仅启动工作台不需要以上测试组件。[原版主套件日志](evidence/pytest.txt)记录 252 项通过和一条 Starlette 测试客户端依赖弃用警告。[PostgreSQL 记录](evidence/postgres.txt)单列，不重复累加。
 
 ## 读懂实验
 
@@ -96,11 +109,7 @@ DBE_CHROMIUM="$(command -v chromium)" PG_BINDIR="$(pg_config --bindir)" make ver
 
 ## 放行判断和后续工作
 
-G0–G4 在受限的本地合成范围通过。G5 部分完成，G6 和 G7 需要外部条件。具体证据和缺口见[逐项矩阵](engineering/TRACEABILITY.md)。
-
-1. 保留固定回归时段，为动态检查分配独立预算，在新场景族上预登记并盲测。扩展自由文本输入、独立双人标注和差异仲裁。
-2. 以获授权的外部系统复验来源身份、延迟、撤权、历史副本删除和审计链锚定。实测人工复核耗时及真实计费。
-3. 验证容器部署、默认禁网的独立执行环境、密钥托管、跨主机恢复和长时容量。完成目标环境安全审计、服务目标、运维责任与上线审批。
+G0–G4 在受限合成范围通过。G5 已通过单机容器、恢复、故障注入与短时并发检查，跨主机灾备、目标环境隔离和长期负载仍待核验。G6 缺少授权外部系统、独立场景族、可信来源和真人盲审。G7 缺少目标部署、运营目标、责任人及上线批准。完整证据、使用建议和后续验收见[上线复核](engineering/READINESS.md)及[需求矩阵](engineering/TRACEABILITY.md)。
 
 ## License
 

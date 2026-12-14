@@ -1,39 +1,78 @@
+# Single-host integration profile for synthetic evaluations on a dedicated database.
+x-process: &process
+  build: .
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  mem_limit: 768m
+  pids_limit: 96
+  networks: [isolated]
+
+x-runtime: &runtime
+  DBE_DATABASE: postgresql://dbe_app:${DBE_APP_PASSWORD:?set the application login password}@postgres:5432/${DBE_DB_NAME:-dbe}
+  DBE_MIGRATIONS: verify
+  DBE_SIGNING_KEY: ${DBE_SIGNING_KEY:?inject a random signing key}
+  DBE_WORKER_TENANTS: ${DBE_WORKER_TENANTS:-lab}
+
 services:
   postgres:
     image: postgres:16-bookworm
     environment:
       POSTGRES_DB: dbe
       POSTGRES_USER: dbe
-      POSTGRES_PASSWORD: ${DBE_PG_PASSWORD:?choose a random hex database password}
+      POSTGRES_PASSWORD: ${DBE_PG_PASSWORD:?set the database administrator password}
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks: [isolated]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dbe -d dbe"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "dbe", "-d", "dbe"]
       interval: 3s
       timeout: 3s
-      retries: 15
-  control:
-    build: .
-    ports: ["127.0.0.1:8000:8000"]
+      retries: 30
+  migrate:
+    <<: *process
     environment:
-      DBE_DATABASE: postgresql://dbe:${DBE_PG_PASSWORD:?required}@postgres:5432/dbe
-      DBE_SIGNING_KEY: ${DBE_SIGNING_KEY:?inject a random signing key}
-      DBE_TOKENS: ${DBE_TOKENS:?inject an operator token map}
-      DBE_SEED: ${DBE_SEED:-1}
-      DBE_WORKER: "1"
+      DBE_DATABASE: postgresql://dbe:${DBE_PG_PASSWORD:?required}@postgres:5432/${DBE_DB_NAME:-dbe}
+      DBE_APP_PASSWORD: ${DBE_APP_PASSWORD:?required}
+    command: ["python", "-m", "dbe.deploy_db"]
+    healthcheck:
+      disable: true
     depends_on:
       postgres:
         condition: service_healthy
-    networks: [isolated]
-    read_only: true
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    tmpfs: ["/tmp:size=64m,mode=1777"]
-    mem_limit: 768m
-    pids_limit: 96
+  control:
+    <<: *process
+    networks: [frontend, isolated]
+    ports: ["127.0.0.1:${DBE_PORT-8000}:8000"]
+    environment:
+      <<: *runtime
+      DBE_TOKENS: ${DBE_TOKENS:?inject an operator token map}
+      DBE_SEED: ${DBE_SEED:-0}
+      DBE_WORKER: "0"
+      DBE_RPM: ${DBE_RPM:-600}
+      DBE_RETENTION_DAYS: ${DBE_RETENTION_DAYS:-30}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  worker:
+    <<: *process
+    environment: *runtime
+    command: ["python", "-m", "dbe.deploy_worker"]
+    stop_grace_period: 45s
+    depends_on:
+      control:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "dbe.deploy_worker", "--healthcheck"]
+      interval: 5s
+      timeout: 8s
+      start_period: 10s
+      retries: 8
 networks:
   isolated:
     internal: true
+  frontend: {}
 volumes:
   pgdata:

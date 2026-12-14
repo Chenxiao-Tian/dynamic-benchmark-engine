@@ -21,6 +21,9 @@ from typing import Any
 
 Record = dict[str, Any]
 LEASE_SECONDS = 120
+_VISIBLE_JOBS = """ FROM jobs j WHERE j.tenant=? AND NOT EXISTS (
+    SELECT 1 FROM processing_stops p JOIN releases r ON r.tenant=p.tenant
+    AND r.scenario_id=p.scenario_id WHERE r.tenant=j.tenant AND r.id=j.release_id)"""
 
 
 def now() -> str:
@@ -121,6 +124,10 @@ class Store:
             connection.close()
 
     def migrate(self) -> None:
+        if self.pg and os.getenv("DBE_MIGRATIONS") == "verify":
+            from .deploy_db import verify_schema
+
+            return verify_schema(self)
         with self.transaction("__migrations__", True) as db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS migrations (version TEXT PRIMARY KEY,digest TEXT NOT NULL)"
@@ -157,7 +164,22 @@ class Tx:
     def seal(self, kind: str, value: Any) -> str:
         return hmac.new(self.key, encode([kind, value]).encode(), "sha256").hexdigest()
 
-    def once(self, token: str | None, request: Any, action: Callable[[], Any]) -> Any:
+    def clear_requests(self, sid: str) -> None:
+        # Unscoped pre-migration cache entries cannot be attributed reliably.
+        self.execute(
+            "DELETE FROM requests WHERE tenant=? AND (scenario_scope=? OR scenario_scope IS NULL)",
+            self.tenant,
+            self.seal("processing", sid),
+        )
+
+    def once(
+        self,
+        token: str | None,
+        request: Any,
+        action: Callable[[], Any],
+        *,
+        scope: str = "",
+    ) -> Any:
         if not token:
             return action()
         ident = digest(token)
@@ -170,11 +192,12 @@ class Tx:
             return json.loads(prior["result"])
         result = action()
         self.execute(
-            "INSERT INTO requests VALUES (?,?,?,?)",
+            "INSERT INTO requests VALUES (?,?,?,?,?)",
             self.tenant,
             ident,
             digest(request),
             encode(result),
+            scope,
         )
         return result
 
@@ -245,7 +268,9 @@ class Tx:
 
     def scenarios(self, limit: int = 50, offset: int = 0) -> list[Record]:
         rows = self.all(
-            """SELECT body FROM scenarios s WHERE tenant=? AND revision=(
+            """SELECT body FROM scenarios s WHERE tenant=? AND NOT EXISTS (
+        SELECT 1 FROM processing_stops p WHERE p.tenant=s.tenant AND p.scenario_id=s.id)
+        AND revision=(
         SELECT MAX(revision) FROM scenarios v WHERE v.tenant=s.tenant AND v.id=s.id)
         ORDER BY created_at DESC LIMIT ? OFFSET ?""",
             self.tenant,
@@ -256,6 +281,12 @@ class Tx:
 
     def save(self, s: Record) -> int:
         sid = s["id"]
+        if self.one(
+            "SELECT scope FROM processing_stops WHERE tenant=? AND scope=?",
+            self.tenant,
+            self.seal("processing", sid),
+        ):
+            raise Conflict("processing stopped")
         current = self.one(
             "SELECT revision,digest FROM scenarios WHERE tenant=? AND id=? ORDER BY revision DESC LIMIT 1",
             self.tenant,
@@ -317,7 +348,7 @@ class Tx:
         return [
             dict(json.loads(row["summary"]), status=row["status"])
             for row in self.all(
-                "SELECT summary,status FROM releases WHERE tenant=? ORDER BY created_at DESC LIMIT ? OFFSET ?",
+                "SELECT summary,status FROM releases r WHERE tenant=? AND NOT EXISTS (SELECT 1 FROM processing_stops p WHERE p.tenant=r.tenant AND p.scenario_id=r.scenario_id) ORDER BY created_at DESC,id LIMIT ? OFFSET ?",
                 self.tenant,
                 limit,
                 offset,
@@ -558,7 +589,9 @@ class Tx:
         return [
             self._job(row)
             for row in self.all(
-                "SELECT * FROM jobs WHERE tenant=? ORDER BY created_at DESC LIMIT ? OFFSET ?",
+                "SELECT *"
+                + _VISIBLE_JOBS
+                + " ORDER BY created_at DESC,id LIMIT ? OFFSET ?",
                 self.tenant,
                 limit,
                 offset,
@@ -575,64 +608,168 @@ class Tx:
             self.log("run.cancel", job, "requested")
         return self.job(job)
 
+    def _clock(self) -> float:
+        # Lease decisions on multiple hosts must use one clock. SQLite is local.
+        if self.pg:
+            row = required(
+                self.one(
+                    "SELECT EXTRACT(EPOCH FROM clock_timestamp())::double precision AS ts"
+                )
+            )
+            return float(row["ts"])
+        return time.time()
+
+    def _cursor_seal(self, job: Record, cursor: Record) -> str:
+        binding = [
+            job[k]
+            for k in (
+                "id",
+                "generation",
+                "release_id",
+                "candidate",
+                "adapter",
+                "mode",
+                "only_item",
+                "total",
+                "progress",
+            )
+        ]
+        return self.seal("snapshot/v1", [binding, cursor])
+
+    def _cursor(self, job: Record) -> Record:
+        cursor = json.loads(job["snapshot_cursor"])
+        if not isinstance(cursor, dict) or not hmac.compare_digest(
+            cursor.pop("seal", ""), self._cursor_seal(job, cursor)
+        ):
+            raise Conflict("invalid recovery cursor")
+        return cursor
+
+    def _signed_cursor(self, job: Record, cursor: Record) -> str:
+        return encode(dict(cursor, seal=self._cursor_seal(job, cursor)))
+
+    def _snapshot_context(self, job: Record) -> str:
+        from .engine import execution_fingerprint
+
+        adapter = job["adapter"]
+        context = [execution_fingerprint()]
+        if adapter in ("http", "subprocess"):
+            target = "DBE_SUT_URL" if adapter == "http" else "DBE_SUT_SCRIPT"
+            context += [
+                os.getenv(target, ""),
+                os.getenv("DBE_SUT_REVISION", "").strip(),
+            ]
+        return self.seal("snapshot-environment/v1", context)
+
+    def _dead(self, job: Record, reason: str) -> None:
+        self.execute(
+            "UPDATE jobs SET status='dead',error=?,lease_until=NULL WHERE tenant=? AND id=?",
+            reason,
+            self.tenant,
+            job["id"],
+        )
+        self.log("worker.recover", job["id"], reason)
+
     def recover(self) -> None:
         for row in self.all(
-            "SELECT * FROM jobs WHERE tenant=? AND status='running' AND lease_until<?",
+            "SELECT * FROM jobs WHERE tenant=? AND status='running' AND lease_until<=?",
             self.tenant,
-            time.time(),
+            self._clock(),
         ):
             if row["report"] is not None:
-                # Worker exited after sealing the report but before acknowledging it.
-                # The transaction owns the tenant lease table and may now reconcile.
+                # Reconcile only the existing signed report, with no SUT call.
                 try:
                     self._acknowledge(row)
                 except (Conflict, ValueError, TypeError, KeyError):
-                    self.execute(
-                        "UPDATE jobs SET status='dead',error='report verification failed',lease_until=NULL WHERE tenant=? AND id=?",
-                        self.tenant,
-                        row["id"],
-                    )
-                    self.log("worker.recover", row["id"], "invalid sealed report")
+                    self._dead(row, "report verification failed")
                 else:
                     self.log("worker.recover", row["id"], "sealed report acknowledged")
                 continue
-            # Never resubmit a possibly billable request after a crash.
-            retry = row["adapter"] != "http" and row["generation"] < 3
-            state = "queued" if retry else "dead"
+            if row["generation"] >= 3:
+                self._dead(row, "lease retry limit")
+                continue
+            if row["adapter"] in ("http", "subprocess"):
+                # No cursor (old worker) or a durable intent without a response:
+                # an external operation could already have taken place.
+                try:
+                    cursor = self._cursor(row)
+                except (Conflict, TypeError, ValueError, KeyError):
+                    self._dead(row, "external delivery unknown")
+                    continue
+                if cursor["pending"] is not None:
+                    self._dead(row, "external delivery unknown")
+                    continue
+                if (
+                    row["progress"] < row["total"]
+                    and not os.getenv("DBE_SUT_REVISION", "").strip()
+                ):
+                    self._dead(row, "external revision unpinned")
+                    continue
             self.execute(
-                "UPDATE jobs SET status=?,error=?,lease_until=NULL WHERE tenant=? AND id=?",
-                state,
-                "lease expired",
+                "UPDATE jobs SET status='queued',error='lease expired',lease_until=NULL WHERE tenant=? AND id=?",
                 self.tenant,
                 row["id"],
             )
-            self.log("worker.recover", row["id"], state)
+            self.log("worker.recover", row["id"], "queued")
 
-    def claim(self, worker: str) -> Record | None:
+    def claim(self, worker: str, *, resumable: bool = False) -> Record | None:
         self.recover()
-        job = self.one(
-            "SELECT * FROM jobs WHERE tenant=? AND status='queued' ORDER BY created_at LIMIT 1",
-            self.tenant,
-        )
-        if not job:
-            return None
+        # Never hand a partly completed snapshot to an executor that does not
+        # support the continuation protocol.
+        extra = "" if resumable else " AND snapshot_cursor IS NULL"
+        while True:
+            job = self.one(
+                "SELECT * FROM jobs WHERE tenant=? AND status='queued'"
+                + extra
+                + " ORDER BY created_at,id LIMIT 1",
+                self.tenant,
+            )
+            if not job:
+                return None
+            if job["snapshot_cursor"] is None:
+                job["progress"] = 0
+                if resumable and job["mode"] == "snapshot":
+                    cursor = dict(
+                        start=job["generation"] + 1,
+                        context=self._snapshot_context(job),
+                        pending=None,
+                    )
+                else:
+                    cursor = None
+                break
+            try:
+                cursor = self._cursor(job)
+                if cursor["pending"] is not None or cursor[
+                    "context"
+                ] != self._snapshot_context(job):
+                    raise Conflict("execution context changed")
+                job["prefix"] = self._job_rows(job)
+                break
+            except (Conflict, TypeError, ValueError, KeyError):
+                self._dead(job, "snapshot verification failed")
+
         job["generation"] += 1
+        job["worker"] = worker
+        job["snapshot_cursor"] = self._signed_cursor(job, cursor) if cursor else None
         self.execute(
-            """UPDATE jobs SET status='running', progress=0,error=NULL,generation=?,worker=?,lease_until=?
+            """UPDATE jobs SET status='running',progress=?,error=NULL,generation=?,worker=?,lease_until=?,snapshot_cursor=?
            WHERE tenant=? AND id=?""",
+            job["progress"],
             job["generation"],
             worker,
-            time.time() + LEASE_SECONDS,
+            self._clock() + LEASE_SECONDS,
+            job["snapshot_cursor"],
             self.tenant,
             job["id"],
         )
         self.log("run.claim", job["id"], f"{worker}/{job['generation']}")
+        if "prefix" in job:
+            self.log("run.resume", job["id"], f"progress={job['progress']}")
         return job
 
-    def fence(self, job: Record) -> None:
+    def fence(self, job: Record) -> Record:
         row = required(
             self.one(
-                "SELECT generation,status,lease_until FROM jobs WHERE tenant=? AND id=?",
+                "SELECT * FROM jobs WHERE tenant=? AND id=?",
                 self.tenant,
                 job["id"],
             )
@@ -640,15 +777,45 @@ class Tx:
         if (
             row["generation"] != job["generation"]
             or row["status"] != "running"
-            or row["lease_until"] < time.time()
+            or row["worker"] != job.get("worker")
+            or row["lease_until"] <= self._clock()
         ):
             raise LeaseLost("stale executor")
+        return row
+
+    def dispatch(self, job: Record, invocation: str) -> None:
+        """Commit an external intent before releasing the DB lock for a call."""
+        current = self.fence(job)
+        cursor = self._cursor(current)
+        if cursor["pending"] is not None or current["progress"] >= current["total"]:
+            raise Conflict("unresolved delivery")
+        cursor["pending"] = invocation
+        self.execute(
+            "UPDATE jobs SET snapshot_cursor=?,lease_until=? WHERE tenant=? AND id=?",
+            self._signed_cursor(current, cursor),
+            # Four allowed 30-second attempts plus bookkeeping headroom.
+            self._clock() + max(LEASE_SECONDS, 150),
+            self.tenant,
+            job["id"],
+        )
 
     def checkpoint(self, job: Record, row: Record) -> None:
-        self.fence(job)
+        current = self.fence(job)
         ident = job["id"]
         generation = job["generation"]
-        position = self.job(ident)["progress"]
+        position = current["progress"]
+        if position >= current["total"] or current["report"] is not None:
+            raise Conflict("checkpoint ledger full")
+        signed = None
+        if current["snapshot_cursor"] is not None:
+            cursor = self._cursor(current)
+            if current["adapter"] in ("http", "subprocess") and (
+                cursor["pending"] is None
+                or cursor["pending"] != row["attempts"][0]["invocation"]
+            ):
+                raise Conflict("unexpected external result")
+            cursor["pending"] = None
+            signed = self._signed_cursor(dict(current, progress=position + 1), cursor)
         self.execute(
             "INSERT INTO checkpoints VALUES(?,?,?,?,?,?,?,?)",
             self.tenant,
@@ -661,18 +828,34 @@ class Tx:
             position,
         )
         self.execute(
-            "UPDATE jobs SET progress=progress+1, lease_until=? WHERE tenant=? AND id=?",
-            time.time() + LEASE_SECONDS,
+            "UPDATE jobs SET progress=?,snapshot_cursor=?,lease_until=? WHERE tenant=? AND id=?",
+            position + 1,
+            signed,
+            self._clock() + LEASE_SECONDS,
             self.tenant,
             ident,
         )
+
+    def _job_rows(self, job: Record) -> list[Record]:
+        if job["snapshot_cursor"] is None:
+            return self.checkpoints(job["id"], job["generation"])
+        cursor = self._cursor(job)
+        rows = self._read_rows(job["id"], cursor["start"], job["generation"])
+        if len(rows) != job["progress"] or cursor["pending"] is not None:
+            raise Conflict("incomplete snapshot")
+        return rows
 
     def checkpoints(self, job: str, generation: int | None = None) -> list[Record]:
         required(
             self.one("SELECT id FROM jobs WHERE tenant=? AND id=?", self.tenant, job)
         )
-        extra = "" if generation is None else " AND generation=?"
-        args = [] if generation is None else [generation]
+        return self._read_rows(job, generation, generation, ordered=False)
+
+    def _read_rows(
+        self, job: str, start: int | None, end: int | None, *, ordered: bool = True
+    ) -> list[Record]:
+        extra = "" if start is None else " AND generation BETWEEN ? AND ?"
+        args = [] if start is None else [start, end]
         rows = self.all(
             "SELECT * FROM checkpoints WHERE tenant=? AND job_id=?"
             + extra
@@ -681,10 +864,10 @@ class Tx:
             job,
             *args,
         )
-        out = []
+        out: list[Record] = []
         for row in rows:
             record = json.loads(row["body"])
-            if not hmac.compare_digest(
+            if (ordered and row["position"] != len(out)) or not hmac.compare_digest(
                 row["seal"],
                 self.seal(f"{job}/{row['generation']}/{row['position']}", record),
             ):
@@ -693,9 +876,9 @@ class Tx:
         return out
 
     def stage(self, job: Record, report: Record) -> None:
-        self.fence(job)
+        current = self.fence(job)
         jid = job["id"]
-        rows = self.checkpoints(jid, job["generation"])
+        rows = self._job_rows(current)
         if not rows or len(rows) != job["total"] or rows != report["rows"]:
             raise Conflict("submission and verdict chain incomplete")
         seal = self.seal(jid, report)
@@ -721,7 +904,7 @@ class Tx:
             or signed["candidate"] != job["adapter"]
             or signed["mode"] != job["mode"]
             or signed["only"] != job["only_item"]
-            or signed["rows"] != self.checkpoints(jid, job["generation"])
+            or signed["rows"] != self._job_rows(job)
             or len(signed["rows"]) != job["total"]
         ):
             raise Conflict("report binding failed")
@@ -735,23 +918,65 @@ class Tx:
         self.log("run.completed", jid, job["seal"])
 
     def finish(self, job: Record) -> None:
-        self.fence(job)
-        self._acknowledge(
-            required(
-                self.one(
-                    "SELECT * FROM jobs WHERE tenant=? AND id=?", self.tenant, job["id"]
-                )
-            )
-        )
+        self._acknowledge(self.fence(job))
 
     def fail(self, job: Record) -> None:
-        self.fence(job)
+        current = self.fence(job)
+        if current["report"] is not None or (
+            current["snapshot_cursor"] is not None
+            and current["progress"] == current["total"]
+        ):
+            # The report or every necessary answer already committed. Let the
+            # bounded recovery path settle it without another invocation.
+            self.execute(
+                "UPDATE jobs SET lease_until=0 WHERE tenant=? AND id=?",
+                self.tenant,
+                job["id"],
+            )
+            self.log("run.ack_pending", job["id"], "reconcile durable results")
+            return
+        if (
+            current["adapter"] in ("http", "subprocess")
+            and current["snapshot_cursor"] is not None
+        ):
+            if self._cursor(current)["pending"] is not None:
+                self._dead(current, "external delivery unknown")
+                return
         self.execute(
             "UPDATE jobs SET status='failed',error='execution failed',lease_until=NULL WHERE tenant=? AND id=?",
             self.tenant,
             job["id"],
         )
         self.log("run.failed", job["id"], "execution failed")
+
+    def queue_metrics(self) -> Record:
+        states = self.all(
+            "SELECT status,count(*) AS n,min(created_at) AS oldest"
+            + _VISIBLE_JOBS
+            + " GROUP BY status",
+            self.tenant,
+        )
+        pending = required(
+            self.one(
+                """SELECT count(*) AS n FROM processing_stops p WHERE p.tenant=?
+            AND (p.scenario_id IS NOT NULL OR (SELECT count(*) FROM processing_receipts r
+            WHERE r.tenant=p.tenant AND r.scope=p.scope)<3)""",
+                self.tenant,
+            )
+        )
+        oldest = next(
+            (row["oldest"] for row in states if row["status"] == "queued"), None
+        )
+        wait = (
+            max(0.0, self._clock() - datetime.fromisoformat(oldest).timestamp())
+            if oldest
+            else 0.0
+        )
+        return {
+            "counts": {row["status"]: row["n"] for row in states},
+            "wait": round(wait, 3),
+            "pending": pending["n"],
+        }
 
     def overview(self) -> Record:
         active = self.all(
@@ -761,7 +986,7 @@ class Tx:
         records = [json.loads(r["summary"]) for r in active]
         counts = required(
             self.one(
-                """SELECT count(*) AS n, coalesce(sum(cost),0) AS cost FROM jobs WHERE tenant=?""",
+                "SELECT count(*) AS n, coalesce(sum(cost),0) AS cost" + _VISIBLE_JOBS,
                 self.tenant,
             )
         )
@@ -789,5 +1014,10 @@ class Tx:
         ):
             raise Conflict("withdraw active release first")
         self.execute("DELETE FROM scenarios WHERE tenant=? AND id=?", self.tenant, sid)
-        self.execute("DELETE FROM requests WHERE tenant=?", self.tenant)
+        self.clear_requests(sid)
+        self.execute(
+            "UPDATE processing_stops SET scenario_id=NULL WHERE tenant=? AND scenario_id=?",
+            self.tenant,
+            sid,
+        )
         return self.log("scenario.purge", digest(sid), "retention deletion")

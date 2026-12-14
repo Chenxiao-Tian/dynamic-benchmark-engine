@@ -57,6 +57,8 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
         s[k] for k in ("id", "entity", "fields", "principal", "recipient", "purpose")
     ]
     fixed = set(s["fixed"])
+    if strategy == "reserved" and spec["quota"] < len(fixed):
+        raise ValueError("reserved quota must cover every fixed checkpoint")
     losses: dict[str, str] = {}
     pool: list[Row] = []
 
@@ -130,7 +132,7 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
     for c in changes:
         if c["delivery"] in spec["cut"]:
             losses[c["delivery"]] = "emitter_cut"
-    if strategy in ("dynamic", "coverage"):
+    if strategy in ("dynamic", "coverage", "reserved"):
         for c in emissions:
             d = c["delivery"]
             at = shift(c["at"], spec["delay"])
@@ -166,7 +168,7 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
             ):
                 losses[d] = "difficulty"
                 continue
-            offer(at, "dynamic" if strategy == "dynamic" else "coverage", c)
+            offer(at, "coverage" if strategy == "coverage" else "dynamic", c)
             for channel in spec["channels"]:
                 if channel != "negative" and ":" not in d:
                     offer(at, channel, c)
@@ -191,6 +193,17 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
             )
             ordered.append(best)
         pool = ordered + pool
+    elif strategy == "reserved":
+        # Only the predeclared calendar may pre-empt a dispatch. Within the
+        # surplus, later events cannot displace earlier probes. Break same-tick
+        # ties in favor of observed changes over optional diagnostic channels.
+        pool.sort(
+            key=lambda t: (
+                t["channel"] != "fixed",
+                t["at"],
+                t["channel"] != "dynamic",
+            )
+        )
     else:
         pool.sort(key=lambda t: (t["at"], t["trigger"] is None))
     chosen: dict[str, Row] = {}

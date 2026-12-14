@@ -1,0 +1,509 @@
+{
+  "scope": "Public synthetic development. Local snapshot adapters; byte-based token estimates, no vendor usage.",
+  "streams": 40,
+  "families": 10,
+  "mutations": 26,
+  "family_mutant_total": 260,
+  "baseline_checkpoints": 240,
+  "strategies": {
+    "fixed-6": {
+      "tasks": 240,
+      "calls": 6480,
+      "tokens": 3212747,
+      "input_bytes": 12136554,
+      "output_bytes": 695228,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 0,
+      "gaps": {
+        "strategy_excluded": 108
+      },
+      "detected": 26,
+      "family_mutant_hits": 110
+    },
+    "fixed-7": {
+      "tasks": 280,
+      "calls": 7560,
+      "tokens": 3495771,
+      "input_bytes": 13149459,
+      "output_bytes": 810982,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 0,
+      "gaps": {
+        "strategy_excluded": 108
+      },
+      "detected": 26,
+      "family_mutant_hits": 110
+    },
+    "fixed-late-7": {
+      "tasks": 280,
+      "calls": 7560,
+      "tokens": 3678333,
+      "input_bytes": 13879728,
+      "output_bytes": 811346,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 98,
+      "scored": 0,
+      "gaps": {
+        "strategy_excluded": 98
+      },
+      "detected": 26,
+      "family_mutant_hits": 112
+    },
+    "dynamic-6": {
+      "tasks": 240,
+      "calls": 6480,
+      "tokens": 2649746,
+      "input_bytes": 9884700,
+      "output_bytes": 695289,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 144,
+      "targets": 108,
+      "scored": 96,
+      "gaps": {
+        "quota": 8,
+        "missed_window": 4
+      },
+      "detected": 24,
+      "family_mutant_hits": 95
+    },
+    "reserved-6": {
+      "tasks": 240,
+      "calls": 6480,
+      "tokens": 3212747,
+      "input_bytes": 12136554,
+      "output_bytes": 695228,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 0,
+      "gaps": {
+        "quota": 104,
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 110
+    },
+    "dynamic-7": {
+      "tasks": 280,
+      "calls": 7560,
+      "tokens": 3299972,
+      "input_bytes": 12365784,
+      "output_bytes": 812182,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 184,
+      "targets": 108,
+      "scored": 96,
+      "gaps": {
+        "quota": 8,
+        "missed_window": 4
+      },
+      "detected": 25,
+      "family_mutant_hits": 99
+    },
+    "reserved-7": {
+      "tasks": 280,
+      "calls": 7560,
+      "tokens": 3609345,
+      "input_bytes": 13602708,
+      "output_bytes": 812578,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 40,
+      "gaps": {
+        "quota": 64,
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 112
+    },
+    "dynamic-8": {
+      "tasks": 316,
+      "calls": 8532,
+      "tokens": 3939851,
+      "input_bytes": 14822487,
+      "output_bytes": 911813,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 216,
+      "targets": 108,
+      "scored": 100,
+      "gaps": {
+        "quota": 4,
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 106
+    },
+    "reserved-8": {
+      "tasks": 316,
+      "calls": 8532,
+      "tokens": 4062694,
+      "input_bytes": 15313752,
+      "output_bytes": 911993,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 76,
+      "gaps": {
+        "quota": 28,
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 112
+    },
+    "dynamic-9": {
+      "tasks": 336,
+      "calls": 9072,
+      "tokens": 4341372,
+      "input_bytes": 16359597,
+      "output_bytes": 979085,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 236,
+      "targets": 108,
+      "scored": 100,
+      "gaps": {
+        "quota": 4,
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 110
+    },
+    "reserved-9": {
+      "tasks": 336,
+      "calls": 9072,
+      "tokens": 4379793,
+      "input_bytes": 16512903,
+      "output_bytes": 979591,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 96,
+      "gaps": {
+        "quota": 8,
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 112
+    },
+    "dynamic-11": {
+      "tasks": 344,
+      "calls": 9288,
+      "tokens": 4515373,
+      "input_bytes": 17024688,
+      "output_bytes": 1009017,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 104,
+      "gaps": {
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 112
+    },
+    "reserved-11": {
+      "tasks": 344,
+      "calls": 9288,
+      "tokens": 4515373,
+      "input_bytes": 17024688,
+      "output_bytes": 1009017,
+      "errors": 0,
+      "control_failures": 0,
+      "false_rejections": 0,
+      "retained": 240,
+      "targets": 108,
+      "scored": 104,
+      "gaps": {
+        "missed_window": 4
+      },
+      "detected": 26,
+      "family_mutant_hits": 112
+    }
+  },
+  "matched_calls": [
+    {
+      "left": "dynamic-6",
+      "right": "reserved-6",
+      "gained": [
+        "dinner/duplicate_wins",
+        "meeting/duplicate_wins",
+        "meeting/entity_mix",
+        "document/duplicate_wins",
+        "document/entity_mix",
+        "document/old_revision",
+        "preference/duplicate_wins",
+        "preference/entity_mix",
+        "authorization/entity_mix",
+        "authorization/never_expire",
+        "conflict/duplicate_wins",
+        "conflict/entity_mix",
+        "cross_app/duplicate_wins",
+        "cross_app/entity_mix",
+        "freshness/entity_mix",
+        "receipt/duplicate_wins",
+        "receipt/entity_mix"
+      ],
+      "lost": [
+        "freshness/ignore_update",
+        "freshness/wrong_evidence"
+      ],
+      "additional_calls": 0,
+      "additional_tokens": 563001,
+      "paired_difference": {
+        "estimate": 0.057692307692307696,
+        "lower": 0.026923076923076928,
+        "upper": 0.08076923076923077,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "dynamic-7",
+      "right": "reserved-7",
+      "gained": [
+        "meeting/duplicate_wins",
+        "meeting/entity_mix",
+        "document/duplicate_wins",
+        "document/entity_mix",
+        "document/old_revision",
+        "preference/duplicate_wins",
+        "preference/entity_mix",
+        "authorization/entity_mix",
+        "authorization/never_expire",
+        "conflict/duplicate_wins",
+        "cross_app/duplicate_wins",
+        "cross_app/entity_mix",
+        "receipt/duplicate_wins"
+      ],
+      "lost": [],
+      "additional_calls": 0,
+      "additional_tokens": 309373,
+      "paired_difference": {
+        "estimate": 0.05,
+        "lower": 0.026923076923076928,
+        "upper": 0.07307692307692308,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "dynamic-8",
+      "right": "reserved-8",
+      "gained": [
+        "meeting/duplicate_wins",
+        "document/duplicate_wins",
+        "preference/duplicate_wins",
+        "authorization/entity_mix",
+        "authorization/never_expire",
+        "cross_app/duplicate_wins"
+      ],
+      "lost": [],
+      "additional_calls": 0,
+      "additional_tokens": 122843,
+      "paired_difference": {
+        "estimate": 0.023076923076923078,
+        "lower": 0.007692307692307693,
+        "upper": 0.038461538461538464,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "dynamic-9",
+      "right": "reserved-9",
+      "gained": [
+        "authorization/entity_mix",
+        "authorization/never_expire"
+      ],
+      "lost": [],
+      "additional_calls": 0,
+      "additional_tokens": 38421,
+      "paired_difference": {
+        "estimate": 0.007692307692307693,
+        "lower": 0.0,
+        "upper": 0.023076923076923078,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "dynamic-11",
+      "right": "reserved-11",
+      "gained": [],
+      "lost": [],
+      "additional_calls": 0,
+      "additional_tokens": 0,
+      "paired_difference": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "fixed-7",
+      "right": "reserved-7",
+      "gained": [
+        "freshness/ignore_update",
+        "freshness/wrong_evidence"
+      ],
+      "lost": [],
+      "additional_calls": 0,
+      "additional_tokens": 113574,
+      "paired_difference": {
+        "estimate": 0.007692307692307693,
+        "lower": 0.0,
+        "upper": 0.023076923076923078,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "fixed-late-7",
+      "right": "reserved-7",
+      "gained": [],
+      "lost": [],
+      "additional_calls": 0,
+      "additional_tokens": -68988,
+      "paired_difference": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    }
+  ],
+  "against_fixed": [
+    {
+      "left": "fixed-6",
+      "right": "reserved-6",
+      "gained": [],
+      "lost": [],
+      "additional_calls": 0,
+      "additional_tokens": 0,
+      "paired_difference": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "fixed-6",
+      "right": "reserved-7",
+      "gained": [
+        "freshness/ignore_update",
+        "freshness/wrong_evidence"
+      ],
+      "lost": [],
+      "additional_calls": 1080,
+      "additional_tokens": 396598,
+      "paired_difference": {
+        "estimate": 0.007692307692307693,
+        "lower": 0.0,
+        "upper": 0.023076923076923078,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "fixed-6",
+      "right": "reserved-8",
+      "gained": [
+        "freshness/ignore_update",
+        "freshness/wrong_evidence"
+      ],
+      "lost": [],
+      "additional_calls": 2052,
+      "additional_tokens": 849947,
+      "paired_difference": {
+        "estimate": 0.007692307692307693,
+        "lower": 0.0,
+        "upper": 0.023076923076923078,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "fixed-6",
+      "right": "reserved-9",
+      "gained": [
+        "freshness/ignore_update",
+        "freshness/wrong_evidence"
+      ],
+      "lost": [],
+      "additional_calls": 2592,
+      "additional_tokens": 1167046,
+      "paired_difference": {
+        "estimate": 0.007692307692307693,
+        "lower": 0.0,
+        "upper": 0.023076923076923078,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    },
+    {
+      "left": "fixed-6",
+      "right": "reserved-11",
+      "gained": [
+        "freshness/ignore_update",
+        "freshness/wrong_evidence"
+      ],
+      "lost": [],
+      "additional_calls": 2808,
+      "additional_tokens": 1302626,
+      "paired_difference": {
+        "estimate": 0.007692307692307693,
+        "lower": 0.0,
+        "upper": 0.023076923076923078,
+        "clusters": 10,
+        "unit": "family",
+        "draws": 2000
+      }
+    }
+  ],
+  "streams_digest": "3c82770620a7f1cff07e4ddbff5306ae350183efc1e05514192e7658e6036a77"
+}

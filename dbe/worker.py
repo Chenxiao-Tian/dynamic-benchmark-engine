@@ -16,7 +16,7 @@ def process(store: Store, tenant: str, name: str) -> bool:
     from .engine import run
 
     with store.transaction(tenant, True) as tx:
-        job = tx.claim(name)
+        job = tx.claim(name, resumable=True)
         if job is None:
             return False
         release = tx.release(job["release_id"], active=True)
@@ -29,13 +29,20 @@ def process(store: Store, tenant: str, name: str) -> bool:
         with store.transaction(tenant) as tx:
             tx.fence(job)
 
+    def dispatch(invocation: str) -> None:
+        with store.transaction(tenant, True) as tx:
+            tx.dispatch(job, invocation)
+
+    external = job["adapter"] in ("http", "subprocess")
     try:
         report = run(
             release,
             job["adapter"],
             store.key(tenant),
             on_row=persist,
-            before_item=active,
+            before_item=None if external else active,
+            before_dispatch=dispatch if external else None,
+            _verified_prefix=job.get("prefix"),
             mode=job["mode"],
             only=job["only_item"],
         )

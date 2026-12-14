@@ -98,7 +98,7 @@ class Scenario(Closed):
 
 
 class EvaluationSpec(Closed):
-    strategy: Literal["fixed", "static", "dynamic", "coverage"] = "dynamic"
+    strategy: Literal["fixed", "static", "dynamic", "coverage", "reserved"] = "dynamic"
     detector: bool = True
     budget: Budget = Field(default_factory=lambda: Budget.model_validate({}))
     delay: int = Field(60, ge=0, le=86400)

@@ -1,6 +1,6 @@
 # 需求追踪与验收矩阵
 
-本文将设计编号、需求的 § 编号及 E01–E10 映射到源文件、测试和实测材料。T 表示已在合成或本地范围运行，P 表示部分实现或验证，B 表示需要外部条件，N 表示未运行。测试列中的缩写按 checks/test_名称.py 查找，双冒号后为用例名。测试记录在 evidence/verify.txt，归档核验在 evidence/archive-audit.txt。生产验证项为零。
+本文将设计编号、需求的 § 编号及 E01–E10 映射到源文件、测试和实测材料。T 表示已在合成或本地范围运行，P 表示部分实现或验证，B 表示需要外部条件，N 表示未运行。测试列中的缩写按 checks/test_名称.py 查找，双冒号后为用例名。测试记录在 evidence/verify.txt，归档核验在 evidence/archive-audit.txt。生产验证项为零。原版证据与本轮追加工作分列，最新验收范围见[上线复核](READINESS.md)。
 
 | 需求 | 实现位置 | 可执行测试或命令 | 证据与边界 |
 |---|---|---|---|
@@ -42,7 +42,7 @@
 | E06 逐字段证明 | grading.grade | oracle::test_retraction_scope_and_swapped_proofs | T · 同集合错配拒绝 |
 | E07 到期与未来变更 | detect、oracle | scenarios::test_same_tick_timer_swap_never_creates_intermediate_vacancy | T · 双时态和到期触发 |
 | E08 组合与回执 | scenarios.booking、generate | scenarios::test_booking_full_protocol、test_derived_departure_and_expense | T · 受控组合 |
-| E09 崩溃恢复 | store.stage、recover、finish | api::test_recover_sealed_report_without_another_call | P · 事务中断模拟，完整结果暂存后补确认 |
+| E09 崩溃恢复 | store.stage、recover、finish | api::test_recover_sealed_report_without_another_call | T · 另见 [进程退出、租约、前缀恢复](RECOVERY.md)，外部未决调用停止重发 |
 | E10 漏检与评分器变异 | engine.sign、grading、oracle_audit | oracle_audit::test_probe_panel_rejects_mutated_scorer、gates::test_fail_closed | T · 异常、错引、缺检查及提示泄漏 |
 | §8 场景与故障数量 | scenarios.FAMILIES、examples/sut/baselines.FAULTS | scenarios::test_library_volume_synthetic_instances_only、runtime::test_named_fault_witness | T · 10 族、148 正、152 负、26 故障 |
 | §9 预登记与配对 | study、experiments.compare | pipeline::test_mutations_must_have_paired_witness、make benchmark | T · study/witnesses.json，仅开发集 |
@@ -57,10 +57,22 @@
 | §12.7 基准质量 | web/dashboard.js、research_snapshot | browser::test_responsive_navigation | T · screens/quality.png，分开展示已冻结的开发实验 |
 | §12.8 发布审计 | web/evaluation.js、store.transition | browser、api::test_ledger_and_lifecycle | T · 发布、复核、撤回及回退 |
 | §13 凭证、保留、审计与隔离 | api.guard、store、examples/sut/guard.py | api::test_control_role_tenant_retention、runtime::test_real_child_monitored_and_sanitized | P · 本机隔离有界，未认证恶意代码环境 |
-| §14 运维、监控、恢复 | ops、api.ready、worker | api::test_online_verified_backup_and_offline_restore、python -m probes.load_local | P · load.json，未实测 Compose 和跨机灾备 |
+| §14 运维、监控、恢复 | ops、api.ready、worker | api::test_online_verified_backup_and_offline_restore、python -m probes.load_local | P · [单机容器与恢复](DEPLOY.md)及[短时负载](../evidence/soak-postgres.json)已实测，跨机灾备待测 |
 | §15 不变式 1–5 | detect、oracle | scenarios、oracle、gates | T · 干扰、重复、迟到、局部、未来 |
 | §15 不变式 6–10 | oracle、planner、experiments | independent、oracle、gates | T · 授权、替代、移除、断开与独立参考 |
 | §15 不变式 11–15 | engine、grading、runtime | gates、runtime、oracle | T · 发布、历史、失败、篡改和错引 |
 | §15 不变式 16–18 | grading、store | oracle::test_repeated_events_and_always_unknown、api::test_recover_sealed_report_without_another_call | T · 倾倒、未知和重复结算 |
-| §16–19 工程与交付 | Makefile、CI、依赖锁、Dockerfile、compose.yaml | make verify | P · 本地验证，远端 CI 及 Docker N |
+| §16–19 工程与交付 | Makefile、CI、依赖锁、Dockerfile、compose.yaml | make verify | T · [远端 CI 与 Compose](https://github.com/Chenxiao-Tian/dynamic-benchmark-engine/actions/runs/49228757635) 已实测 |
 | §20–23 发布结论 | README、OPERATIONS、REVIEW、交付报告 | make report | B · G6、G7 需要外部证据与审批 |
+
+## 2026-12-14 追加验证
+
+| 需求 | 入口 | 验收与限制 |
+|---|---|---|
+| §6D / §9 固定回归保留与成本对照 | `make budget-test`，checks/test_budget.py | T · [预算和延迟](BUDGET.md)，开发集，不证明普适优势 |
+| §6E / §8 独立标注 | dbe/review.py，checks/test_review.py，checks/review_browser.py | P · [标注与仲裁](REVIEW_PROTOCOL.md)已用自动答卷验证，尚无真人 |
+| §6F / §6G 重复稳定性与回归 | `make field-test`，checks/test_compare_trials.py | T · [逐题匹配和服务回执](FIELD_TRIAL.md)，真实服务与计费待测 |
+| §9 原始研究复现 | `make benchmark`，checks/test_reproducibility.py | T · [40 流、21,896 次尝试](../evidence/reproducibility.json)逐条对照 |
+| §10 升级及恢复 | `make upgrade-test restore-drill`，checks/test_anchor.py | T · [原版升级](../evidence/upgrade.json)和[外部见证验证](ANCHOR.md)，仅单机临时库 |
+| §11 / §13 撤权与保留 | checks/test_grants.py，dbe/grants.py | P · [历史出口停用和处置回执](API.md#停止处理与副本核对)，无企业授权源与远端删除证明 |
+| §14 持续运营 | `make soak-test deploy-test`，checks/test_deploy.py | P · 3 租户、2 独立执行器、180 秒。生产负载、目标服务等级、跨主机和独立沙箱仍待验收 |

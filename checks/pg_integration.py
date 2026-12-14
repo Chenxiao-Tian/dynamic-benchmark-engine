@@ -78,9 +78,26 @@ def main() -> int:
         try:
             # Pass credentials via environment only. The server is never reachable off host.
             uri = f"postgresql://postgres:{password}@127.0.0.1:{port}/postgres"
+            suites = [
+                "checks/test_api.py",
+                "checks/test_recovery.py",
+                "checks/test_deploy.py",
+                "checks/test_grants.py",
+                "checks/test_anchor.py",
+            ]
             return subprocess.run(
-                [sys.executable, "-m", "pytest", "-v", "checks/test_api.py"],
-                env={**os.environ, "DBE_TEST_POSTGRES": uri},
+                [
+                    sys.executable,
+                    "-m",
+                    "pytest",
+                    "-v",
+                    *suites,
+                ],
+                env={
+                    **os.environ,
+                    "DBE_TEST_POSTGRES": uri,
+                    "DBE_DISPOSABLE_POSTGRES": "1",
+                },
                 check=False,
             ).returncode
         finally:
