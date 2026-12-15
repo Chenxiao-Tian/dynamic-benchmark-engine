@@ -495,7 +495,8 @@
           "static",
           "dynamic",
           "coverage",
-          "reserved"
+          "reserved",
+          "responsive"
         ],
         "title": "Strategy",
         "type": "string"

@@ -76,3 +76,37 @@
 | §10 升级及恢复 | `make upgrade-test restore-drill`，checks/test_anchor.py | T · [原版升级](../evidence/upgrade.json)和[外部见证验证](ANCHOR.md)，仅单机临时库 |
 | §11 / §13 撤权与保留 | checks/test_grants.py，dbe/grants.py | P · [历史出口停用和处置回执](API.md#停止处理与副本核对)，无企业授权源与远端删除证明 |
 | §14 持续运营 | `make soak-test deploy-test`，checks/test_deploy.py | P · 3 租户、2 独立执行器、180 秒。生产负载、目标服务等级、跨主机和独立沙箱仍待验收 |
+
+## 内部影子评测增量
+
+| 验收目标 | 实现 | 复核方式 |
+|---|---|---|
+| 立即检查变化与保留撤权名额 | planner、metrics、models | checks/test_responsive.py、evidence/context/trigger.json |
+| 题干与字段逐项一致 | question_alignment、grading | checks/test_question_alignment.py |
+| 需求冻结、两轮选择、撤权重查 | context、context_types、selection、paper_pool | checks/test_context.py、checks/test_selection.py |
+| 独立事后验收及奖励 | context_feedback | checks/test_context_feedback.py |
+| 桌面、移动与断网回放 | web/context.js、probes/context_showcase.py | checks/test_context_browser.py |
+| 选中包与最终交付分别评价 | probes/context_confirm.py、probes/context_handoff.py | make context-check、evidence/context/selection.json、evidence/context/handoff.json |
+
+## R3.1 新增路径
+
+本地 440f36b 为追加开发基线。原文历史证据保持原口径。新增路径按[模块与证据](CONTEXT_R3.md)查阅。T 仅指本地合成环境。
+
+| 编号 | 责任与核对 | 入口 | 范围 |
+|---|---|---|---|
+| 00 | 契约、单包绑定、字段上限、试卷与池独立 | pilot-schema、test_r3_contract | T |
+| A | 本租户草稿、试跑、异人审批、回滚和跨租户隔离 | test_merchant_portal、test_merchant_browser | T，真实身份和 VI 待核 |
+| B | 事件、改目的、重放、跨时点和失效 | test_task_trigger_contract、test_r3_matrix | T，真实事件接入待验 |
+| C1 | 意图、约束、偏好、候选与去重 | test_paper_builder_r3、test_paper_builder_language | T，有限语法 |
+| C2 | 独立验卷、证据、题目一致、负例拒选 | test_paper_review_r3、test_paper_review_constraints | T，共用事实与场景定义 |
+| D1 | 授权投影、来源失效、候选上限 | test_context_provider_contract、test_r3_contract | T，外部提供方待验 |
+| D2 | 整包硬性约束、评分与平局 | test_package_review_r3、test_r3_matrix | T |
+| E | 复核、租约、旧结果、失效、纠正、重启与未知 | test_context_delivery_r3、test_mobile_api、pilot_traces | T，仅本地接收 |
+| F | 同池配对、成组区间、未评处理、违规判定 | test_eval_next_audit、pilot-eval | P，未获独立真人标注和实测收益 |
+| P | 两种库的升级恢复、事务、并发、撤权 | test_context_store_r3、pilot-postgres | T，线上服务角色未开放 |
+| 99 | 端到端三端体验、历史回归、安装与压力 | test_pilot_browser、pilot-check、pilot-wheel、pilot-load | T，生产部署与真实服务 B |
+
+
+## R3.2 追加
+
+按 [R32 接口与回退](R32.md) 的模块表定位实现和实验证据。使用 make r32-check 与 make r32-verify，历史版本的数字不替代本次放行。

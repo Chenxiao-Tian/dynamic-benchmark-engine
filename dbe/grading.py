@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any
 
 from .oracle import packet, reference, visible
+from .question_alignment import alignment_issue
 
 Record = dict[str, Any]
 VERSION = "proof-set/2.0"
@@ -352,7 +353,10 @@ def validate(s: Record, task: Record, ref: Record) -> Record:
         checks["counterfactual"] = _counterfactual(s, task, ref)
         checks["deduplication"] = not task.get("duplicate", False)
         checks["resource_feasibility"] = _feasible(task, valid, packet(s, task))
-        checks["neutral_question"] = _neutral(s, task, ref)
+        # Keep successful manifests byte-compatible with the existing gate.
+        # A scope/coverage failure additionally carries a reviewable reason.
+        issue = alignment_issue(s, task["question"])
+        checks["neutral_question"] = issue is None and _neutral(s, task, ref)
     except (
         KeyError,
         TypeError,
@@ -366,5 +370,6 @@ def validate(s: Record, task: Record, ref: Record) -> Record:
     return {
         "passed": all(flag is True for flag in checks.values()),
         "checks": checks,
-        "reasons": [name for name, passed in checks.items() if passed is not True],
+        "reasons": [name for name, passed in checks.items() if passed is not True]
+        + ([issue] if issue else []),
     }

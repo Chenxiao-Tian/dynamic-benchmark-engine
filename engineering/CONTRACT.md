@@ -21,3 +21,7 @@ compare(s) -> {strategies:[{strategy:"static"|"fixed"|"dynamic"|"coverage",tasks
 - The optional `reserved` strategy requires `quota >= len(fixed)`. All original fixed questions are reserved first. Remaining capacity goes to eligible probes in chronological order. The four-arm comparison and the default `dynamic` strategy are unchanged. See [budget study](BUDGET.md).
 - Administrative stop-processing blocks historical queries, replay and export across versions in the tenant. It also cancels outstanding jobs. A release withdrawal alone retains historical review. See [current permission](API.md#停止处理与副本核对).
 - Snapshot jobs may continue from a sealed prefix under matching execution conditions. An unresolved external dispatch requires reconciliation. Drain old workers before [upgrading](RECOVERY.md).
+
+## Additional internal reviewer contract
+
+The five stateless /api/v1/context routes and the separate output boundary are described in [CONTEXT_SHADOW.md](CONTEXT_SHADOW.md). In the native engine the existing neutral_question gate now requires a fully registered question or the controlled render_question schema. Inspect pending free-form templates before upgrading. The responsive strategy is opt-in. It retains fixed checkpoints and, if available, one surplus slot for the first revocation. With no revocation the slot may be idle. All of these changes require a drained worker queue before switching code. Do not interpret the previous version’s synthetic reports as new production evidence.

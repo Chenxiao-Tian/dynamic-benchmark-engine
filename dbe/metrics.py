@@ -46,7 +46,10 @@ def quality(b: Row, rows: list[Row] | None = None) -> Row:
             )
         )
         matches += int(found)
-        dynamic = target["at"] not in b["scenario"]["fixed"]
+        dynamic = target["at"] not in b["scenario"]["fixed"] or (
+            b.get("strategy") == "responsive"
+            and b["spec"]["valid_times"].get(target["at"], target["at"]) != target["at"]
+        )
         proposed = [
             t
             for t in tasks

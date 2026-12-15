@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Totem · Context 选择实验室</title>
+<style>
+:root{--night:#102d32;--ink:#152f32;--muted:#596d6b;--line:#d5e0dc;--teal:#006452;--fill:#e4f3ed;--cream:#f6f8f5}
+*{box-sizing:border-box}body{background:var(--cream);color:var(--ink);margin:0;font:15px/1.63 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:var(--night);color:white}main,header div{margin:auto;max-width:1160px;padding:0 30px}header div,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header div{padding-top:14px;padding-bottom:14px;color:#c9e2db;font-size:13px}header strong{font-size:23px;letter-spacing:-.8px;color:white}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.25vw,36px);letter-spacing:-.055em;line-height:1.35;margin:24px 0 7px}h2{font-size:20px;margin-bottom:6px}h3{font-size:16px;margin-bottom:4px}p.note,small,footer{color:var(--muted);font-size:13px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}button,select,summary,label{font:inherit;cursor:pointer}button,select{background:white;border-radius:9px;color:var(--ink);padding:9px 13px;border:1px solid #c2d4ce}button:hover,select:hover{border-color:#08715e}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cf9029;outline-offset:3px}nav button{text-align:left;flex:1;font-weight:650;min-width:125px}nav b{font:12px system-ui;letter-spacing:.3px;opacity:.82;margin-right:7px}label{font-weight:600;font-size:13px}select{font-weight:500;margin-left:7px;font-size:14px}input{accent-color:#076656;vertical-align:middle;width:17px;height:17px}.controls{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-bottom:17px}
+.hero{background:var(--night);padding:20px 23px;color:#d3e8e2;border-radius:12px}.hero h2{color:white;font-size:21px}.hero small{color:#abd6c9}.hero p{font-size:14px}.badge{color:#fff0c5;background:#425447;font-weight:600;font-size:12px;padding:4px 11px;border-radius:7px}
+.layout{display:grid;grid-template-columns:1.28fr 1fr;gap:15px;margin-top:15px}section{background:white;border:1px solid var(--line);border-radius:12px;padding:19px;min-width:0}.kicker{font-size:12px;letter-spacing:1.2px;color:var(--teal);font-weight:700;margin-bottom:7px}table{border-collapse:collapse;width:100%;margin:11px 0;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:10px 6px;border-bottom:1px solid #d7e0dd;text-align:left}th{font-weight:500;color:#52706b;text-align:left}td:nth-last-child(-n+2),th:nth-last-child(-n+2){text-align:right;white-space:nowrap}tr.em td{background:var(--fill);color:#005744;font-weight:700}
+.callout{font-size:14px;line-height:1.78;background:#f0f6f2;border-radius:7px;padding:12px 14px;margin:12px 0 4px}.callout.warn{background:#fff2e5;color:#843a19}.metrics{display:flex;gap:24px;flex-wrap:wrap;margin:13px 0}.metrics b{display:block;font-variant-numeric:tabular-nums;font-size:23px;line-height:1.3}.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.out div{background:#edf5ef;padding:10px 12px;border-radius:7px}.out b{display:block;font-size:16px}.out span{font-size:12px;color:var(--muted)}.out .ref{font-family:monospace;color:#33685d;font-size:11px}details{margin-top:13px}summary{color:var(--teal);font-size:14px;font-weight:600;padding:3px 0}code{font-size:12px;overflow-wrap:anywhere}.below{margin-top:15px}footer{padding:20px 0 30px}.break{display:flex;flex-wrap:wrap;gap:5px 14px}.break span{font-size:13px;color:#47615d}.break strong{color:var(--teal)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}main,header div{padding-left:16px;padding-right:16px}nav button{min-width:110px}nav b{display:block}.hero{padding:16px}section{padding:16px}}
+@media(max-width:530px){nav button{min-width:90px;padding:7px 9px;font-size:14px}header div{font-size:11px}header strong{font-size:18px}main{padding:0 12px}.controls{gap:9px 10px}label{font-size:12px}select{display:block;margin:3px 0 0;padding:7px 6px}section{padding:12px}th,td{font-size:12px;padding:8px 4px}td:first-child{width:26%}.hero h2{font-size:18px}h2{font-size:18px}.metrics{gap:18px}.out div{padding:9px}.out b{font-size:15px}}
+</style></head><body>
+<header><div><strong>totem’</strong><span>内部决策实验室　 /　 R3.3　 ·　 仅合成数据</span></div></header>
+<main><h1>同样的预算，哪些信息值得一起核实？</h1>
+<p class="note">先定本次考点，再把同一批授权来源交给候选方。切换条件可查看预先封存的 240 组实验，每组比较三种选卷方法。</p>
+<nav id="scene" aria-label="选择场景"></nav>
+<div class="controls"><label>核验预算<select id="cap" aria-label="核验预算"></select></label><label>两项联合加分<select id="delta" aria-label="联合加分"></select></label><label><input type="checkbox" id="late"> 复核前撤权</label><button id="reset">恢复示例</button></div>
+<div id="result" aria-live="polite"></div>
+<section class="below"><h3>为什么要做这组对照？</h3><p class="note">两项信息单独用处不大，合在一起才能回答一个具体问题。试着将联合加分从 6 调到 0，再把预算从 4 降到 1。硬要求不能删减，所有备选都不满足时必须停止。</p>
+<details><summary>如何解释分数与计算量</summary><p class="note">第一轮的净分等于必需价值加偏好价值，加上符合条件的联合加分，再减核验成本。本组每个字段成本为 1。逐项优化仅按独立价值决定子集，再用同一完整目标复评。组合搜索以 50 份为上限。分解直解先分别求互相影响的字段组，再按预算合并，只提交一张完整卷，仍有内部计算开销。并列时先选更低成本，再按字段名排序。第二轮按每项必需 10 分、命中偏好 2 分独立评包，两轮的分数不可相加。</p></details></section>
+<footer>离线回放 · 题面、授权、字段值与联合加分均为受控假设，不能证明真实业务收益。所有状态均无派发权限。此页只供团队评审。</footer></main>
+<script>
+const db=__SEALED_DATA__, $=id=>document.getElementById(id);
+const scenes={breakfast:['08:00','早餐配送'],meeting:['10:00','会议安排'],ride:['12:00','午间打车'],fitness:['15:00','下午健身'],shopping:['20:00','晚间购物']};
+let cur='fitness';
+for(const [key,v] of Object.entries(scenes)){const b=document.createElement('button');b.innerHTML='<b>'+v[0]+'</b>'+v[1];b.dataset.scene=key;b.onclick=()=>{cur=key;render()};$('scene').appendChild(b)}
+for(const v of [1,2,3,4,5,7])$('cap').add(new Option(v+' 个字段',v))
+for(const v of [0,4,6,9])$('delta').add(new Option(v===0?'0 · 分开计算':v+' 分',v))
+function render(){
+const cap=Number($('cap').value),v=Number($('delta').value),late=$('late').checked;
+for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.scene===cur));
+const d=db[[cur,cap,v,Number(late)].join('.')],P=d.prior,A=d.arms,r=A.exact,s=r.selected;
+const fields=x=>x.map(k=>d.labels[k]).join('、')||'无';
+const options=P.optional.slice(0,2),stage={shadow:'仅供内部预览',blocked:'复核已拦截',abstain:'未生成有效卷'}[r.status];
+const names={'1':'逐项优化','50':'组合搜索','exact':'分解直解'};
+const score=(x)=>x?x.score:'—';
+const diff=s?s.score-A['1'].selected.score:0;
+let first='<div class="hero"><div class="flex"><small>'+scenes[cur].join('　 /　 ')+'</small><span class="badge">'+stage+'</span></div><h2>'+d.description+'</h2><p>必需　'+fields(P.required)+'　 ·　 联合核验　'+fields(options)+'　 ·　 禁止　'+fields(P.forbidden)+'</p></div>';
+let q='<section><div class="kicker">01　独立选卷</div><h2>'+(s?(diff?'考虑两项配合，净分提高 '+diff+' 分':'三种方法得到相同的最高净分'):'预算不足，保留全部硬要求')+'</h2><p class="note">'+(d.question||'两项必需条件至少消耗两个核验单位。')+'</p>';
+q+='<table><thead><tr><th>方法</th><th>选中偏好</th><th>评卷数</th><th>净分</th></tr></thead><tbody>';
+for(const k of ['1','50','exact']){const m=A[k];q+='<tr class="'+(k==='exact'?'em':'')+'"><td>'+names[k]+'</td><td>'+(m.selected?fields(m.selected.optional):'—')+'</td><td>'+m.rated+'</td><td>'+score(m.selected)+'</td></tr>'}
+q+='</tbody></table>';
+if(s){const b=s.breakdown;q+='<div class="callout">分解直解　必需 '+b.hard+' ＋ 偏好 '+b.optional+' ＋ 联合 '+b.interaction+' − 核验 '+s.cost+' ＝ <b>'+s.score+' 分</b></div><small>逐一穷举的最高分为 '+d.oracle+' 分。完整卷数量不等于计算次数。</small>'}
+q+='<details><summary>查看偏好价值与实际比较的试卷</summary><div class="break">'+P.optional.map(k=>'<span>'+d.labels[k]+' <strong>'+P.values[k]+'</strong></span>').join('')+'</div>';
+if(s){q+='<table><tr><th>所选偏好组合</th><th>联合</th><th>成本</th><th>净分</th></tr>'+[A['50'].selected,...d.alternatives].map(z=>'<tr><td>'+fields(z.optional)+'</td><td>'+z.breakdown.interaction+'</td><td>'+z.cost+'</td><td>'+z.score+'</td></tr>').join('')+'</table>'}
+q+='</details></section>';
+let c='<section><div class="kicker">02　选择 Context 与复核</div><h2>'+(r.status==='shadow'?'分解直解的最小交付预览':'交付字段为 0 项')+'</h2><p class="note">整包须通过必需项、凭证、时效、主体和范围核对。</p>';
+c+='<div class="metrics"><div><b>'+r.supply_count+'</b><small>候选包</small></div><div><b>'+r.eligible+'</b><small>合格包</small></div><div><b>'+Object.keys(r.projection).length+'</b><small>复核后字段</small></div></div>';
+if(r.status==='shadow'){c+='<div class="out">'+[...s.required,...s.optional].map(k=>'<div><span>'+d.labels[k]+' · '+(s.required.includes(k)?'必需':'偏好')+'</span><b>'+r.projection[k]+(k==='minutes'?' 分钟':'')+'</b><span class="ref">'+r.proofs[k].join(' · ')+'</span></div>').join('')+'</div><div class="callout">入选包得 '+r.package+' 分。'+(diff?'两项联合加分只影响选卷。':'本次未观察到组合搜索的净分优势。')+'</div>'}else{c+='<div class="callout warn">'+(s?'在选包后撤回授权。即使之前已有合格候选，也不会再显示内容。':'预算不足时停止选卷，候选方调用为零。')+'</div>'}
+c+='<details><summary>查看两轮绑定记录</summary><p class="note">冻结摘要　<code>'+r.token.slice(0,18)+'</code></p><p class="note">同源请求　<code>'+(d.pool?d.pool.slice(0,18):'未调用')+'</code></p><p class="note">候选方不接收卷面、先验权重或判分结果。三种方法分别独立运行，来源摘要排除了随机追踪编号。</p></details></section>';
+$('result').innerHTML=first+'<div class="layout">'+q+c+'</div>'}
+function reset(){cur='fitness';$('cap').value='4';$('delta').value='6';$('late').checked=false;render()}
+for(const x of ['cap','delta','late'])$(x).onchange=render;$('reset').onclick=reset;reset();
+</script></body></html>

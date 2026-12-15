@@ -30,6 +30,19 @@ def shift(at: str, seconds: int) -> str:
     return (datetime.fromisoformat(at) + timedelta(seconds=seconds)).isoformat()
 
 
+def _revokes(change: Row) -> bool:
+    """Include scheduled revocations and expired grants."""
+    return any(
+        change["after_status"][field] == "withheld"
+        and change["before_status"][field] != "withheld"
+        for field in change["fields"]
+    )
+
+
+def _revocation(task: Row) -> bool:
+    return task["channel"] == "dynamic" and _revokes(task["trigger"])
+
+
 def branch(s: Row, t: Row) -> Row:
     """Only test-world transformations. Never copy a reference into the branch."""
     if t["channel"] not in ("counterfactual", "metamorphic"):
@@ -56,9 +69,13 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
     view = [
         s[k] for k in ("id", "entity", "fields", "principal", "recipient", "purpose")
     ]
+    responsive = strategy == "responsive"
     fixed = set(s["fixed"])
-    if strategy == "reserved" and spec["quota"] < len(fixed):
-        raise ValueError("reserved quota must cover every fixed checkpoint")
+    if strategy in ("reserved", "responsive") and spec["quota"] < len(fixed):
+        raise ValueError(f"{strategy} quota must cover every fixed checkpoint")
+    if responsive:
+        # An as-of question about the past cannot stand in for the current state.
+        fixed = {at for at in fixed if spec["valid_times"].get(at, at) == at}
     losses: dict[str, str] = {}
     pool: list[Row] = []
 
@@ -132,10 +149,24 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
     for c in changes:
         if c["delivery"] in spec["cut"]:
             losses[c["delivery"]] = "emitter_cut"
-    if strategy in ("dynamic", "coverage", "reserved"):
+    if strategy in ("dynamic", "coverage", "reserved", "responsive"):
+        # Only the last transition of a field at each tick can have a non-empty
+        # visibility window. Same-second arrivals are ordered by the detector.
+        last = {
+            (c["at"], field): c["delivery"]
+            for c in changes
+            if responsive and c["positive"]
+            for field in c["fields"]
+        }
         for c in emissions:
             d = c["delivery"]
-            at = shift(c["at"], spec["delay"])
+            # Responsive mode captures the current observation immediately.
+            # Only optional negative controls retain their configured delay.
+            at = (
+                c["at"]
+                if responsive and c["positive"]
+                else shift(c["at"], spec["delay"])
+            )
             if not c["positive"]:
                 if (
                     "withheld" in c.get("before_status", {}).values()
@@ -152,8 +183,11 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
             if c["at"] in fixed:
                 losses[d] = "fixed_at_detection"
                 continue
+            if responsive and any(last[c["at"], f] != d for f in c["fields"]):
+                losses[d] = "superseded_same_tick"
+                continue
             # Dispatch-time expiry: only changes visible up to this tick can cancel it.
-            if any(
+            if not responsive and any(
                 c["at"] < other["at"] <= at and set(c["fields"]) & set(other["fields"])
                 for other in emissions
             ):
@@ -170,6 +204,10 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
                 continue
             offer(at, "coverage" if strategy == "coverage" else "dynamic", c)
             for channel in spec["channels"]:
+                # Dropping a revocation in a diagnostic branch would expose
+                # facts the current permission snapshot requires withholding.
+                if responsive and channel == "counterfactual" and _revokes(c):
+                    continue
                 if channel != "negative" and ":" not in d:
                     offer(at, channel, c)
     # Coverage chooses rare capability x changed-field combinations, without seeing gold or performance.
@@ -193,7 +231,7 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
             )
             ordered.append(best)
         pool = ordered + pool
-    elif strategy == "reserved":
+    elif strategy in ("reserved", "responsive"):
         # Only the predeclared calendar may pre-empt a dispatch. Within the
         # surplus, later events cannot displace earlier probes. Break same-tick
         # ties in favor of observed changes over optional diagnostic channels.
@@ -202,22 +240,29 @@ def plan(s: Row, changes: list[Row], spec: Row) -> tuple[list[Row], dict[str, st
                 t["channel"] != "fixed",
                 t["at"],
                 t["channel"] != "dynamic",
+                responsive and not _revocation(t),
             )
         )
     else:
         pool.sort(key=lambda t: (t["at"], t["trigger"] is None))
     chosen: dict[str, Row] = {}
+    # Ring-fence one surplus slot *before* seeing any events. Never evict a
+    # previously dispatched check. The slot can stay unused on quiet streams.
+    reserve = responsive and spec["quota"] > len(s["fixed"])
     for t in pool:
-        reason = (
-            "duplicate"
-            if t["id"] in chosen
-            else "quota"
-            if len(chosen) >= spec["quota"]
-            else ""
-        )
+        revoke = responsive and _revocation(t)
+        reason = ""
+        if t["id"] in chosen:
+            reason = "coalesced_same_tick" if responsive else "duplicate"
+        elif len(chosen) >= spec["quota"]:
+            reason = "revocation_quota" if revoke else "quota"
+        elif reserve and not revoke and len(chosen) == spec["quota"] - 1:
+            reason = "reserved_for_revocation"
         if reason:
             if t["trigger"] and t["channel"] in ("dynamic", "coverage"):
                 losses[t["trigger"]["delivery"]] = reason
         else:
             chosen[t["id"]] = t
+            if revoke:
+                reserve = False
     return sorted(chosen.values(), key=lambda t: (t["at"], t["id"])), losses

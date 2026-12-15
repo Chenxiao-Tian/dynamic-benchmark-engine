@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我的服务 · Totem</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/consumer_demo.css">
+  <script type="module" src="/assets/consumer_demo.js"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="演示导航">
+      <a href="/"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>返回入口</a>
+      <span>本地演示</span>
+    </nav>
+    <header>
+      <div><h1>我的服务</h1><p>今天需要安排什么？</p></div>
+      <svg width="99" height="82" viewBox="0 0 99 82" aria-hidden="true" class="calendar">
+        <ellipse cx="47" cy="75" rx="45" ry="5" fill="#dee8fe"/>
+        <g transform="rotate(-8 47 40)">
+          <rect x="8" y="12" width="69" height="58" rx="10" fill="white" stroke="#acc2f8"/>
+          <path d="M8 31V22Q8 12 18 12H67Q77 12 77 22V31Z" fill="#5273ec"/>
+          <path d="M23 7v11M61 7v11" stroke="#273f95" stroke-width="5" stroke-linecap="round"/>
+          <path d="M22 43h12M47 43h12M22 55h12" stroke="#c5d6ff" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <circle cx="75" cy="54" r="19" fill="#12ac98" stroke="white" stroke-width="3"/>
+        <path d="m67 54 5 5 10-11" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </header>
+    <form id="request">
+      <div class="choices">
+        <label>需要的服务
+          <select id="scene">
+            <option value="fitness">下午健身</option>
+            <option value="breakfast">早餐配送</option>
+            <option value="ride">午间打车</option>
+            <option value="shopping">晚间购物</option>
+            <option value="meeting">会议安排</option>
+          </select>
+        </label>
+        <label>本次情况
+          <select id="variant">
+            <option value="base">首次安排</option>
+            <option value="update" selected>更新条件</option>
+            <option value="switch">改变计划</option>
+            <option value="revoke">撤回授权</option>
+            <option value="expired">信息过期</option>
+            <option value="noise">重复请求</option>
+          </select>
+        </label>
+      </div>
+      <h2>我的请求</h2>
+      <p id="brief"></p>
+      <button id="send" type="submit">提交请求</button>
+    </form>
+    <section aria-label="服务回复" aria-live="polite" aria-atomic="true">
+      <div class="heading"><img src="/assets/mark.svg" alt="" width="22" height="22"><h2>服务回复</h2></div>
+      <p id="status"></p>
+      <p id="message" hidden></p>
+      <button id="retry" hidden>重试</button>
+    </section>
+    <footer>仅使用示例数据，不会发起真实订单或预约。</footer>
+  </main>
+</body>
+</html>

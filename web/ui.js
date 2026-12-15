@@ -1,6 +1,7 @@
 // All untrusted observations and identifiers cross the HTML boundary via esc().
 const paths = {
   home: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+  context: 'M3 5h18l-7 8v6l-4 2v-8z',
   studio: 'm2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
   time: 'M3 12a9 9 0 1 0 3-6L3 9m0-6v6h6M12 7v5l3 2',
   tasks: 'M5 3h14v18H5zM9 7h6M9 11h6M9 15h2m3 2 2 2 5-6',
@@ -30,6 +31,7 @@ const paths = {
 }
 export const routes = {
   home: '评测概览',
+  context: 'Context 选卷',
   studio: '场景工坊',
   time: '环境时间线',
   tasks: '动态命题',
@@ -41,12 +43,21 @@ export const routes = {
 export const strategies = {
   dynamic: '变化驱动',
   reserved: '保留固定时点＋动态',
+  responsive: '即时检查＋撤权预留',
   fixed: '固定时点',
   static: '静态',
   coverage: '覆盖引导',
 }
 const labels = {
   ...strategies,
+  fixed_at_detection: '同刻已有固定检查',
+  missed_window: '变化在计划检查前已被覆盖',
+  scheduled_overlap: '与固定检查时间重叠',
+  quota: '题数已达上限',
+  reserved_for_revocation: '为撤权检查保留额度',
+  revocation_quota: '撤权检查额度不足',
+  superseded_same_tick: '同一时刻已被后续变化替代',
+  coalesced_same_tick: '同一时刻合并检查',
   new: '新事实',
   update: '事实更新',
   retract: '撤回',
@@ -193,9 +204,10 @@ export const channel = (c) => badge(name(c), c === 'fixed' ? 'gray' : 'blue')
 export function chrome(state) {
   const { data, screen, scenario } = state
   const items = Object.keys(routes)
+    .filter((r) => r !== 'context' || data.role !== 'viewer')
     .map(
       (r, i) =>
-        `${i === 0 ? '<label>工作空间</label>' : i === 4 ? '<label>评测与治理</label>' : ''}<a href="#${r}" ${screen === r ? 'class="active" aria-current="page"' : ''}>${icon(r)}${routes[r]}</a>`,
+        `${i === 0 ? '<label>工作空间</label>' : r === 'run' ? '<label>评测与治理</label>' : ''}<a href="#${r}" ${screen === r ? 'class="active" aria-current="page"' : ''}>${icon(r)}${routes[r]}</a>`,
     )
     .join('')
   $('side').innerHTML =
@@ -206,7 +218,7 @@ export function chrome(state) {
     `<div class="crumbs"><button class="mobile icon-btn" data-act="menu" aria-label="导航">${icon('menu')}</button><span class="desktop">Data &amp; Context</span><span class="desktop">${icon('right', 13)}</span><b>${routes[screen]}</b></div>
     <div class="topright"><span class="dot-label desktop"><i class="dot"></i>合成数据</span><div class="line desktop"></div>
     ${
-      scenario
+      scenario && screen !== 'context'
         ? `<label class="picker">${icon('box', 16)}<select aria-label="切换场景" id="scene">${opts(
             [...data.scenarios.filter((s) => s.id !== scenario.id), scenario].map((s) => [
               s.id,

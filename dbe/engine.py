@@ -269,6 +269,10 @@ def execution_fingerprint() -> str:
             "oracle",
             "planner",
             "grading",
+            "question_alignment",
+            "context_profiles",
+            "selection",
+            "intent",
             "worker",
         )
     ]

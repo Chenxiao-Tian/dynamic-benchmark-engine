@@ -1,0 +1,48 @@
+:root {
+  --ink:#15213b;--muted:#586783;--blue:#385be0;--line:#dde5f3;--pad:20px;
+  color:var(--ink);background:#f1f5fb;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;
+}
+* {box-sizing:border-box}
+[hidden] {display:none}
+body {margin:0;min-height:100vh;background:linear-gradient(168deg,#e7efff,#f4f7fc 66%)}
+main {width:min(100%,460px);margin:auto;padding:clamp(16px,6vh,72px) var(--pad) 26px}
+nav,nav a,header,.heading {display:flex;align-items:center}
+nav,header {justify-content:space-between}
+nav {font-size:14px}
+nav a {margin-left:-5px;color:var(--ink);text-decoration:none;padding:10px 4px 10px 0}
+nav svg {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+nav span {font-size:12px;border:1px solid #cfddf9;color:#3d558c;border-radius:20px;padding:3px 11px}
+header {margin:18px 4px 24px}
+h1,h2,p {margin:0}
+h1 {font-size:29px;line-height:1.45;letter-spacing:-.03em}
+header p {margin-top:6px;color:var(--muted)}
+form,section {background:white;border:1px solid var(--line);padding:var(--pad);border-radius:18px;box-shadow:0 8px 26px #1e407208}
+.choices {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+label,h2 {font-size:13px;font-weight:600}
+label {min-width:0}
+select,button {display:block;width:100%;min-height:46px;border-radius:10px;font:inherit;cursor:pointer}
+select {margin-top:7px;border:1px solid #ced9ed;background:white;color:var(--ink);font-size:16px;font-weight:400;padding:8px}
+button {border:0;background:var(--blue);color:white;padding:12px 16px;font-weight:600;margin-top:18px}
+button:hover:enabled {background:#2b4bc3}
+button:disabled,select:disabled {opacity:.7;cursor:default}
+:focus-visible {outline:3px solid #789afa;outline-offset:3px}
+#brief {margin-top:7px;background:#f3f6ff;padding:14px;border-radius:4px 12px 12px 12px;min-height:76px;color:#253e78}
+section {margin-top:14px}
+.heading {gap:8px}
+.heading h2 {font-size:15px}
+#status,#message {margin:12px 0 1px;overflow-wrap:anywhere}
+#status,footer {color:var(--muted);font-size:14px}
+#status:empty {display:none}
+#message {font-weight:500;font-size:16px}
+#retry {margin-top:12px;color:var(--blue);background:#eef3ff}
+#retry:hover {background:#e1eaff}
+footer {font-size:12px;margin-top:22px;text-align:center}
+@media(max-width:380px) {
+  :root {--pad:14px}
+  main {padding-top:12px}
+  header {margin:12px 4px 18px}
+  .calendar {width:84px}
+  .choices {gap:8px}
+  select {padding-inline:5px}
+}

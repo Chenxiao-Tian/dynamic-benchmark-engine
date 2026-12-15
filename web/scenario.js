@@ -271,7 +271,7 @@ export function tasks({ bundle: b, release: r, taskId }) {
           ? btn('launch', '启动评测', 'play', 'btn primary')
           : btn('publish', '发布试卷', 'check', 'btn primary')),
     ) +
-    `<div class="split"><div class="stack">${panel('候选试题', rows, badge(b.tasks.length + ' 题', 'blue')) + panel('未命题原因', `<div class="block">${Object.keys(b.losses).length ? meta(Object.entries(b.losses).map(([k, v]) => [esc(k), esc(v)])) : '本轮无剔除'}</div>`)}</div>
+    `<div class="split"><div class="stack">${panel('候选试题', rows, badge(b.tasks.length + ' 题', 'blue')) + panel('未命题原因', `<div class="block">${Object.keys(b.losses).length ? meta(Object.entries(b.losses).map(([k, v]) => [esc(k), name(v)])) : '本轮无剔除'}</div>`)}</div>
     ${panel('命题详情', body, t ? status(t.status) : '')}</div>`
   )
 }

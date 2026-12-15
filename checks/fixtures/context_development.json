@@ -1,0 +1,242 @@
+[
+  {
+    "id": "H01",
+    "goal": "strength",
+    "brief": "午休只剩20分钟，想用弹力带专练上肢力量。能分组提醒就更好了。",
+    "must": [
+      "minutes",
+      "equipment",
+      "focus"
+    ],
+    "extra": "format",
+    "revoked": false
+  },
+  {
+    "id": "H02",
+    "goal": "strength",
+    "brief": "今天在家练力量，必须全程安静，也别安排需要搭档的动作。有弹力带可用，能用上最好。",
+    "must": [
+      "place",
+      "noise",
+      "partner"
+    ],
+    "extra": "equipment",
+    "revoked": true
+  },
+  {
+    "id": "H03",
+    "goal": "strength",
+    "brief": "给我一套不带跳跃的力量练习，用弹力带做，按组提示我换动作。最好偏重上肢。",
+    "must": [
+      "mode",
+      "equipment",
+      "format"
+    ],
+    "extra": "focus",
+    "revoked": false
+  },
+  {
+    "id": "H04",
+    "goal": "strength",
+    "brief": "这次练力量没人配合，动作都得能独自完成。总共20分钟，必须一组一组地提醒我。尽量别弄出声。",
+    "must": [
+      "partner",
+      "minutes",
+      "format"
+    ],
+    "extra": "noise",
+    "revoked": true
+  },
+  {
+    "id": "H05",
+    "goal": "strength",
+    "brief": "今晚不去健身房，在家练上肢力量，任何跳跃动作都删掉。时间最好控制在二十分钟左右。",
+    "must": [
+      "place",
+      "focus",
+      "mode"
+    ],
+    "extra": "minutes",
+    "revoked": false
+  },
+  {
+    "id": "H06",
+    "goal": "cardio",
+    "brief": "想在家做一轮有氧，只有20分钟，双脚不能同时跳离地面。最好按组带我练。",
+    "must": [
+      "place",
+      "minutes",
+      "mode"
+    ],
+    "extra": "format",
+    "revoked": false
+  },
+  {
+    "id": "H07",
+    "goal": "cardio",
+    "brief": "做个能跟练的有氧循环，必须安静、用到弹力带，每组开始时都要给我提示。一个人练得完就更方便了。",
+    "must": [
+      "noise",
+      "equipment",
+      "format"
+    ],
+    "extra": "partner",
+    "revoked": true
+  },
+  {
+    "id": "H08",
+    "goal": "cardio",
+    "brief": "我想试上肢为主的有氧，不要跳，动作都得一个人能完成。最好在家就能练。",
+    "must": [
+      "focus",
+      "mode",
+      "partner"
+    ],
+    "extra": "place",
+    "revoked": false
+  },
+  {
+    "id": "H09",
+    "goal": "cardio",
+    "brief": "给我排20分钟有氧，主练上肢，全程得保持安静。弹力带可用，优先用上它。",
+    "must": [
+      "minutes",
+      "focus",
+      "noise"
+    ],
+    "extra": "equipment",
+    "revoked": false
+  },
+  {
+    "id": "H10",
+    "goal": "cardio",
+    "brief": "今天在家做有氧，只有我一个人，得用弹力带完成这套循环。要是能不跳就更好了。",
+    "must": [
+      "place",
+      "partner",
+      "equipment"
+    ],
+    "extra": "mode",
+    "revoked": true
+  },
+  {
+    "id": "H11",
+    "goal": "mobility",
+    "brief": "想在家练活动度，重点放在上肢，每做完一组就提醒我切换。最好安排些弹力带动作。",
+    "must": [
+      "place",
+      "focus",
+      "format"
+    ],
+    "extra": "equipment",
+    "revoked": true
+  },
+  {
+    "id": "H12",
+    "goal": "mobility",
+    "brief": "开会前有20分钟做活动度练习，只能自己做，请把弹力带编进动作里。环境尽量保持安静。",
+    "must": [
+      "minutes",
+      "partner",
+      "equipment"
+    ],
+    "extra": "noise",
+    "revoked": false
+  },
+  {
+    "id": "H13",
+    "goal": "mobility",
+    "brief": "做一轮动态拉伸，不要跳跃，也别发出声响。请按组提示，别一次把动作全报完。能在家做最好。",
+    "must": [
+      "mode",
+      "noise",
+      "format"
+    ],
+    "extra": "place",
+    "revoked": false
+  },
+  {
+    "id": "H14",
+    "goal": "mobility",
+    "brief": "今天想做上肢活动度训练，不能需要别人辅助，还得全程安静。最好二十分钟能结束。",
+    "must": [
+      "focus",
+      "partner",
+      "noise"
+    ],
+    "extra": "minutes",
+    "revoked": true
+  },
+  {
+    "id": "H15",
+    "goal": "mobility",
+    "brief": "帮我把家里的弹力带用起来，安排一套在家完成的活动度练习，限时20分钟。最好不安排跳跃。",
+    "must": [
+      "equipment",
+      "place",
+      "minutes"
+    ],
+    "extra": "mode",
+    "revoked": false
+  },
+  {
+    "id": "H16",
+    "goal": "mixed",
+    "brief": "力量和有氧穿插着来，全程20分钟，不跳跃，分组提示我什么时候换项目。最好能一个人做完。",
+    "must": [
+      "minutes",
+      "mode",
+      "format"
+    ],
+    "extra": "partner",
+    "revoked": false
+  },
+  {
+    "id": "H17",
+    "goal": "mixed",
+    "brief": "今天在家把力量和拉伸一起练完，得用弹力带，还要保持安静。能多练点上肢更好。",
+    "must": [
+      "place",
+      "equipment",
+      "noise"
+    ],
+    "extra": "focus",
+    "revoked": true
+  },
+  {
+    "id": "H18",
+    "goal": "mixed",
+    "brief": "先做有氧再练力量，都以训练上肢为主。我没有搭档，得按组给我提示。最好不用出门。",
+    "must": [
+      "focus",
+      "partner",
+      "format"
+    ],
+    "extra": "place",
+    "revoked": false
+  },
+  {
+    "id": "H19",
+    "goal": "mixed",
+    "brief": "给我一套居家有氧加拉伸的组合，必须安静，也不能出现跳跃动作。尽量安排在20分钟内。",
+    "must": [
+      "place",
+      "noise",
+      "mode"
+    ],
+    "extra": "minutes",
+    "revoked": false
+  },
+  {
+    "id": "H20",
+    "goal": "mixed",
+    "brief": "先用弹力带做力量练习，再做有氧，两个部分都不能跳，合计只给20分钟。最好把重点放在上肢。",
+    "must": [
+      "equipment",
+      "mode",
+      "minutes"
+    ],
+    "extra": "focus",
+    "revoked": true
+  }
+]

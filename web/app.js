@@ -17,6 +17,7 @@ import {
   chrome,
   toast,
 } from './ui.js'
+import { context, loadContext, changeContext, markDraft } from './context.js'
 import { overview, quality, drawChart, runList } from './dashboard.js'
 import {
   studio,
@@ -40,6 +41,7 @@ import {
 
 const views = {
   home: overview,
+  context,
   quality,
   studio,
   time: timeline,
@@ -117,6 +119,8 @@ async function navigate(screen, scroll = true) {
   document.body.classList.remove('menu')
   if (!state.data) return
   state.screen = screen
+  if (screen === 'context' && state.data.role !== 'viewer' && !state.ctx)
+    await loadContext(state, api)
   if (screen === 'time' && state.scenario && !state.view) {
     const c = state.bundle.changes.find((x) => x.delivery === state.tick) || state.bundle.changes[0]
     const at = c?.at || state.scenario.observations[0]?.available_at || state.scenario.fixed[0]
@@ -254,7 +258,19 @@ async function act(action, id, target) {
       $('screen').textContent = ''
       return bootstrap(null, 'home')
     }
+    case 'ctx-confirm':
+    case 'ctx-run':
+    case 'ctx-preset':
+    case 'ctx-restore':
+      await loadContext(state, api, action)
+      draw()
+      return
     case 'refresh':
+      if (state.screen === 'context' && data.role !== 'viewer') {
+        await loadContext(state, api, state.ctx?.manual ? 'ctx-confirm' : 'ctx-run')
+        draw()
+        return
+      }
       if (!r && s) {
         state.data = await api('/bootstrap')
         draw()
@@ -611,6 +627,7 @@ document.addEventListener('click', (event) => {
   const target = event.target.closest('[data-act]')
   if (!target) return
   const { act: action, id } = target.dataset
+  if (action === 'ctx-section') return changeContext(state.ctx, action, id)
   const slow = [
     'acceptance',
     'compare',
@@ -628,7 +645,13 @@ document.addEventListener('submit', (event) => {
   event.preventDefault()
   guarded(() => act(event.target.dataset.submit), event.submitter)
 })
+document.addEventListener('input', (event) => {
+  if (event.target.matches('#ctx-brief, #ctx-count, #ctx-revoke, #ctx-manual select'))
+    markDraft(state.ctx, event.target)
+})
 document.addEventListener('change', (event) => {
+  if (event.target.matches('#ctx-scene, #ctx-variant')) guarded(() => act('ctx-preset'))
+  if (event.target.id === 'ctx-compare') changeContext(state.ctx, 'ctx-compare', event.target.value)
   if (event.target.id === 'scene') guarded(() => bootstrap(event.target.value))
   if (event.target.id === 'pick-run') guarded(() => act('open-run', event.target.value))
   if (event.target.id === 'inject') state.chosen = event.target.value

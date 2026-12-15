@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dynamic-benchmark-engine"
-version = "2.0.0rc1"
+version = "2.0.0rc1+r33"
 license = "MIT"
 description = "Composable context benchmarks with reproducible stateful evaluation"
 requires-python = ">=3.11"
@@ -25,12 +25,14 @@ totem-review = "totem_bench.temporal_review:main"
 totem-evidence-audit = "totem_bench.release_gate:main"
 
 [tool.setuptools.packages.find]
-include = ["totem_bench*", "dbe*", "web", "examples.sut*", "probes"]
+include = ["totem_bench*", "dbe*", "web", "examples.sut*", "probes", "probes.context_eval_next","probes.r32_eval*"]
 
 [tool.setuptools.package-data]
 totem_bench = ["data/*.json"]
 
 dbe = ["migrations/*.sql", "data/*.json"]
+"probes.context_eval_next" = ["REGISTER.md"]
+"probes.r32_eval" = ["REGISTER.md","cases.json"]
 web = ["*.html", "*.css", "*.js", "*.svg"]
 
 [tool.ruff]

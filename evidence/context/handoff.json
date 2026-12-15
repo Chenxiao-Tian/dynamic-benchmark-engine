@@ -1,0 +1,47 @@
+{
+  "scope": "synthetic, non-dispatching preview; confirmation split, field coverage only",
+  "unique_briefs": 40,
+  "trials": 1280,
+  "package_complete": 649,
+  "delivery_complete": 640,
+  "optional_also": 336,
+  "outcome": {
+    "abstain": 358,
+    "complete": 640,
+    "clarify": 160,
+    "incomplete": 122
+  },
+  "controls": {
+    "direct": {
+      "complete": 700,
+      "empty": 160,
+      "incomplete": 420
+    },
+    "threshold": {
+      "complete": 700,
+      "empty": 323,
+      "incomplete": 257
+    }
+  },
+  "proxy": {
+    "complete": 1,
+    "incomplete": -1,
+    "no_output": -0.2,
+    "unit": "brief",
+    "seed": 1214,
+    "resamples": 10000,
+    "comparison": {
+      "direct": {
+        "delta": 0.13,
+        "p025": 0.0765625,
+        "p975": 0.18656250000000002
+      },
+      "threshold": {
+        "delta": 0.028125000000000004,
+        "p025": -0.0696875,
+        "p975": 0.11781250000000001
+      }
+    }
+  },
+  "digest": "452a5bcf879e46e2e080493b5c95c2ffca88ed4207cd67ed479c3795264934cd"
+}

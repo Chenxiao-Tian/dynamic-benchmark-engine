@@ -1,0 +1,25 @@
+{
+  "mode": "local_synthetic",
+  "tenants": 2,
+  "registered": 3,
+  "recovered_window": [
+    "2026-12-08T09:22:00+08:00",
+    "2026-12-08T09:24:00+08:00"
+  ],
+  "expiry_action": "stop",
+  "late_generation": 2,
+  "late_reason": "revoked",
+  "duplicate_scans": 0,
+  "alpha": {
+    "registered": 2,
+    "scheduled": 0,
+    "retrying": 0
+  },
+  "beta": {
+    "registered": 1,
+    "scheduled": 0,
+    "retrying": 0
+  },
+  "dispatch_allowed": false,
+  "external_calls": 0
+}

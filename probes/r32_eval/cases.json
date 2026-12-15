@@ -1,0 +1,67 @@
+{
+  "breakfast": {
+    "scope": ["food", "delivery", 8],
+    "fields": "address milk deadline budget note contact flavor invoice",
+    "values": ["A区前台", "燕麦奶", "08:55", "38 元", "别敲门", "自取", "少糖", "电子票"],
+    "correction": "北楼一层",
+    "base": ["下单前请核对送达地点、最晚送达，最好带上送餐备注。", "address deadline", "note", ""],
+    "alt": ["改为确认交接方式、预算和口味，最好能说下饮品用奶。", "contact budget flavor", "milk", ""],
+    "preference": ["送达地点和最晚送达必须确认，饮品用奶和预算最好也有。", "address deadline", "milk budget", ""],
+    "natural": ["帮我查早餐送到哪儿，最迟几点能送到，别看发票要求。", "address deadline", "", "invoice"],
+    "exclude": ["请确认送达地点、最晚送达，最好带上送餐备注。不要查发票要求。", "address deadline", "note", "invoice"],
+    "specific": ["查早餐的地址、送达时间、牛奶和预算，最好带上交接方式。", "address deadline milk budget", "contact", ""],
+    "first": ["先核对送达地点。", "address", "", ""]
+  },
+  "ride": {
+    "scope": ["ride", "commute", 12],
+    "fields": "pickup destination arrive budget car baggage riders route",
+    "values": ["展馆西门", "机场二号楼", "12:50", "56 元", "商务车", "两只大箱子", "3 人", "少走高速"],
+    "correction": "展馆南门",
+    "base": ["请核对上车点和目的地，最好能看车型。", "pickup destination", "car", ""],
+    "alt": ["现在先查到达时间、乘车人数和行李，最好给个预算。", "arrive riders baggage", "budget", ""],
+    "preference": ["要核对上车点、目的地，最好补充乘车人数和行李。", "pickup destination", "riders baggage", ""],
+    "natural": ["从哪儿上车，要到哪儿，几个人坐，带多少行李？别查车费。", "pickup destination riders baggage", "", "budget"],
+    "exclude": ["核对上车点和目的地，最好能看车型。不要查路线。", "pickup destination", "car", "route"],
+    "specific": ["这趟车从哪里上车，终点在哪，几点到，有几个人？最好带上路线。", "pickup destination arrive riders", "route", ""],
+    "first": ["核对接车地点。", "pickup", "", ""]
+  },
+  "fitness": {
+    "scope": ["fitness", "workout", 15],
+    "fields": "minutes place equipment mode noise partner focus format",
+    "values": ["35", "家", "弹力带", "无跳跃", "安静", "单人", "上肢", "分组提示"],
+    "correction": "18",
+    "base": ["核对训练地点和可用时长，最好用上弹力带。", "place minutes", "equipment", ""],
+    "alt": ["改成在家安静独练，最好能分组提示。", "place noise partner", "format", ""],
+    "preference": ["核对可用时长和训练地点，最好安静，能分组提示更好。", "minutes place", "noise format", ""],
+    "natural": ["今天在家，一个人练，楼下怕吵，动作不能跳。", "place partner noise mode", "", ""],
+    "exclude": ["请核对训练地点和可用时长，最好用上弹力带，不要查训练部位。", "place minutes", "equipment", "focus"],
+    "specific": ["在家安排拉伸训练。", "place", "", ""],
+    "first": ["在家安排力量训练。", "place", "", ""]
+  },
+  "shopping": {
+    "scope": ["shopping", "self", 20],
+    "fields": "size budget item color brand returns deadline width",
+    "values": ["39", "680 元", "步行鞋", "米白色", "无指定", "可退货", "周四前", "宽楦"],
+    "correction": "40",
+    "base": ["买鞋先看鞋码、预算，最好也看颜色。", "size budget", "color", ""],
+    "alt": ["改为核对退换条件、到货日期、鞋楦，最好带上品牌。", "returns deadline width", "brand", ""],
+    "preference": ["请确认鞋码和预算，品牌与颜色最好也带上。", "size budget", "brand color", ""],
+    "natural": ["帮我核对穿多大码、最多能花多少钱、能不能退，别查品牌。", "size budget returns", "", "brand"],
+    "exclude": ["先看鞋码、预算，最好也看颜色，不要查鞋楦。", "size budget", "color", "width"],
+    "specific": ["请确认尺码、价格上限、配色和到货时间，最好带上退换条件。", "size budget color deadline", "returns", ""],
+    "first": ["只需确认鞋码。", "size", "", ""]
+  },
+  "meeting": {
+    "scope": ["calendar", "meeting", 10],
+    "fields": "room start topic duration format organizer material agenda",
+    "values": ["松林厅", "10:45", "接口评审", "25 分钟", "现场", "轮值组长", "接口草稿", "讨论后表决"],
+    "correction": "竹园厅",
+    "base": ["请核对会议地点、开始时间，最好带上会议材料。", "room start", "material", ""],
+    "alt": ["改为核对议程、参会方式、主持人，最好说明会议时长。", "agenda format organizer", "duration", ""],
+    "preference": ["会议地点、开始时间必须有，最好提供议题和主持人。", "room start", "topic organizer", ""],
+    "natural": ["这次会在哪儿开，几点开始，谁来主持？不要去看附件。", "room start organizer", "", "material"],
+    "exclude": ["请核对会议地点、开始时间，最好带上会议材料，不要查议程。", "room start", "material", "agenda"],
+    "specific": ["确认会议室、几点开始、会议时长和参会方式，最好给出议题。", "room start duration format", "topic", ""],
+    "first": ["先核对会场。", "room", "", ""]
+  }
+}

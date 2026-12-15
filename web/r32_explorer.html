@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Totem · 试卷与 Context 决策回放</title>
+<style>
+:root{--ink:#142c31;--dim:#536a6c;--accent:#006653;--tint:#e1f3ea;--line:#d9e3e1;--warn:#8a401d;--bg:#f4f7f5}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;margin:0}
+header{background:#102f32;color:#fff}header div,main{max-width:1120px;margin:auto}header div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header div{padding:15px 25px}header b{font:700 24px/1.2 Georgia,serif;letter-spacing:-.8px}
+header span,small,.hint,footer{font-size:13px;color:var(--dim)}header span{color:#d0e9e0}main{padding:28px 25px 45px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.6px;line-height:1.32;margin:10px 0}h2{font-size:20px;margin-bottom:8px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0 12px}
+button,select{color:var(--ink);border:1px solid #c8d7d3;background:#fff;border-radius:8px;font:inherit;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}button:hover{box-shadow:0 0 0 2px #78ad9d}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cf8326}
+nav,.group,.controls{display:flex;gap:8px;flex-wrap:wrap}nav{margin:21px 0 15px}nav button{flex:1;min-width:105px;line-height:1.45;text-align:left;font-weight:600;padding:11px 14px}nav span{display:block;font:12px/1.6 ui-monospace,Menlo,monospace;opacity:.8}
+.controls{align-items:center;gap:18px;margin:8px 0 18px}.controls label{display:flex;align-items:center;gap:9px;font-size:14px}.controls input{accent-color:var(--accent);width:18px;height:18px;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+section,.banner{border-radius:13px;border:1px solid var(--line);background:#fff;padding:21px;min-width:0}.banner{background:var(--ink);color:white;border:none}.banner small{color:#b7d9d3}.banner .pill{background:#245059;color:white}
+.banner p{font-size:17px;margin:10px 0 4px}.banner .line{flex-wrap:wrap}.pill{background:var(--tint);padding:4px 10px;font-size:13px;font-weight:600;border-radius:6px;display:inline-block;color:var(--accent)}
+.label{display:block;font-size:12px;font-weight:700;letter-spacing:1.7px;color:var(--accent);margin-bottom:9px}.faint{color:#657776}.note{padding:13px 15px;background:#edf5f1;border-radius:8px;margin:13px 0;font-size:14px}.warn{color:var(--warn);background:#fbefdf}.muted{color:var(--dim);font-size:14px}
+.stats{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:8px 0 15px;margin:0 0 11px}.stats b{display:block;line-height:1.25;font-size:25px;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:var(--dim)}details{margin-top:13px}summary{color:var(--accent);font-weight:600;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:9px 0}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}th{color:#516763;background:#f4f7f5;font-size:12px}tr.best{background:var(--tint);color:var(--accent)}.scroll{max-height:335px;overflow:auto}
+.outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}.outputs div{padding:11px 13px;background:#eff6f3;border-radius:8px}.outputs b,.outputs small{display:block}.outputs b{font-size:18px}.outputs small{font-size:12px}
+footer{margin-top:20px}code{font-size:12px;overflow-wrap:anywhere}#test{color:#835219;border-color:#c99d6e}#test[aria-pressed=true]{color:white;background:#845023} [hidden]{display:none!important}
+@media(max-width:730px){main{padding:20px 14px}header div{padding:13px 16px}.grid{grid-template-columns:1fr}.controls{gap:12px}.controls label{font-size:13px}button,select{padding:7px 8px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{font-size:13px;padding:9px;min-width:0}section,.banner{padding:16px}.banner p{font-size:16px}header span{font-size:12px}.stats{gap:19px}th,td{padding:7px 4px}.line{flex-wrap:wrap}}
+</style></head>
+<body><header><div><b>totem’</b><span>动态评测　/　R3.2　·　内部合成回放</span></div></header>
+<main>
+<h1>场景变了，这次该考什么？</h1>
+<p class="muted">先看试卷如何确定，再看同一套标准如何筛选 Context。所有数据已在本地计算，切换选项不会调用外部服务。</p>
+<nav aria-label="场景" id="scenes"></nav>
+<div class="controls"><label id="variantLabel">变化<select id="variant"></select></label><label>出卷上限<select id="count"><option value="1">单卷</option><option value="50" selected>最多 50 份</option></select></label><label id="lateLabel"><input type="checkbox" id="late">复核前撤权</label><label id="budgetLabel" hidden>核验预算<select id="cap"><option>3</option><option selected>5</option><option>8</option></select></label></div>
+<div id="result" aria-live="polite"></div><footer>仅供内部评审。五个场景各有六类事件、两种复核条件和两种出卷上限，共 120 条回放。另有 6 个预算对照。重复回放不能增加独立样本量。试卷和内部证据不属于商家或消费者响应。</footer>
+</main>
+<script id="data" type="application/json">__R32_RECORDS__</script>
+<script>
+const $=id=>document.getElementById(id),db=JSON.parse($('data').textContent)
+let cur='fitness'
+const actions={start:'首次出卷',refresh:'刷新参考',replan:'重组试卷',stop:'停止处理',skip:'跳过重复',clarify:'等待澄清'}
+const statusName={ready:'可预览',blocked:'已拦截',unchanged:'不重发',abstain:'已拒选',clarify:'待确认'}
+const why={initial_goal:'首次收到明确任务，核对该用途下可用的事实和授权。',dependency_changed:'相关事实已更正。保持考点，按当前时点更新参考和凭证。',goal_changed:'目的或约束已改变，需要重新确定必需项和偏好。',revoked:'授权在出卷前已撤回。',evidence_inactive:'必需证据已到期，旧值不能继续使用。',unchanged:'收到相同事实，任务需求和有效依据均未变化。'}
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const cell=x=>'<td>'+esc(x)+'</td>'
+const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([top,...row])=>'<tr class="'+(top?'best':'')+'">'+row.map(cell).join('')+'</tr>').join('')+'</tbody></table></div>'
+const stats=arr=>'<div class="stats">'+arr.map(([n,s])=>'<div><b>'+n+'</b><span>'+s+'</span></div>').join('')+'</div>'
+for(const [key,v] of Object.entries({...db.scenes,trial:{name:'预算试验'}})){
+ const button=document.createElement('button')
+ button.dataset.scene=key
+ if(key==='trial')button.id='test'
+ button.innerHTML='<span>'+(key==='trial'?'LAB':v.rows['base-1-0'].at)+'</span>'+v.name
+ button.onclick=()=>{cur=key;render()}
+ $('scenes').append(button)
+}
+Object.entries(db.variants).forEach(([k,n])=>$('variant').add(new Option(n,k)))
+$('variant').value='update'
+for(const id of ['variant','count','late','cap'])$(id).onchange=render
+function render(){
+ const trial=cur==='trial',info=db.scenes[trial?'fitness':cur],labels=info.labels,v=$('variant').value,n=$('count').value,late=+$('late').checked
+ for(const b of $('scenes').children)b.setAttribute('aria-pressed',String(b.dataset.scene===cur))
+ $('variantLabel').hidden=trial;$('lateLabel').hidden=trial;$('budgetLabel').hidden=!trial
+ const r=trial?db.controlled[n+'-'+$('cap').value]:info.rows[v+'-'+n+'-'+late]
+ const names=a=>a.map(k=>labels[k]).join('、')||'无',p=r.papers,pack=r.packets,a=p.find(j=>j.selected),w=pack.find(j=>j.selected),rr=r.rubric
+ let text='<div class="banner"><div class="line"><small>'+r.at+'　/　'+info.name+'　·　'+(trial?'人工确认条件':db.variants[v])+'</small><span class="pill">'+actions[r.action]+'</span></div><p>'+esc(r.brief)+'</p><small>'+why[r.reason]+'</small></div>'
+ if(trial)text+='<div class="note warn">这里固定 1 项必需和 7 项偏好，每项核验成本假定为 1，预算只限制入选卷。上限为 50 时，系统会保留一份按成本直接求得的方案，另外比较 49 份。成本单位没有对应真实费用，得分相同也可能选择不同偏好。</div>'
+ text+='<div class="grid"><section><span class="label">01　独立命题与验卷</span>'
+ if(a){
+  text+='<h2>为什么选这份卷？</h2>'+stats([[p.length,'实际出卷'],[rr.eligible,'通过验卷'],[a.score,'入选卷得分']])+'<p>'+esc(rr.question)+'</p>'
+  text+=table(['考点','用途','缺失后果'],rr.items.map(i=>[false,i.label,i.kind==='required'?'必需':'偏好',i.kind==='required'?'整包淘汰':'不加分']))
+  const b=a.parts
+  text+='<div class="note">覆盖 '+b.coverage+' ＋ 偏好 '+b.preference+' − 核验 '+(-b.verification)+' ＝ '+a.score+' 分。'+(rr.margin==null?'仅一份合格卷。':rr.margin?'比下一份合格卷高 '+rr.margin+' 分。':'最高分并列，依固定顺序选择。')+'</div>'
+  text+='<details><summary>查看全部 '+p.length+' 份卷的取舍</summary>'+table(['必需','偏好','分数','判定'],p.map(i=>[i.selected,names(i.fields),names(i.bonus),i.eligible?i.score:'—',i.selected?'入选':i.eligible?'合格':i.reason.includes('verification_budget')?'超预算':'否决']))+'</details>'
+ } else text+='<h2>本次没有生成新试卷</h2><p>'+why[r.reason]+'</p>'
+ text+='<p class="hint">第一轮记录　<code>'+r.exam+'</code></p></section><section><span class="label">02　候选 Context 判分</span>'
+ if(w){
+  text+='<h2>哪个包能满足任务？</h2>'+stats([[pack.length,'候选包'],[pack.filter(j=>j.eligible).length,'合格包'],[w.score,'入选包得分']])+'<p>整包先过授权、时效、凭证和必需项检查。同分时优先选字段较少的包。</p>'
+  text+='<div class="note">'+w.matched.length+' 项必需 × 10 ＋ '+w.bonus.length+' 项偏好 × 2 ＝ '+w.score+' 分。此分只用于比较候选包。</div><h3>入选包涵盖的字段</h3><p>'+names(w.fields)+'</p>'
+  text+='<details><summary>核对 '+pack.length+' 个候选包的得分和去留</summary>'+table(['顺序','字段数','得分','判定或缺项'],pack.map((i,k)=>[i.selected,k+1,i.fields.length,i.score??'—',i.selected?'入选':i.missing.length?'缺 '+names(i.missing):i.reason]))+'</details>'
+ }else text+='<h2>未选择候选包</h2><p>缺少可执行的冻结标准，本轮没有可交付内容。</p>'
+ text+='</section></div><section><div class="line"><span class="label">03　交付前复核</span><span class="pill '+(r.status==='ready'?'':'warn')+'">'+statusName[r.status]+'</span></div>'
+ if(r.status==='ready'){
+  text+='<h2>最小交付预览 · '+Object.keys(r.preview).length+' 项</h2><div class="outputs">'+Object.entries(r.preview).map(([k,val])=>'<div><small>'+labels[k]+'</small><b>'+esc(val)+'</b><small>依据 '+r.evidence[k].join(' · ')+'</small></div>').join('')+'</div>'
+  if(!trial&&v==='update'){
+   const old=info.rows['base-'+n+'-0']
+   for(const k of Object.keys(r.preview))if(old.preview[k]&&old.preview[k]!==r.preview[k])text+='<p class="note">'+labels[k]+'由「'+esc(old.preview[k])+'」改为「'+esc(r.preview[k])+'」，依据由 '+old.evidence[k].join(' / ')+' 改为 '+r.evidence[k].join(' / ')+'。</p>'
+  }
+  text+='<p class="muted">仅展示内部复核结果。没有业务回执，用户成功率仍未知。</p>'
+ }else text+='<h2>交付字段为 0</h2><p>'+(r.status==='blocked'?'交付复核前已撤权，先前的分数不能覆盖授权变化。':why[r.reason])+'</p>'
+ $('result').innerHTML=text+'</section>'
+}
+render()
+</script></body></html>

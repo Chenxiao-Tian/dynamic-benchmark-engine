@@ -93,6 +93,216 @@
         ]
       }
     },
+    "/api/v1/context/catalog": {
+      "get": {
+        "summary": "Context Catalog",
+        "description": "Approved, synthetic internal use cases.",
+        "operationId": "context_catalog_api_v1_context_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Context Catalog Api V1 Context Catalog Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/v1/context/feedback": {
+      "post": {
+        "summary": "Context Feedback",
+        "description": "Score independent labels after the decision. Never updates a live policy.",
+        "operationId": "context_feedback_api_v1_context_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Context Feedback Api V1 Context Feedback Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/v1/context/demo": {
+      "post": {
+        "summary": "Context Example",
+        "description": "Run a synthetic task without sending a Context or saving raw content.",
+        "operationId": "context_example_api_v1_context_demo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Demo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Context Example Api V1 Context Demo Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/v1/context/plan": {
+      "post": {
+        "summary": "Context Plan",
+        "description": "Select and validate the exam independently of all candidate inputs.",
+        "operationId": "context_plan_api_v1_context_plan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Context Plan Api V1 Context Plan Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/v1/context/preview": {
+      "post": {
+        "summary": "Context Preview",
+        "description": "Rebuild from a supplied scope, score and recheck. No live dispatch.",
+        "operationId": "context_preview_api_v1_context_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Context Preview Api V1 Context Preview Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
     "/api/v1/preview": {
       "post": {
         "summary": "Preview",
@@ -2077,6 +2287,106 @@
         "type": "object",
         "title": "Budget"
       },
+      "Candidate": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id"
+          },
+          "principal": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Principal"
+          },
+          "recipient": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Recipient"
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Purpose"
+          },
+          "entity": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Entity"
+          },
+          "fields": {
+            "patternProperties": {
+              "^[\\w.\\-]+$": {
+                "$ref": "#/components/schemas/Claim"
+              }
+            },
+            "propertyNames": {
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 16,
+            "minProperties": 1,
+            "title": "Fields"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "principal",
+          "recipient",
+          "purpose",
+          "entity",
+          "fields"
+        ],
+        "title": "Candidate"
+      },
+      "Claim": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "known",
+            "title": "Status"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Value"
+          },
+          "evidence": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Evidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "value",
+          "evidence"
+        ],
+        "title": "Claim"
+      },
       "Composition": {
         "properties": {
           "scenario": {
@@ -2101,6 +2411,84 @@
           "components"
         ],
         "title": "Composition"
+      },
+      "Demo": {
+        "properties": {
+          "scene": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "ride",
+              "fitness",
+              "shopping",
+              "meeting"
+            ],
+            "title": "Scene",
+            "default": "fitness"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "base",
+              "update",
+              "switch",
+              "revoke",
+              "expired",
+              "noise"
+            ],
+            "title": "Variant",
+            "default": "update"
+          },
+          "brief": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Brief",
+            "default": ""
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 56.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "default": 50
+          },
+          "revoke_before_delivery": {
+            "type": "boolean",
+            "title": "Revoke Before Delivery",
+            "default": false
+          },
+          "confirmed": {
+            "anyOf": [
+              {
+                "patternProperties": {
+                  "^[\\w.\\-]+$": {
+                    "type": "string",
+                    "enum": [
+                      "required",
+                      "optional",
+                      "forbidden",
+                      "ignore"
+                    ]
+                  }
+                },
+                "propertyNames": {
+                  "maxLength": 96,
+                  "minLength": 1
+                },
+                "type": "object",
+                "maxProperties": 8,
+                "minProperties": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Demo"
       },
       "HTTPValidationError": {
         "properties": {
@@ -2228,6 +2616,203 @@
         ],
         "title": "Observation"
       },
+      "Outcome": {
+        "properties": {
+          "paper": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,47}$"
+                },
+                "type": "array",
+                "maxItems": 24
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paper"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "delivered",
+              "abstain",
+              "timeout"
+            ],
+            "title": "Status"
+          },
+          "fields": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "type": "array",
+            "maxItems": 24,
+            "title": "Fields"
+          },
+          "success": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Success"
+          },
+          "corrections": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corrections"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 604800000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "Outcome",
+        "description": "Observed outcome. Omit paper on paperless policies. Use [] for no selection."
+      },
+      "Paper": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id"
+          },
+          "fields": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Fields"
+          },
+          "bonus": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Bonus"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 600,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "fields"
+        ],
+        "title": "Paper",
+        "description": "Reviewer proposal. No student answers or externally assigned scores."
+      },
+      "Preview": {
+        "properties": {
+          "task": {
+            "$ref": "#/components/schemas/Task"
+          },
+          "expected_plan_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Plan Id"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "type": "array",
+            "maxItems": 80,
+            "title": "Candidates"
+          },
+          "recheck_at": {
+            "type": "string",
+            "title": "Recheck At"
+          },
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Updates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task",
+          "candidates",
+          "recheck_at"
+        ],
+        "title": "Preview"
+      },
       "Receipt": {
         "properties": {
           "target": {
@@ -2261,6 +2846,80 @@
           "evidence_sha256"
         ],
         "title": "Receipt"
+      },
+      "Requirements": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Source"
+          },
+          "confirmed_at": {
+            "type": "string",
+            "title": "Confirmed At"
+          },
+          "required": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Required"
+          },
+          "optional": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Optional"
+          },
+          "forbidden": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Forbidden"
+          },
+          "expected": {
+            "patternProperties": {
+              "^[\\w.\\-]+$": {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 1
+              }
+            },
+            "propertyNames": {
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "title": "Expected"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "confirmed_at",
+          "required"
+        ],
+        "title": "Requirements",
+        "description": "Operator-confirmed scope, separate from free text and evidence grants."
       },
       "Review": {
         "properties": {
@@ -2302,6 +2961,79 @@
           "reason"
         ],
         "title": "Review"
+      },
+      "ReviewBatch": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewedCase"
+            },
+            "type": "array",
+            "maxItems": 1024,
+            "minItems": 1,
+            "title": "Records"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/Weights"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "records"
+        ],
+        "title": "ReviewBatch"
+      },
+      "ReviewedCase": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+            "title": "Id"
+          },
+          "required": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "type": "array",
+            "maxItems": 24,
+            "minItems": 1,
+            "title": "Required"
+          },
+          "forbidden": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "type": "array",
+            "maxItems": 24,
+            "title": "Forbidden"
+          },
+          "trial": {
+            "$ref": "#/components/schemas/Outcome"
+          },
+          "control": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Outcome"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "required",
+          "forbidden",
+          "trial"
+        ],
+        "title": "ReviewedCase",
+        "description": "Opaque case code and independently judged constraints for both arms."
       },
       "Scenario": {
         "properties": {
@@ -2447,7 +3179,8 @@
               "static",
               "dynamic",
               "coverage",
-              "reserved"
+              "reserved",
+              "responsive"
             ],
             "title": "Strategy",
             "default": "dynamic"
@@ -2604,6 +3337,157 @@
         ],
         "title": "Stop"
       },
+      "Task": {
+        "properties": {
+          "scene": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "ride",
+              "fitness",
+              "shopping",
+              "meeting"
+            ],
+            "title": "Scene"
+          },
+          "entity": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Entity"
+          },
+          "principal": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Principal"
+          },
+          "recipient": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Recipient"
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Purpose"
+          },
+          "signal": {
+            "type": "string",
+            "enum": [
+              "login",
+              "task_start",
+              "goal",
+              "event",
+              "timer"
+            ],
+            "title": "Signal"
+          },
+          "at": {
+            "type": "string",
+            "title": "At"
+          },
+          "previous_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous At"
+          },
+          "previous_brief": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Brief"
+          },
+          "brief": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Brief",
+            "default": ""
+          },
+          "requirements": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Requirements"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "previous_requirements": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Requirements"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proposals": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Paper"
+                },
+                "type": "array",
+                "maxItems": 56,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposals"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Observations"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 56.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "default": 50
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scene",
+          "entity",
+          "principal",
+          "recipient",
+          "purpose",
+          "signal",
+          "at",
+          "observations"
+        ],
+        "title": "Task"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -2672,6 +3556,63 @@
           "at"
         ],
         "title": "View"
+      },
+      "Weights": {
+        "properties": {
+          "success": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Success",
+            "default": 1.0
+          },
+          "failure": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Failure",
+            "default": 1.0
+          },
+          "abstain": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Abstain",
+            "default": 0.2
+          },
+          "timeout": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Timeout",
+            "default": 0.5
+          },
+          "correction": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Correction",
+            "default": 0.0
+          },
+          "per_second": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Per Second",
+            "default": 0.0
+          },
+          "per_cost": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Per Cost",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Weights",
+        "description": "Illustrative values. All penalties are nonnegative, in success utility units."
       }
     },
     "securitySchemes": {

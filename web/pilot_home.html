@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Totem · 联调入口</title><link rel="stylesheet" href="/assets/pilot.css"><link rel="icon" href="/assets/mark.svg"></head><body>
+<header><img src="/assets/mark.svg" alt="">Totem <span>本地工作区</span><small>R3.2</small></header>
+<main class="home"><div class="kicker">TOTEM　/　联调工作区</div>
+<h1>从场景配置到服务结果</h1><p>本地合成演示。切换角色可查看同一租户的不同环节。仅使用测试信息。</p>
+<form method="post" action="/session"><div class="two">
+<label>测试租户<select name="tenant"><option value="demo">示例商家</option><option value="north">北区商家</option></select></label>
+<label>模拟身份<select name="role"><option value="reviewer">内部评审</option><option value="operator">商家运营</option><option value="approver">商家审批</option><option value="consumer">移动端体验</option></select></label></div>
+<button type="submit">进入工作区　→</button></form>
+<section><h2>第一次体验</h2><ol><li>内部评审可直接回放五个场景，查看触发、选卷与判分。</li><li>用商家运营身份试跑并提交，再切换为商家审批确认生效。</li><li>移动端提交相同场景，只有显式开启的本地接收方会执行模拟任务。</li></ol></section>
+<small>本机模拟身份仅供测试，切换后原身份失效。请勿输入个人资料。</small></main></body></html>

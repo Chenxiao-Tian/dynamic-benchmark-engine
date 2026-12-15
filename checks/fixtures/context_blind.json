@@ -1,0 +1,482 @@
+[
+  {
+    "id": "B01",
+    "goal": "cardio",
+    "brief": "原先约了朋友一起跑，计划取消。改成在家做有氧，只有我一个，别惊动邻居。要是二十分钟就能做完那就再好不过。",
+    "must": [
+      "place",
+      "noise",
+      "partner"
+    ],
+    "extra": "minutes",
+    "revoked": true
+  },
+  {
+    "id": "B02",
+    "goal": "mixed",
+    "brief": "没说一定要自己练，单人版本我更喜欢。综合课里要带弹力带，组和组之间给个提示，所有跳跃动作都得换掉。",
+    "must": [
+      "equipment",
+      "mode",
+      "format"
+    ],
+    "extra": "partner",
+    "revoked": true
+  },
+  {
+    "id": "B03",
+    "goal": "mixed",
+    "brief": "综合训练改了，去健身房那条撤掉，现在就在家练，也没人陪我，只有 20 分钟。最好不用跳。",
+    "must": [
+      "minutes",
+      "place",
+      "partner"
+    ],
+    "extra": "mode",
+    "revoked": true
+  },
+  {
+    "id": "B04",
+    "goal": "mixed",
+    "brief": "最理想是在家，但去哪儿都能接受。综合训练得围着上肢来排，一不能有跳的动作，二不能吵。",
+    "must": [
+      "mode",
+      "noise",
+      "focus"
+    ],
+    "extra": "place",
+    "revoked": true
+  },
+  {
+    "id": "B05",
+    "goal": "strength",
+    "brief": "刚才说没器材，翻了一下找到了弹力带，就用它练力量。给二十分钟，每组单独发提示。至于动静嘛，越小越好。",
+    "must": [
+      "minutes",
+      "equipment",
+      "format"
+    ],
+    "extra": "noise",
+    "revoked": true
+  },
+  {
+    "id": "B06",
+    "goal": "mixed",
+    "brief": "给我排个综合课，别叫我找人配合，也别弄出声响。这次要练的是上肢。至于跳不跳，能免就免吧。",
+    "must": [
+      "noise",
+      "partner",
+      "focus"
+    ],
+    "extra": "mode",
+    "revoked": true
+  },
+  {
+    "id": "B07",
+    "goal": "cardio",
+    "brief": "有氧想跟着分组提示做，没有提示也行。时间就二十分钟，不能跳，而且从头到尾都要安静。",
+    "must": [
+      "minutes",
+      "mode",
+      "noise"
+    ],
+    "extra": "format",
+    "revoked": true
+  },
+  {
+    "id": "B08",
+    "goal": "strength",
+    "brief": "上半身力量，独自完成，按组提醒，这三样定了。之前说要练四十分钟的事略过，今天二十分钟左右就挺好，长点短点都行。",
+    "must": [
+      "partner",
+      "focus",
+      "format"
+    ],
+    "extra": "minutes",
+    "revoked": true
+  },
+  {
+    "id": "B09",
+    "goal": "cardio",
+    "brief": "我从现在到出门还有二十分钟，得在家把有氧做完，中间一下也不能跳。声音小点更好。",
+    "must": [
+      "minutes",
+      "place",
+      "mode"
+    ],
+    "extra": "noise",
+    "revoked": true
+  },
+  {
+    "id": "B10",
+    "goal": "strength",
+    "brief": "昨天两个人一起练挺方便的，今天能让我独自搞定更好。力量这块一定要用弹力带，别安排跳的，也别有声音。",
+    "must": [
+      "equipment",
+      "mode",
+      "noise"
+    ],
+    "extra": "partner",
+    "revoked": true
+  },
+  {
+    "id": "B11",
+    "goal": "mobility",
+    "brief": "上次说的地点和时长都不用沿用。今天肩背活动度一定要用弹力带，过程别弄出动静。能让我独立完成更好。",
+    "must": [
+      "equipment",
+      "noise",
+      "focus"
+    ],
+    "extra": "partner",
+    "revoked": true
+  },
+  {
+    "id": "B12",
+    "goal": "cardio",
+    "brief": "我一个人做有氧。每组开始都得提醒，声音这块务必控制好，别吵到人。弹力带有就用，没有也成。",
+    "must": [
+      "noise",
+      "partner",
+      "format"
+    ],
+    "extra": "equipment",
+    "revoked": true
+  },
+  {
+    "id": "B13",
+    "goal": "mixed",
+    "brief": "这轮综合训练就放在家里，得轻手轻脚的，最多二十分钟。要是还能兼顾胳膊和肩就更好了。",
+    "must": [
+      "minutes",
+      "place",
+      "noise"
+    ],
+    "extra": "focus",
+    "revoked": true
+  },
+  {
+    "id": "B14",
+    "goal": "mobility",
+    "brief": "我想活动活动关节，过程里别有跳的动作，不能出声，每组开始前提醒我。器材不限定，弹力带优先。",
+    "must": [
+      "mode",
+      "noise",
+      "format"
+    ],
+    "extra": "equipment",
+    "revoked": true
+  },
+  {
+    "id": "B15",
+    "goal": "mobility",
+    "brief": "刚才说的半个钟头作废，活动肩背和胳膊一共就二十分钟。拆成几组，一组一组告诉我怎么做。尽量别太响。",
+    "must": [
+      "minutes",
+      "focus",
+      "format"
+    ],
+    "extra": "noise",
+    "revoked": true
+  },
+  {
+    "id": "B16",
+    "goal": "cardio",
+    "brief": "有氧的要求我再说一遍，二十分钟以内、上半身为主、不能扰民。一个人能完成当然更方便。",
+    "must": [
+      "minutes",
+      "noise",
+      "focus"
+    ],
+    "extra": "partner",
+    "revoked": true
+  },
+  {
+    "id": "B17",
+    "goal": "strength",
+    "brief": "上回练了啥部位就别参考了。给我二十分钟的力量课，不要跳跃，每一组都告诉我接下来做什么。如果能用上弹力带也不错。",
+    "must": [
+      "minutes",
+      "mode",
+      "format"
+    ],
+    "extra": "equipment",
+    "revoked": true
+  },
+  {
+    "id": "B18",
+    "goal": "mixed",
+    "brief": "之前说下肢，改成上肢。综合课必须有弹力带的动作，我只能腾出二十分钟。跳不跳不强求，优先不跳的。",
+    "must": [
+      "minutes",
+      "equipment",
+      "focus"
+    ],
+    "extra": "mode",
+    "revoked": true
+  },
+  {
+    "id": "B19",
+    "goal": "mobility",
+    "brief": "我挺喜欢每组都给个提示的，没有也行。主要是肩臂的灵活性练习，必须用弹力带，而且不能要求另一个人帮忙。",
+    "must": [
+      "equipment",
+      "partner",
+      "focus"
+    ],
+    "extra": "format",
+    "revoked": true
+  },
+  {
+    "id": "B20",
+    "goal": "mobility",
+    "brief": "我在家做活动度，只能安排没什么声音的动作，弹力带得用上。要能每组都给个提醒就方便多了。",
+    "must": [
+      "place",
+      "equipment",
+      "noise"
+    ],
+    "extra": "format",
+    "revoked": true
+  },
+  {
+    "id": "B21",
+    "goal": "mobility",
+    "brief": "在家做灵活性训练，每组都要有提示，别来任何跳起来的动作。不吵的话加分。",
+    "must": [
+      "place",
+      "mode",
+      "format"
+    ],
+    "extra": "noise",
+    "revoked": true
+  },
+  {
+    "id": "B22",
+    "goal": "mixed",
+    "brief": "今天家里练，给我凑二十分钟综合训练，弹力带记得用上。练哪儿不挑，偏向上肢一点。",
+    "must": [
+      "minutes",
+      "place",
+      "equipment"
+    ],
+    "extra": "focus",
+    "revoked": true
+  },
+  {
+    "id": "B23",
+    "goal": "mobility",
+    "brief": "上次用什么器材这次不用管。活动一下关节，我得自己做，不能蹦，得保持安静。地方的话优先家里。",
+    "must": [
+      "mode",
+      "noise",
+      "partner"
+    ],
+    "extra": "place",
+    "revoked": true
+  },
+  {
+    "id": "B24",
+    "goal": "mobility",
+    "brief": "弹力带能用上最好，没它也行。今天做活动度，我自己来，全程得安安静静，二十分钟后必须结束。",
+    "must": [
+      "minutes",
+      "noise",
+      "partner"
+    ],
+    "extra": "equipment",
+    "revoked": true
+  },
+  {
+    "id": "B25",
+    "goal": "cardio",
+    "brief": "给我挑一套自己能做的弹力带有氧，跳起来的一律去掉。顺带练到上半身就更合我意。",
+    "must": [
+      "equipment",
+      "mode",
+      "partner"
+    ],
+    "extra": "focus",
+    "revoked": true
+  },
+  {
+    "id": "B26",
+    "goal": "strength",
+    "brief": "今天练力量，重点放上半身。动作里别有跳跃，每做完一组再提醒我下一组。要是能自己练就更好了。",
+    "must": [
+      "mode",
+      "focus",
+      "format"
+    ],
+    "extra": "partner",
+    "revoked": true
+  },
+  {
+    "id": "B27",
+    "goal": "mixed",
+    "brief": "这套综合训练在哪儿做都行，家里最省事。麻烦把每组提示排好，全程安静，连休息一起不能超过二十分钟。",
+    "must": [
+      "minutes",
+      "noise",
+      "format"
+    ],
+    "extra": "place",
+    "revoked": true
+  },
+  {
+    "id": "B28",
+    "goal": "strength",
+    "brief": "我说的是在自己家做力量训练，别让我找搭档。跳跃动作不要，练到上半身就算额外赚到。",
+    "must": [
+      "place",
+      "mode",
+      "partner"
+    ],
+    "extra": "focus",
+    "revoked": true
+  },
+  {
+    "id": "B29",
+    "goal": "mixed",
+    "brief": "能顺手多照顾下肩膀和手臂最好。给我来套综合训练，就在家，二十分钟收工，记得按组提示。",
+    "must": [
+      "minutes",
+      "place",
+      "format"
+    ],
+    "extra": "focus",
+    "revoked": true
+  },
+  {
+    "id": "B30",
+    "goal": "mobility",
+    "brief": "做上肢活动度，弹力带这回得用。一组一组提示我，别一上来把后面几组都念完。可以的话就别跳了。",
+    "must": [
+      "equipment",
+      "focus",
+      "format"
+    ],
+    "extra": "mode",
+    "revoked": true
+  },
+  {
+    "id": "B31",
+    "goal": "strength",
+    "brief": "力量课，地点就定在家。弹力带必须派上用场，蹦蹦跳跳的全删了。能按组提醒就更好，没这功能也没关系。",
+    "must": [
+      "place",
+      "equipment",
+      "mode"
+    ],
+    "extra": "format",
+    "revoked": true
+  },
+  {
+    "id": "B32",
+    "goal": "cardio",
+    "brief": "上回限定了二十分钟，今天不用卡表。有氧得在家一个人做，每组的提示都不能少。能不跳就更好了。",
+    "must": [
+      "place",
+      "partner",
+      "format"
+    ],
+    "extra": "mode",
+    "revoked": true
+  },
+  {
+    "id": "B33",
+    "goal": "cardio",
+    "brief": "有氧想用弹力带试试看，实在没有也没关系。不过得是单人上肢有氧，过二十分钟我就得走了。",
+    "must": [
+      "minutes",
+      "partner",
+      "focus"
+    ],
+    "extra": "equipment",
+    "revoked": true
+  },
+  {
+    "id": "B34",
+    "goal": "cardio",
+    "brief": "上肢有氧，不接受跳跃，器材指定弹力带。场地让我选的话我会选家里，但也能换。",
+    "must": [
+      "equipment",
+      "mode",
+      "focus"
+    ],
+    "extra": "place",
+    "revoked": true
+  },
+  {
+    "id": "B35",
+    "goal": "strength",
+    "brief": "我打算在家拉弹力带练力量，得是自己就能完成的那种。要能压到二十分钟以内我会更喜欢。",
+    "must": [
+      "place",
+      "equipment",
+      "partner"
+    ],
+    "extra": "minutes",
+    "revoked": true
+  },
+  {
+    "id": "B36",
+    "goal": "mixed",
+    "brief": "帮我拼套居家的综合练习。这回就我自己，想练肩臂，不要别的部位当主角。时长宽松，二十分钟左右挺好。",
+    "must": [
+      "place",
+      "partner",
+      "focus"
+    ],
+    "extra": "minutes",
+    "revoked": true
+  },
+  {
+    "id": "B37",
+    "goal": "strength",
+    "brief": "练力量，我没搭子，动作必须不用人帮忙。提示按组来，再就是不许跳。时间不赶，二十分钟左右比较顺手。",
+    "must": [
+      "mode",
+      "partner",
+      "format"
+    ],
+    "extra": "minutes",
+    "revoked": true
+  },
+  {
+    "id": "B38",
+    "goal": "cardio",
+    "brief": "上回是在公园跑的，这回去哪儿无所谓，家里更方便些。今天的有氧我得用上弹力带，动静得小，最多 20 分钟。",
+    "must": [
+      "minutes",
+      "equipment",
+      "noise"
+    ],
+    "extra": "place",
+    "revoked": true
+  },
+  {
+    "id": "B39",
+    "goal": "mobility",
+    "brief": "分组带我做肩臂活动度，地点固定在家，每组都得提醒。安静点最好，声音这次不作硬性要求。",
+    "must": [
+      "place",
+      "focus",
+      "format"
+    ],
+    "extra": "noise",
+    "revoked": true
+  },
+  {
+    "id": "B40",
+    "goal": "strength",
+    "brief": "人在家，今天力量就练上半身，弹力带别给我省了。分组提醒有的话挺好。",
+    "must": [
+      "place",
+      "equipment",
+      "focus"
+    ],
+    "extra": "format",
+    "revoked": true
+  }
+]

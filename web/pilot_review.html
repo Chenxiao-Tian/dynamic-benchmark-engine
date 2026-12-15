@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Totem · 决策回放</title><link rel="stylesheet" href="/assets/pilot.css"><link rel="icon" href="/assets/mark.svg"><script type="module" src="/assets/pilot.js"></script></head><body>
+<header><img src="/assets/mark.svg" alt="">Totem <span>内部评审</span><a href="/">返回入口 ↗</a></header>
+<main><div class="kicker" id="scope">TOTEM　/　合成数据</div><h1>场景决策回放</h1><p>修改一项条件，查看试卷、参考值和入选内容如何变化。仅预览，不发送。</p>
+<div class="layout"><form id="controls"><h2>任务设置</h2><label>场景<select id="scene"></select></label>
+<label>环境变化<select id="variant"></select></label>
+<label>本次目标<textarea id="brief" rows="4" maxlength="500"></textarea></label>
+<label>候选试卷上限<select id="count"><option value="1">1 份 · 默认路径</option><option value="50">50 份 · 多卷实验</option></select></label>
+<label class="check"><input type="checkbox" id="late">在交付复核前撤销授权</label>
+<button type="button" id="examOnly" disabled>只出卷，不调用候选方</button><button disabled id="run" type="submit">运行回放</button><p id="status" role="status"></p></form>
+<div id="result" aria-live="polite"></div></div></main></body></html>

@@ -4,11 +4,45 @@
 
 An event-driven evaluation engine for data and context systems. Replay synthetic observations, generate new tests from meaningful changes, validate independent references and score each claim against its evidence. Includes a Chinese web console and an HTTP example. All published results use synthetic development data.
 
-**Data & Context · 2.0.0rc1 · 受控合成试点 · 未获生产放行**
+**Data & Context · 2.0.0rc1+r33 · 受控合成试点 · 未获生产放行**
+
+## R3.3 · 动态场景工作台 · 2026-12-15
+
+**[打开系统体验](https://totem-context-r33.ct3471.chatgpt.site/)**　·　[直接比较组合选卷](https://totem-context-r33.ct3471.chatgpt.site/?page=lab)　·　[用户视图示例](https://totem-context-r33.ct3471.chatgpt.site/user.html?view=fitness.update.1.0)　·　[网页源码与复现](demos/r33/)
+
+在「健身」中将 45 分钟改为 20 分钟，再点「目标切换」和「复核前撤权」。前者只更新时长，改变任务目的会重组试卷，撤权会阻止交付。点「用户视图」可单独查看服务结果。公开站回放 120 组场景条件与 240 组组合选择实验，保留 R3.1 的独立演示入口。
+
+本分支包含 R3.1 至 R3.3 的合成研究实现。可在本地运行出卷、独立验卷、候选包评分、授权复核与场景回放。网页只展示预先计算的合成案例，不接受真实授权、不接入外部平台、不触发真实服务。演示中的视图分离不提供生产权限控制。
+
+[开放文本配对结果](evidence/r33/paired.json) · [未确认入口](evidence/r33/closed.json) · [恢复与补扫](evidence/r33/clock.json)
+
+[总体架构与试验边界](engineering/R33.md) · [触发与补扫](engineering/R33_CLOCK.md) · [选卷算法](engineering/R33_PORTFOLIO.md) · [商户确认](engineering/R33_CONFIRMATION.md) · [最后一批独立措辞](engineering/R33_HORIZON.md)
+
+建议只在隔离环境进行可信宿主、显式确认的结构化联调。正式入口未连接真实流量。默认动态单卷。组合选卷与开放文本模拟只用于研究。保留初测和后续回归记录，最后 70 条合成指令严格通过 46 条，仍有 2 条禁项进入内部预览。
+
+使用 Python 3.12 在本目录中执行 `make setup` 和 `make r33-check`。跨版本复算只适用于另存的原始研究归档，需要相邻的 R31、R32 和 evidence33 目录，方可运行 `make r33-verify r33-language`。通过 `make r33-lab` 生成本地交互回放。R3.2 的固定摘要复算须在交付包的 R32 目录下进行。
+
+### R3.2 · 历史合成联调 · 2026-12-15
+
+[先读当前架构和复算指南](engineering/R32.md) · [第一轮复核](engineering/R32_C2.md) · [配对试验](engineering/R32_F.md) · [商家接入](engineering/R32_MERCHANT.md) · [人工双标](engineering/R32_HUMAN.md)
+
+本包保留原版协议，新增独立出卷、可恢复的离线触发扫描、独立进程候选接口、短暂更正与撤权拦截、商家宿主接口和逐题复算工具。只允许合成联调，真实出站未开放。先在此目录运行 `make setup`，然后 `make pilot-preview` 或 `make r32-showcase`。`make r32-boundary` 可检查商家独立审批、用户确认和撤权。另见 [新语句复核](engineering/R32_EXIT.md) 与 [修订前失误](engineering/R32_CHALLENGE.md)。此处描述 R3.2 归档时的运行方式。
+
+### R3.1 · 历史联调说明
+
+[架构、三端体验、测试命令与回退](engineering/CONTEXT_R3.md) · [接口与样例](engineering/r3/contracts.json) · [验卷规则](engineering/R3_C2.md) · [试验说明](probes/context_eval_next/README.md)
+
+首次安装执行 `make setup`。只预览用 `make pilot-preview`。本地模拟接收用 `make pilot-demo`，打开 [本机入口](http://127.0.0.1:8765/)，依次体验内部评审、商家运营、商家审批和移动端。所有账户及数据均为合成样例。真实发送未启用。当前沿用原包版本，R3.1 表示新增接口契约版本。
+
+原工作台仍由 `make demo` 单独运行。两套路径使用不同的启动入口与数据范围。
 
 独立的命题与评测平台。可用合成观测创建试卷，跟踪证据和授权，调用独立 HTTP 考生，逐字段判分并离线重判。无需 Totem 凭据、模型密钥或外部数据库。当前覆盖有限语法和十个合成场景族，未获生产放行。
 
 [上线复核与阻塞项](engineering/READINESS.md) · [原版交付报告](engineering/Dynamic_Benchmark_Engineering_Report.pdf) · [需求及证据矩阵](engineering/TRACEABILITY.md) · [交互指南](engineering/ui.md) · [架构](engineering/ARCHITECTURE.md) · [API](engineering/API.md) · [独立复核](engineering/REVIEW.md) · [部署与安全](engineering/OPERATIONS.md)
+
+## 内部评审分支 · Context 选卷
+
+新增 [两轮选卷、交付复核与反馈说明](engineering/CONTEXT_SHADOW.md)。运行 `make setup` 和 `make demo` 后打开 [本地工作台](http://127.0.0.1:8000/#context)。运行 `make context-replay` 生成单文件合成回放，`make context-check` 复核选卷与最终输出。仅供内部影子评估，不会自动替换 Totem 的排序或向用户发送内容。新增 responsive 调度是显式可选策略，默认不变。已登记语义模板以外的自由题干不再自动获准，请先检查 [接口变更](engineering/CONTEXT_SHADOW.md)。
 
 ## 2026-12-14 更新
 
@@ -23,7 +57,7 @@ An event-driven evaluation engine for data and context systems. Replay synthetic
 验证环境为 Linux x86-64、Python 3.12.16、venv、GNU Make。首次安装需能访问 Python 包源。
 
 ```bash
-git clone https://github.com/Chenxiao-Tian/dynamic-benchmark-engine.git
+git clone --branch release/r3.3 https://github.com/Chenxiao-Tian/dynamic-benchmark-engine.git
 cd dynamic-benchmark-engine
 make setup
 make demo

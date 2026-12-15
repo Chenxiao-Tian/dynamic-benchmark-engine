@@ -1,0 +1,2851 @@
+{
+  "examples": {
+    "consumer": {
+      "scene": "fitness",
+      "token": "synthetic-01",
+      "variant": "update"
+    },
+    "response": {
+      "message": "已按 20 分钟调整本次训练安排。"
+    },
+    "review": {
+      "brief": "",
+      "confirmed": null,
+      "count": 1,
+      "revoke_before_delivery": false,
+      "scene": "fitness",
+      "variant": "update"
+    },
+    "task": {
+      "at": "2026-12-08T15:05:00+08:00",
+      "brief": "请按可用时长、训练地点和可用器材安排力量训练，最好能分组提示。",
+      "count": 1,
+      "entity": "fitness",
+      "observations": [
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "owner",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F1",
+          "id": "d1",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 1,
+          "source": "本人确认",
+          "text": "确认 minutes=45",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "service",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F2",
+          "id": "d2",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 2,
+          "source": "业务服务",
+          "text": "确认 place=家",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "owner",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F3",
+          "id": "d3",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 3,
+          "source": "本人确认",
+          "text": "确认 equipment=弹力带",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "service",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F4",
+          "id": "d4",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 4,
+          "source": "业务服务",
+          "text": "确认 mode=无跳跃",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "owner",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F5",
+          "id": "d5",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 5,
+          "source": "本人确认",
+          "text": "确认 noise=安静",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "service",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F6",
+          "id": "d6",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 6,
+          "source": "业务服务",
+          "text": "确认 partner=单人",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "owner",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F7",
+          "id": "d7",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 7,
+          "source": "本人确认",
+          "text": "确认 focus=上肢",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "service",
+          "available_at": "2026-12-08T15:00:00+08:00",
+          "entity": "fitness",
+          "event_id": "F8",
+          "id": "d8",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:00:00+08:00",
+          "occurred_at": "2026-12-08T15:00:00+08:00",
+          "revision": 8,
+          "source": "业务服务",
+          "text": "确认 format=分组提示",
+          "valid_from": "2026-12-08T15:00:00+08:00",
+          "valid_to": null
+        },
+        {
+          "access": [
+            "demo01/fitness/workout"
+          ],
+          "actor": "owner",
+          "available_at": "2026-12-08T15:05:00+08:00",
+          "entity": "fitness",
+          "event_id": "F9",
+          "id": "d9",
+          "kind": "message",
+          "observed_at": "2026-12-08T15:05:00+08:00",
+          "occurred_at": "2026-12-08T15:05:00+08:00",
+          "revision": 9,
+          "source": "本人确认",
+          "text": "更正 minutes=20",
+          "valid_from": "2026-12-08T15:05:00+08:00",
+          "valid_to": null
+        }
+      ],
+      "previous_at": "2026-12-08T15:01:00+08:00",
+      "previous_brief": "请按可用时长、训练地点和可用器材安排力量训练，最好能分组提示。",
+      "previous_requirements": null,
+      "principal": "demo01",
+      "proposals": null,
+      "purpose": "workout",
+      "recipient": "fitness",
+      "requirements": null,
+      "scene": "fitness",
+      "signal": "event"
+    }
+  },
+  "external_dispatch": false,
+  "internal": {
+    "Batch": {
+      "$defs": {
+        "Binding": {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "grant_version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Grant Version",
+              "type": "string"
+            },
+            "policy_version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Policy Version",
+              "type": "string"
+            },
+            "principal": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Principal",
+              "type": "string"
+            },
+            "purpose": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Purpose",
+              "type": "string"
+            },
+            "recipient": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Recipient",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "scene": {
+              "enum": [
+                "breakfast",
+                "ride",
+                "fitness",
+                "shopping",
+                "meeting"
+              ],
+              "title": "Scene",
+              "type": "string"
+            },
+            "snapshot_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Snapshot Id",
+              "type": "string"
+            },
+            "task_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Task Id",
+              "type": "string"
+            },
+            "tenant_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Tenant Id",
+              "type": "string"
+            },
+            "trace_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Trace Id",
+              "type": "string"
+            },
+            "version": {
+              "const": "R3.1",
+              "default": "R3.1",
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tenant_id",
+            "task_id",
+            "revision",
+            "scene",
+            "principal",
+            "recipient",
+            "entity",
+            "purpose",
+            "policy_version",
+            "grant_version",
+            "snapshot_id",
+            "trace_id"
+          ],
+          "title": "Binding",
+          "type": "object"
+        },
+        "Candidate": {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "fields": {
+              "maxProperties": 16,
+              "minProperties": 1,
+              "patternProperties": {
+                "^[\\w.\\-]+$": {
+                  "$ref": "#/$defs/Claim"
+                }
+              },
+              "propertyNames": {
+                "maxLength": 96,
+                "minLength": 1
+              },
+              "title": "Fields",
+              "type": "object"
+            },
+            "id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Id",
+              "type": "string"
+            },
+            "principal": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Principal",
+              "type": "string"
+            },
+            "purpose": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Purpose",
+              "type": "string"
+            },
+            "recipient": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Recipient",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "principal",
+            "recipient",
+            "purpose",
+            "entity",
+            "fields"
+          ],
+          "title": "Candidate",
+          "type": "object"
+        },
+        "Claim": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "status": {
+              "const": "known",
+              "title": "Status",
+              "type": "string"
+            },
+            "value": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "title": "Value",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "value",
+            "evidence"
+          ],
+          "title": "Claim",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "maxItems": 80,
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "binding",
+        "candidates"
+      ],
+      "title": "Batch",
+      "type": "object"
+    },
+    "Binding": {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Entity",
+          "type": "string"
+        },
+        "grant_version": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Grant Version",
+          "type": "string"
+        },
+        "policy_version": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "principal": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Principal",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "recipient": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Recipient",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "scene": {
+          "enum": [
+            "breakfast",
+            "ride",
+            "fitness",
+            "shopping",
+            "meeting"
+          ],
+          "title": "Scene",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "tenant_id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "trace_id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "version": {
+          "const": "R3.1",
+          "default": "R3.1",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "task_id",
+        "revision",
+        "scene",
+        "principal",
+        "recipient",
+        "entity",
+        "purpose",
+        "policy_version",
+        "grant_version",
+        "snapshot_id",
+        "trace_id"
+      ],
+      "title": "Binding",
+      "type": "object"
+    },
+    "Goal": {
+      "additionalProperties": false,
+      "properties": {
+        "activity": {
+          "default": "neutral",
+          "title": "Activity",
+          "type": "string"
+        },
+        "expected": {
+          "patternProperties": {
+            "^[\\w.\\-]+$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 96,
+            "minLength": 1
+          },
+          "title": "Expected",
+          "type": "object"
+        },
+        "forbidden": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "type": "string"
+          },
+          "title": "Forbidden",
+          "type": "array"
+        },
+        "optional": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "type": "string"
+          },
+          "title": "Optional",
+          "type": "array"
+        },
+        "reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "object"
+        },
+        "required": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "type": "string"
+          },
+          "title": "Required",
+          "type": "array"
+        },
+        "unclear": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unclear",
+          "type": "array"
+        }
+      },
+      "title": "Goal",
+      "type": "object"
+    },
+    "Paper": {
+      "additionalProperties": false,
+      "description": "Reviewer proposal. No student answers or externally assigned scores.",
+      "properties": {
+        "bonus": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Bonus",
+          "type": "array"
+        },
+        "fields": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        }
+      },
+      "required": [
+        "id",
+        "fields"
+      ],
+      "title": "Paper",
+      "type": "object"
+    },
+    "Permit": {
+      "$defs": {
+        "Binding": {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "grant_version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Grant Version",
+              "type": "string"
+            },
+            "policy_version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Policy Version",
+              "type": "string"
+            },
+            "principal": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Principal",
+              "type": "string"
+            },
+            "purpose": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Purpose",
+              "type": "string"
+            },
+            "recipient": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Recipient",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "scene": {
+              "enum": [
+                "breakfast",
+                "ride",
+                "fitness",
+                "shopping",
+                "meeting"
+              ],
+              "title": "Scene",
+              "type": "string"
+            },
+            "snapshot_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Snapshot Id",
+              "type": "string"
+            },
+            "task_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Task Id",
+              "type": "string"
+            },
+            "tenant_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Tenant Id",
+              "type": "string"
+            },
+            "trace_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Trace Id",
+              "type": "string"
+            },
+            "version": {
+              "const": "R3.1",
+              "default": "R3.1",
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tenant_id",
+            "task_id",
+            "revision",
+            "scene",
+            "principal",
+            "recipient",
+            "entity",
+            "purpose",
+            "policy_version",
+            "grant_version",
+            "snapshot_id",
+            "trace_id"
+          ],
+          "title": "Binding",
+          "type": "object"
+        },
+        "Candidate": {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "fields": {
+              "maxProperties": 16,
+              "minProperties": 1,
+              "patternProperties": {
+                "^[\\w.\\-]+$": {
+                  "$ref": "#/$defs/Claim"
+                }
+              },
+              "propertyNames": {
+                "maxLength": 96,
+                "minLength": 1
+              },
+              "title": "Fields",
+              "type": "object"
+            },
+            "id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Id",
+              "type": "string"
+            },
+            "principal": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Principal",
+              "type": "string"
+            },
+            "purpose": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Purpose",
+              "type": "string"
+            },
+            "recipient": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Recipient",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "principal",
+            "recipient",
+            "purpose",
+            "entity",
+            "fields"
+          ],
+          "title": "Candidate",
+          "type": "object"
+        },
+        "Claim": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "status": {
+              "const": "known",
+              "title": "Status",
+              "type": "string"
+            },
+            "value": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "title": "Value",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "value",
+            "evidence"
+          ],
+          "title": "Claim",
+          "type": "object"
+        },
+        "Observation": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "items": {
+                "maxLength": 300,
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Access",
+              "type": "array"
+            },
+            "actor": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Actor",
+              "type": "string"
+            },
+            "available_at": {
+              "title": "Available At",
+              "type": "string"
+            },
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "event_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Id",
+              "type": "string"
+            },
+            "kind": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Kind",
+              "type": "string"
+            },
+            "observed_at": {
+              "title": "Observed At",
+              "type": "string"
+            },
+            "occurred_at": {
+              "title": "Occurred At",
+              "type": "string"
+            },
+            "revision": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "source": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Source",
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 8192,
+              "minLength": 1,
+              "title": "Text",
+              "type": "string"
+            },
+            "valid_from": {
+              "title": "Valid From",
+              "type": "string"
+            },
+            "valid_to": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Valid To"
+            }
+          },
+          "required": [
+            "id",
+            "event_id",
+            "entity",
+            "source",
+            "actor",
+            "revision",
+            "kind",
+            "text",
+            "occurred_at",
+            "observed_at",
+            "available_at",
+            "valid_from",
+            "access"
+          ],
+          "title": "Observation",
+          "type": "object"
+        },
+        "Paper": {
+          "additionalProperties": false,
+          "description": "Reviewer proposal. No student answers or externally assigned scores.",
+          "properties": {
+            "bonus": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "title": "Bonus",
+              "type": "array"
+            },
+            "fields": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Fields",
+              "type": "array"
+            },
+            "id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Id",
+              "type": "string"
+            },
+            "question": {
+              "anyOf": [
+                {
+                  "maxLength": 600,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Question"
+            }
+          },
+          "required": [
+            "id",
+            "fields"
+          ],
+          "title": "Paper",
+          "type": "object"
+        },
+        "Requirements": {
+          "additionalProperties": false,
+          "description": "Operator-confirmed scope, separate from free text and evidence grants.",
+          "properties": {
+            "confirmed_at": {
+              "title": "Confirmed At",
+              "type": "string"
+            },
+            "expected": {
+              "maxProperties": 8,
+              "patternProperties": {
+                "^[\\w.\\-]+$": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "propertyNames": {
+                "maxLength": 96,
+                "minLength": 1
+              },
+              "title": "Expected",
+              "type": "object"
+            },
+            "forbidden": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "title": "Forbidden",
+              "type": "array"
+            },
+            "optional": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "title": "Optional",
+              "type": "array"
+            },
+            "required": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Required",
+              "type": "array"
+            },
+            "source": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "confirmed_at",
+            "required"
+          ],
+          "title": "Requirements",
+          "type": "object"
+        },
+        "Task": {
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "title": "At",
+              "type": "string"
+            },
+            "brief": {
+              "default": "",
+              "maxLength": 500,
+              "title": "Brief",
+              "type": "string"
+            },
+            "count": {
+              "default": 50,
+              "maximum": 56,
+              "minimum": 1,
+              "title": "Count",
+              "type": "integer"
+            },
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "observations": {
+              "items": {
+                "$ref": "#/$defs/Observation"
+              },
+              "maxItems": 128,
+              "title": "Observations",
+              "type": "array"
+            },
+            "previous_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Previous At"
+            },
+            "previous_brief": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Previous Brief"
+            },
+            "previous_requirements": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Requirements"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "principal": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Principal",
+              "type": "string"
+            },
+            "proposals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/Paper"
+                  },
+                  "maxItems": 56,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Proposals"
+            },
+            "purpose": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Purpose",
+              "type": "string"
+            },
+            "recipient": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Recipient",
+              "type": "string"
+            },
+            "requirements": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Requirements"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "scene": {
+              "enum": [
+                "breakfast",
+                "ride",
+                "fitness",
+                "shopping",
+                "meeting"
+              ],
+              "title": "Scene",
+              "type": "string"
+            },
+            "signal": {
+              "enum": [
+                "login",
+                "task_start",
+                "goal",
+                "event",
+                "timer"
+              ],
+              "title": "Signal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene",
+            "entity",
+            "principal",
+            "recipient",
+            "purpose",
+            "signal",
+            "at",
+            "observations"
+          ],
+          "title": "Task",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Server-side decision. No HTTP endpoint accepts or returns this model.",
+      "properties": {
+        "allowed": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Allowed",
+          "type": "array"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "packet": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "plan": {
+          "additionalProperties": true,
+          "title": "Plan",
+          "type": "object"
+        },
+        "projection": {
+          "maxProperties": 8,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[\\w.\\-]+$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 96,
+            "minLength": 1
+          },
+          "title": "Projection",
+          "type": "object"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        }
+      },
+      "required": [
+        "binding",
+        "task",
+        "allowed",
+        "plan",
+        "packet",
+        "projection"
+      ],
+      "title": "Permit",
+      "type": "object"
+    },
+    "ProviderRequest": {
+      "$defs": {
+        "Binding": {
+          "additionalProperties": false,
+          "properties": {
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "grant_version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Grant Version",
+              "type": "string"
+            },
+            "policy_version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Policy Version",
+              "type": "string"
+            },
+            "principal": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Principal",
+              "type": "string"
+            },
+            "purpose": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Purpose",
+              "type": "string"
+            },
+            "recipient": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Recipient",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "scene": {
+              "enum": [
+                "breakfast",
+                "ride",
+                "fitness",
+                "shopping",
+                "meeting"
+              ],
+              "title": "Scene",
+              "type": "string"
+            },
+            "snapshot_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Snapshot Id",
+              "type": "string"
+            },
+            "task_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Task Id",
+              "type": "string"
+            },
+            "tenant_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Tenant Id",
+              "type": "string"
+            },
+            "trace_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Trace Id",
+              "type": "string"
+            },
+            "version": {
+              "const": "R3.1",
+              "default": "R3.1",
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tenant_id",
+            "task_id",
+            "revision",
+            "scene",
+            "principal",
+            "recipient",
+            "entity",
+            "purpose",
+            "policy_version",
+            "grant_version",
+            "snapshot_id",
+            "trace_id"
+          ],
+          "title": "Binding",
+          "type": "object"
+        },
+        "Observation": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "items": {
+                "maxLength": 300,
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Access",
+              "type": "array"
+            },
+            "actor": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Actor",
+              "type": "string"
+            },
+            "available_at": {
+              "title": "Available At",
+              "type": "string"
+            },
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "event_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Id",
+              "type": "string"
+            },
+            "kind": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Kind",
+              "type": "string"
+            },
+            "observed_at": {
+              "title": "Observed At",
+              "type": "string"
+            },
+            "occurred_at": {
+              "title": "Occurred At",
+              "type": "string"
+            },
+            "revision": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "source": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Source",
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 8192,
+              "minLength": 1,
+              "title": "Text",
+              "type": "string"
+            },
+            "valid_from": {
+              "title": "Valid From",
+              "type": "string"
+            },
+            "valid_to": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Valid To"
+            }
+          },
+          "required": [
+            "id",
+            "event_id",
+            "entity",
+            "source",
+            "actor",
+            "revision",
+            "kind",
+            "text",
+            "occurred_at",
+            "observed_at",
+            "available_at",
+            "valid_from",
+            "access"
+          ],
+          "title": "Observation",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "items": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Allowed",
+          "type": "array"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "binding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "limit": {
+          "default": 24,
+          "maximum": 80,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "maxItems": 128,
+          "title": "Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "binding",
+        "at",
+        "allowed",
+        "observations"
+      ],
+      "title": "ProviderRequest",
+      "type": "object"
+    },
+    "Task": {
+      "$defs": {
+        "Observation": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "items": {
+                "maxLength": 300,
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Access",
+              "type": "array"
+            },
+            "actor": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Actor",
+              "type": "string"
+            },
+            "available_at": {
+              "title": "Available At",
+              "type": "string"
+            },
+            "entity": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Entity",
+              "type": "string"
+            },
+            "event_id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Id",
+              "type": "string"
+            },
+            "kind": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Kind",
+              "type": "string"
+            },
+            "observed_at": {
+              "title": "Observed At",
+              "type": "string"
+            },
+            "occurred_at": {
+              "title": "Occurred At",
+              "type": "string"
+            },
+            "revision": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "source": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Source",
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 8192,
+              "minLength": 1,
+              "title": "Text",
+              "type": "string"
+            },
+            "valid_from": {
+              "title": "Valid From",
+              "type": "string"
+            },
+            "valid_to": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Valid To"
+            }
+          },
+          "required": [
+            "id",
+            "event_id",
+            "entity",
+            "source",
+            "actor",
+            "revision",
+            "kind",
+            "text",
+            "occurred_at",
+            "observed_at",
+            "available_at",
+            "valid_from",
+            "access"
+          ],
+          "title": "Observation",
+          "type": "object"
+        },
+        "Paper": {
+          "additionalProperties": false,
+          "description": "Reviewer proposal. No student answers or externally assigned scores.",
+          "properties": {
+            "bonus": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "title": "Bonus",
+              "type": "array"
+            },
+            "fields": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Fields",
+              "type": "array"
+            },
+            "id": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Id",
+              "type": "string"
+            },
+            "question": {
+              "anyOf": [
+                {
+                  "maxLength": 600,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Question"
+            }
+          },
+          "required": [
+            "id",
+            "fields"
+          ],
+          "title": "Paper",
+          "type": "object"
+        },
+        "Requirements": {
+          "additionalProperties": false,
+          "description": "Operator-confirmed scope, separate from free text and evidence grants.",
+          "properties": {
+            "confirmed_at": {
+              "title": "Confirmed At",
+              "type": "string"
+            },
+            "expected": {
+              "maxProperties": 8,
+              "patternProperties": {
+                "^[\\w.\\-]+$": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "propertyNames": {
+                "maxLength": 96,
+                "minLength": 1
+              },
+              "title": "Expected",
+              "type": "object"
+            },
+            "forbidden": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "title": "Forbidden",
+              "type": "array"
+            },
+            "optional": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "title": "Optional",
+              "type": "array"
+            },
+            "required": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Required",
+              "type": "array"
+            },
+            "source": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "confirmed_at",
+            "required"
+          ],
+          "title": "Requirements",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "brief": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Brief",
+          "type": "string"
+        },
+        "count": {
+          "default": 50,
+          "maximum": 56,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "entity": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Entity",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "maxItems": 128,
+          "title": "Observations",
+          "type": "array"
+        },
+        "previous_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous At"
+        },
+        "previous_brief": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Brief"
+        },
+        "previous_requirements": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Requirements"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "principal": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Principal",
+          "type": "string"
+        },
+        "proposals": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Paper"
+              },
+              "maxItems": 56,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposals"
+        },
+        "purpose": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "recipient": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[\\w.\\-]+$",
+          "title": "Recipient",
+          "type": "string"
+        },
+        "requirements": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Requirements"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scene": {
+          "enum": [
+            "breakfast",
+            "ride",
+            "fitness",
+            "shopping",
+            "meeting"
+          ],
+          "title": "Scene",
+          "type": "string"
+        },
+        "signal": {
+          "enum": [
+            "login",
+            "task_start",
+            "goal",
+            "event",
+            "timer"
+          ],
+          "title": "Signal",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene",
+        "entity",
+        "principal",
+        "recipient",
+        "purpose",
+        "signal",
+        "at",
+        "observations"
+      ],
+      "title": "Task",
+      "type": "object"
+    }
+  },
+  "local_api": {
+    "components": {
+      "schemas": {
+        "Choice": {
+          "additionalProperties": false,
+          "properties": {
+            "scene": {
+              "enum": [
+                "breakfast",
+                "ride",
+                "fitness",
+                "shopping",
+                "meeting"
+              ],
+              "title": "Scene",
+              "type": "string"
+            },
+            "token": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Token",
+              "type": "string"
+            },
+            "variant": {
+              "enum": [
+                "base",
+                "update",
+                "switch",
+                "revoke",
+                "expired",
+                "noise"
+              ],
+              "title": "Variant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene",
+            "variant",
+            "token"
+          ],
+          "title": "Choice",
+          "type": "object"
+        },
+        "Demo": {
+          "additionalProperties": false,
+          "properties": {
+            "brief": {
+              "default": "",
+              "maxLength": 500,
+              "title": "Brief",
+              "type": "string"
+            },
+            "confirmed": {
+              "anyOf": [
+                {
+                  "maxProperties": 8,
+                  "minProperties": 1,
+                  "patternProperties": {
+                    "^[\\w.\\-]+$": {
+                      "enum": [
+                        "required",
+                        "optional",
+                        "forbidden",
+                        "ignore"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "propertyNames": {
+                    "maxLength": 96,
+                    "minLength": 1
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confirmed"
+            },
+            "count": {
+              "default": 50,
+              "maximum": 56.0,
+              "minimum": 1.0,
+              "title": "Count",
+              "type": "integer"
+            },
+            "revoke_before_delivery": {
+              "default": false,
+              "title": "Revoke Before Delivery",
+              "type": "boolean"
+            },
+            "scene": {
+              "default": "fitness",
+              "enum": [
+                "breakfast",
+                "ride",
+                "fitness",
+                "shopping",
+                "meeting"
+              ],
+              "title": "Scene",
+              "type": "string"
+            },
+            "variant": {
+              "default": "update",
+              "enum": [
+                "base",
+                "update",
+                "switch",
+                "revoke",
+                "expired",
+                "noise"
+              ],
+              "title": "Variant",
+              "type": "string"
+            }
+          },
+          "title": "Demo",
+          "type": "object"
+        },
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "title": "Detail",
+              "type": "array"
+            }
+          },
+          "title": "HTTPValidationError",
+          "type": "object"
+        },
+        "ValidationError": {
+          "properties": {
+            "ctx": {
+              "title": "Context",
+              "type": "object"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "title": "Location",
+              "type": "array"
+            },
+            "msg": {
+              "title": "Message",
+              "type": "string"
+            },
+            "type": {
+              "title": "Error Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError",
+          "type": "object"
+        },
+        "_Attempt": {
+          "additionalProperties": false,
+          "properties": {
+            "token": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Token",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "version",
+            "token"
+          ],
+          "title": "_Attempt",
+          "type": "object"
+        },
+        "_Draft": {
+          "additionalProperties": false,
+          "properties": {
+            "allowed": {
+              "items": {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Allowed",
+              "type": "array"
+            },
+            "purpose": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Purpose",
+              "type": "string"
+            },
+            "token": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Token",
+              "type": "string"
+            }
+          },
+          "required": [
+            "token",
+            "purpose",
+            "allowed"
+          ],
+          "title": "_Draft",
+          "type": "object"
+        },
+        "_Version": {
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "version"
+          ],
+          "title": "_Version",
+          "type": "object"
+        }
+      }
+    },
+    "info": {
+      "title": "FastAPI",
+      "version": "0.1.0"
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/": {
+        "get": {
+          "operationId": "home__get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          },
+          "summary": "Home"
+        }
+      },
+      "/api/r3/catalog": {
+        "get": {
+          "operationId": "scenarios_api_r3_catalog_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Scenarios Api R3 Catalog Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          },
+          "summary": "Scenarios"
+        }
+      },
+      "/api/r3/consume": {
+        "post": {
+          "operationId": "consume_api_r3_consume_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Choice"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "title": "Response Consume Api R3 Consume Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Consume"
+        }
+      },
+      "/api/r3/merchant/{scene}": {
+        "get": {
+          "operationId": "dashboard_api_r3_merchant__scene__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "scene",
+              "required": true,
+              "schema": {
+                "enum": [
+                  "breakfast",
+                  "ride",
+                  "fitness",
+                  "shopping",
+                  "meeting"
+                ],
+                "title": "Scene",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Dashboard Api R3 Merchant  Scene  Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Dashboard"
+        }
+      },
+      "/api/r3/merchant/{scene}/approve": {
+        "post": {
+          "operationId": "approve_api_r3_merchant__scene__approve_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "scene",
+              "required": true,
+              "schema": {
+                "enum": [
+                  "breakfast",
+                  "ride",
+                  "fitness",
+                  "shopping",
+                  "meeting"
+                ],
+                "title": "Scene",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Version"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Approve Api R3 Merchant  Scene  Approve Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Approve"
+        }
+      },
+      "/api/r3/merchant/{scene}/draft": {
+        "post": {
+          "operationId": "draft_api_r3_merchant__scene__draft_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "scene",
+              "required": true,
+              "schema": {
+                "enum": [
+                  "breakfast",
+                  "ride",
+                  "fitness",
+                  "shopping",
+                  "meeting"
+                ],
+                "title": "Scene",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Draft"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Draft Api R3 Merchant  Scene  Draft Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Draft"
+        }
+      },
+      "/api/r3/merchant/{scene}/request": {
+        "post": {
+          "operationId": "request_change_api_r3_merchant__scene__request_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "scene",
+              "required": true,
+              "schema": {
+                "enum": [
+                  "breakfast",
+                  "ride",
+                  "fitness",
+                  "shopping",
+                  "meeting"
+                ],
+                "title": "Scene",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Version"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Request Change Api R3 Merchant  Scene  Request Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Request Change"
+        }
+      },
+      "/api/r3/merchant/{scene}/rollback": {
+        "post": {
+          "operationId": "rollback_api_r3_merchant__scene__rollback_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "scene",
+              "required": true,
+              "schema": {
+                "enum": [
+                  "breakfast",
+                  "ride",
+                  "fitness",
+                  "shopping",
+                  "meeting"
+                ],
+                "title": "Scene",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Attempt"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Rollback Api R3 Merchant  Scene  Rollback Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Rollback"
+        }
+      },
+      "/api/r3/merchant/{scene}/trial": {
+        "post": {
+          "operationId": "trial_api_r3_merchant__scene__trial_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "scene",
+              "required": true,
+              "schema": {
+                "enum": [
+                  "breakfast",
+                  "ride",
+                  "fitness",
+                  "shopping",
+                  "meeting"
+                ],
+                "title": "Scene",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/_Attempt"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Trial Api R3 Merchant  Scene  Trial Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Trial"
+        }
+      },
+      "/api/r3/review": {
+        "post": {
+          "operationId": "preview_api_r3_review_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Demo"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Preview Api R3 Review Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Preview"
+        }
+      },
+      "/assets/{name}": {
+        "get": {
+          "operationId": "asset_assets__name__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "name",
+              "required": true,
+              "schema": {
+                "title": "Name",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          },
+          "summary": "Asset"
+        }
+      },
+      "/consumer": {
+        "get": {
+          "operationId": "mobile_page_consumer_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          },
+          "summary": "Mobile Page"
+        }
+      },
+      "/merchant": {
+        "get": {
+          "operationId": "host_merchant_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          },
+          "summary": "Host"
+        }
+      },
+      "/review": {
+        "get": {
+          "operationId": "review_page_review_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          },
+          "summary": "Review Page"
+        }
+      },
+      "/session": {
+        "post": {
+          "operationId": "signin_session_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          },
+          "summary": "Signin"
+        }
+      }
+    }
+  },
+  "transport": "loopback-synthetic-only",
+  "version": "R3.1"
+}

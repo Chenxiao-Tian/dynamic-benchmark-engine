@@ -24,7 +24,9 @@ from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
-from . import grants, oracle, runtime, scenarios
+from . import context, context_demo, grants, oracle, runtime, scenarios
+from .context_feedback import ReviewBatch, assess
+from .context_types import Demo, Preview, Task
 from .models import ID, Closed, EvaluationSpec, Observation, Scenario, Time
 from .research import research_snapshot
 from .store import Conflict, Record, Store, Tx, digest, encode
@@ -416,6 +418,44 @@ def create_app() -> FastAPI:
                 defects=runtime.defects(),
             )
 
+    @router.get("/context/catalog")
+    def context_catalog() -> Record:
+        """Approved, synthetic internal use cases."""
+        return context_demo.catalog()
+
+    @router.post("/context/feedback")
+    def context_feedback(batch: ReviewBatch) -> Record:
+        """Score independent labels after the decision. Never updates a live policy."""
+        return assess(batch)
+
+    @router.post("/context/demo")
+    def context_example(req: Request, body: Demo) -> Record:
+        """Run a synthetic task without sending a Context or saving raw content."""
+        gate_required()
+        review = context_demo.fixture(body)
+        read(req, lambda tx: grants.enforce(tx, review.task.entity))
+        outcome = context.evaluate(review)
+        read(req, lambda tx: grants.enforce(tx, review.task.entity))
+        return dict(outcome, variant=body.variant, mode="synthetic_preview")
+
+    @router.post("/context/plan")
+    def context_plan(req: Request, task: Task) -> Record:
+        """Select and validate the exam independently of all candidate inputs."""
+        gate_required()
+        read(req, lambda tx: grants.enforce(tx, task.entity))
+        result = context.prepare(task)
+        read(req, lambda tx: grants.enforce(tx, task.entity))
+        return dict(result, mode="review_only")
+
+    @router.post("/context/preview")
+    def context_preview(req: Request, body: Preview) -> Record:
+        """Rebuild from a supplied scope, score and recheck. No live dispatch."""
+        gate_required()
+        read(req, lambda tx: grants.enforce(tx, body.task.entity))
+        result = context.evaluate(body)
+        read(req, lambda tx: grants.enforce(tx, body.task.entity))
+        return dict(result, mode="review_only")
+
     @router.post("/preview")
     def preview(req: Request, spec: Spec) -> Record:
         check_input(req, spec.scenario)
@@ -717,8 +757,10 @@ def create_app() -> FastAPI:
                 if path.startswith(PREFIX) or path == "/metrics":
                     for method, op in methods.items():
                         op["security"] = [{"token": []}]
-                        if method == "post" and not path.endswith(
-                            ("/stop-processing", "/receipts")
+                        if (
+                            method == "post"
+                            and not path.startswith(PREFIX + "/context/")
+                            and not path.endswith(("/stop-processing", "/receipts"))
                         ):
                             op.setdefault("parameters", []).append(
                                 {

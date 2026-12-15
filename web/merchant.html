@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>场景试跑 · Totem 商家后台</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/merchant.css">
+  <script type="module" src="/assets/merchant.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳至工作区</a>
+  <header>
+    <div class="wrap row">
+      <div class="brand"><img src="/assets/mark.svg" alt="" width="27" height="27">Totem <span>商家后台</span></div>
+      <div class="identity"><span id="who"></span><a href="/">返回入口 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  <main class="wrap" id="workspace" tabindex="-1">
+    <div class="heading row">
+      <div>
+        <h1>场景试跑</h1>
+        <p>比较字段范围对服务的影响，独立审批后再启用新版本。</p>
+      </div>
+      <label class="pick">业务场景
+        <select id="scene" disabled><option value="fitness">下午健身</option></select>
+      </label>
+    </div>
+    <div id="notice" role="status" aria-live="polite">正在读取配置…</div>
+    <div id="content"></div>
+    <footer>本地合成环境　·　不发送真实业务请求　·　不提供个人明细</footer>
+  </main>
+  <dialog id="confirm" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div class="actions"><button value="cancel" autofocus>取消</button><button value="ok" class="primary">确认</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
