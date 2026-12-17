@@ -1,0 +1,198 @@
+{
+  "principal": "guest",
+  "recipient": "gallery",
+  "purpose": "reserve",
+  "booking": "booking.gallery",
+  "profile": null,
+  "profile_fields": [],
+  "merchant": {
+    "id": "gallery",
+    "name": "展馆团体参观",
+    "initial_version": "v1",
+    "dbe_purpose": "reserve",
+    "fields": {
+      "party": {
+        "label": "参观人数",
+        "tier": "S1"
+      },
+      "slot": {
+        "label": "参观场次",
+        "tier": "S1"
+      },
+      "guide": {
+        "label": "讲解语言",
+        "tier": "S1"
+      },
+      "phone": {
+        "label": "联络电话",
+        "tier": "S2"
+      }
+    },
+    "versions": {
+      "v1": {
+        "purpose": "安排团体参观",
+        "required": [
+          "party",
+          "slot"
+        ],
+        "optional": [
+          "guide"
+        ],
+        "forbidden": [],
+        "rules": [
+          {
+            "id": "party_ge_7",
+            "when": {
+              "field": "party",
+              "op": ">=",
+              "value": "7"
+            },
+            "require": [
+              "phone"
+            ],
+            "why": "7 人及以上须留联络电话"
+          }
+        ]
+      },
+      "v2": {
+        "purpose": "安排团体参观",
+        "required": [
+          "party",
+          "slot"
+        ],
+        "optional": [
+          "guide"
+        ],
+        "forbidden": [],
+        "rules": [
+          {
+            "id": "party_ge_5",
+            "when": {
+              "field": "party",
+              "op": ">=",
+              "value": "5"
+            },
+            "require": [
+              "phone"
+            ],
+            "why": "5 人及以上须留联络电话"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    {
+      "id": "gallery-obs-1",
+      "event_id": "gallery-event-1",
+      "entity": "booking.gallery",
+      "source": "form",
+      "actor": "owner",
+      "revision": 0,
+      "kind": "fact",
+      "text": "确认 party=6",
+      "occurred_at": "2026-12-17T08:50:00+08:00",
+      "observed_at": "2026-12-17T08:50:00+08:00",
+      "available_at": "2026-12-17T08:50:00+08:00",
+      "valid_from": "2026-12-17T08:50:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/gallery/reserve"
+      ]
+    },
+    {
+      "id": "gallery-obs-2",
+      "event_id": "gallery-event-2",
+      "entity": "booking.gallery",
+      "source": "form",
+      "actor": "owner",
+      "revision": 0,
+      "kind": "fact",
+      "text": "确认 slot=午场",
+      "occurred_at": "2026-12-17T08:51:00+08:00",
+      "observed_at": "2026-12-17T08:51:00+08:00",
+      "available_at": "2026-12-17T08:51:00+08:00",
+      "valid_from": "2026-12-17T08:51:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/gallery/reserve"
+      ]
+    },
+    {
+      "id": "gallery-obs-3",
+      "event_id": "gallery-event-3",
+      "entity": "booking.gallery",
+      "source": "form",
+      "actor": "owner",
+      "revision": 0,
+      "kind": "fact",
+      "text": "确认 guide=普通话",
+      "occurred_at": "2026-12-17T08:52:00+08:00",
+      "observed_at": "2026-12-17T08:52:00+08:00",
+      "available_at": "2026-12-17T08:52:00+08:00",
+      "valid_from": "2026-12-17T08:52:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/gallery/reserve"
+      ]
+    },
+    {
+      "id": "gallery-obs-4",
+      "event_id": "gallery-event-4",
+      "entity": "booking.gallery",
+      "source": "form",
+      "actor": "owner",
+      "revision": 0,
+      "kind": "fact",
+      "text": "确认 phone=模拟分机 063",
+      "occurred_at": "2026-12-17T08:53:00+08:00",
+      "observed_at": "2026-12-17T08:53:00+08:00",
+      "available_at": "2026-12-17T08:53:00+08:00",
+      "valid_from": "2026-12-17T08:53:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/gallery/reserve"
+      ]
+    },
+    {
+      "id": "gallery-obs-5",
+      "event_id": "gallery-event-5",
+      "entity": "booking.gallery",
+      "source": "consent_page",
+      "actor": "owner",
+      "revision": 0,
+      "kind": "consent",
+      "text": "授权 v1",
+      "occurred_at": "2026-12-17T08:55:00+08:00",
+      "observed_at": "2026-12-17T08:55:00+08:00",
+      "available_at": "2026-12-17T08:55:00+08:00",
+      "valid_from": "2026-12-17T08:55:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/gallery/reserve"
+      ]
+    },
+    {
+      "id": "gallery-obs-6",
+      "event_id": "gallery-event-6",
+      "entity": "merchant.gallery",
+      "source": "console",
+      "actor": "merchant",
+      "revision": 0,
+      "kind": "policy",
+      "text": "发布 v2",
+      "occurred_at": "2026-12-17T09:05:00+08:00",
+      "observed_at": "2026-12-17T09:05:00+08:00",
+      "available_at": "2026-12-17T09:05:00+08:00",
+      "valid_from": "2026-12-17T09:05:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/gallery/reserve"
+      ]
+    }
+  ],
+  "as_of": "2026-12-17T09:05:00+08:00",
+  "consent_digests": {
+    "gallery-event-5": "65a5b41c2866d8a7bdfb38538e93eeb420bc1e7512751477edd5b4966289fe83"
+  }
+}

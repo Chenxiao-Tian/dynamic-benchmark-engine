@@ -1,0 +1,94 @@
+{
+  "as_of": "2026-12-17T09:05:00+08:00",
+  "auth": {
+    "guide": "可交",
+    "party": "可交",
+    "phone": "待授权",
+    "slot": "可交"
+  },
+  "carryover": "intersection",
+  "changes": {
+    "guide": "unchanged",
+    "party": "unchanged",
+    "phone": "expanded",
+    "slot": "unchanged"
+  },
+  "consented_version": "v1",
+  "eligible": {
+    "guide": "普通话",
+    "party": "6",
+    "slot": "午场"
+  },
+  "issues": [
+    {
+      "action": "查看新版授权",
+      "field": "phone",
+      "reason": "待授权",
+      "required": true
+    }
+  ],
+  "need": {
+    "fired_rules": [
+      "party_ge_5"
+    ],
+    "forbidden": [],
+    "optional": [
+      "guide"
+    ],
+    "required": [
+      "party",
+      "slot",
+      "phone"
+    ],
+    "version": "v2"
+  },
+  "plan_id": "7e2f1dd12f82ceee964f0d1211cfd89780e695c18b36e8e0caeac800b0b72f66",
+  "proofs": {
+    "guide": {
+      "entity": "booking.gallery",
+      "event_id": "gallery-event-3",
+      "id": "gallery-obs-3",
+      "source": "form"
+    },
+    "party": {
+      "entity": "booking.gallery",
+      "event_id": "gallery-event-1",
+      "id": "gallery-obs-1",
+      "source": "form"
+    },
+    "slot": {
+      "entity": "booking.gallery",
+      "event_id": "gallery-event-2",
+      "id": "gallery-obs-2",
+      "source": "form"
+    }
+  },
+  "protocol": "dynamic-context/3.4",
+  "revision": "3e01d5354a64d5dd27eb41679ee7f12bc99ef403bf47a65d665099410602a702",
+  "roles": {
+    "guide": "可选",
+    "party": "必须",
+    "phone": "必须",
+    "slot": "必须"
+  },
+  "scope": {
+    "entity": "booking.gallery",
+    "principal": "guest",
+    "purpose": "reserve",
+    "recipient": "gallery"
+  },
+  "selected": [],
+  "states": {
+    "guide": "给",
+    "party": "给",
+    "phone": "待授权",
+    "slot": "给"
+  },
+  "status": "needs_consent",
+  "weights": {
+    "guide": 2,
+    "party": 10,
+    "phone": 10,
+    "slot": 10
+  }
+}

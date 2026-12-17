@@ -1,0 +1,1554 @@
+{
+  "protocol": "dynamic-context/3.4",
+  "checked": 24,
+  "statuses": {
+    "ready": 15,
+    "needs_consent": 3,
+    "abstain": 2,
+    "clarify": 3,
+    "blocked": 1
+  },
+  "cases": [
+    {
+      "id": "gallery",
+      "title": "展馆团体参观",
+      "summary": "展馆把留电话的门槛从 7 人降到 5 人。原来的 6 人团首次落入新范围。",
+      "steps": [
+        {
+          "at": "2026-12-17T09:00:00+08:00",
+          "event": "6 人未达旧门槛，电话留在本地。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "创建首卷",
+          "fields": [
+            {
+              "key": "party",
+              "label": "参观人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "6",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "参观场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "午场",
+              "source": "订单表单"
+            },
+            {
+              "key": "guide",
+              "label": "讲解语言",
+              "tier": "S1",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "普通话",
+              "source": "订单表单"
+            },
+            {
+              "key": "phone",
+              "label": "联络电话",
+              "tier": "S2",
+              "need": "不要",
+              "state": "不需要",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "party": "6",
+            "slot": "午场",
+            "guide": "普通话"
+          },
+          "packet": {
+            "party": "6",
+            "slot": "午场",
+            "guide": "普通话"
+          },
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T09:05:00+08:00",
+          "event": "门槛降到 5 人，电话需要重新授权。",
+          "version": "v2",
+          "consented": "v1",
+          "status": "needs_consent",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "party",
+              "label": "参观人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "6",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "参观场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "午场",
+              "source": "订单表单"
+            },
+            {
+              "key": "guide",
+              "label": "讲解语言",
+              "tier": "S1",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "普通话",
+              "source": "订单表单"
+            },
+            {
+              "key": "phone",
+              "label": "联络电话",
+              "tier": "S2",
+              "need": "必须",
+              "state": "待授权",
+              "change": "expanded",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "party": "6",
+            "slot": "午场",
+            "guide": "普通话"
+          },
+          "packet": {},
+          "rules": [
+            "5 人及以上须留联络电话"
+          ]
+        },
+        {
+          "at": "2026-12-17T09:10:00+08:00",
+          "event": "领队同意新版，电话可用。",
+          "version": "v2",
+          "consented": "v2",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "party",
+              "label": "参观人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "6",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "参观场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "午场",
+              "source": "订单表单"
+            },
+            {
+              "key": "guide",
+              "label": "讲解语言",
+              "tier": "S1",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "普通话",
+              "source": "订单表单"
+            },
+            {
+              "key": "phone",
+              "label": "联络电话",
+              "tier": "S2",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "模拟分机 063",
+              "source": "订单表单"
+            }
+          ],
+          "eligible": {
+            "party": "6",
+            "slot": "午场",
+            "guide": "普通话",
+            "phone": "模拟分机 063"
+          },
+          "packet": {
+            "party": "6",
+            "slot": "午场",
+            "guide": "普通话",
+            "phone": "模拟分机 063"
+          },
+          "rules": [
+            "5 人及以上须留联络电话"
+          ]
+        },
+        {
+          "at": "2026-12-17T09:15:00+08:00",
+          "event": "领队撤回电话授权，当前团体仍须留电话。",
+          "version": "v2",
+          "consented": "v2",
+          "status": "abstain",
+          "trigger": "立即停用撤回项",
+          "fields": [
+            {
+              "key": "party",
+              "label": "参观人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "6",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "参观场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "午场",
+              "source": "订单表单"
+            },
+            {
+              "key": "guide",
+              "label": "讲解语言",
+              "tier": "S1",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "普通话",
+              "source": "订单表单"
+            },
+            {
+              "key": "phone",
+              "label": "联络电话",
+              "tier": "S2",
+              "need": "必须",
+              "state": "未授权",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "party": "6",
+            "slot": "午场",
+            "guide": "普通话"
+          },
+          "packet": {},
+          "rules": [
+            "5 人及以上须留联络电话"
+          ]
+        },
+        {
+          "at": "2026-12-17T09:20:00+08:00",
+          "event": "改为 4 人，不再需要电话。",
+          "version": "v2",
+          "consented": "v2",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "party",
+              "label": "参观人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "4",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "参观场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "午场",
+              "source": "订单表单"
+            },
+            {
+              "key": "guide",
+              "label": "讲解语言",
+              "tier": "S1",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "普通话",
+              "source": "订单表单"
+            },
+            {
+              "key": "phone",
+              "label": "联络电话",
+              "tier": "S2",
+              "need": "不要",
+              "state": "不需要",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "party": "4",
+            "slot": "午场",
+            "guide": "普通话"
+          },
+          "packet": {
+            "party": "4",
+            "slot": "午场",
+            "guide": "普通话"
+          },
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T09:25:00+08:00",
+          "event": "恢复为 6 人，电话授权仍未恢复。",
+          "version": "v2",
+          "consented": "v2",
+          "status": "abstain",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "party",
+              "label": "参观人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "6",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "参观场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "午场",
+              "source": "订单表单"
+            },
+            {
+              "key": "guide",
+              "label": "讲解语言",
+              "tier": "S1",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "普通话",
+              "source": "订单表单"
+            },
+            {
+              "key": "phone",
+              "label": "联络电话",
+              "tier": "S2",
+              "need": "必须",
+              "state": "未授权",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "party": "6",
+            "slot": "午场",
+            "guide": "普通话"
+          },
+          "packet": {},
+          "rules": [
+            "5 人及以上须留联络电话"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "title": "排练厅预订",
+      "summary": "人数门槛上调，旧的布景图停止使用。新增的可选门牌文字单独等授权。",
+      "steps": [
+        {
+          "at": "2026-12-17T10:00:00+08:00",
+          "event": "8 人达到旧门槛，还缺话筒数量。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "clarify",
+          "trigger": "创建首卷",
+          "fields": [
+            {
+              "key": "size",
+              "label": "演职人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "8",
+              "source": "订单表单"
+            },
+            {
+              "key": "hall",
+              "label": "排练厅",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "北厅",
+              "source": "订单表单"
+            },
+            {
+              "key": "mic",
+              "label": "话筒数量",
+              "tier": "S1",
+              "need": "必须",
+              "state": "缺",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "layout",
+              "label": "布景图",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "草图甲",
+              "source": "订单表单"
+            },
+            {
+              "key": "sign",
+              "label": "门牌文字",
+              "tier": "S2",
+              "need": "不要",
+              "state": "不需要",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "size": "8",
+            "hall": "北厅",
+            "layout": "草图甲"
+          },
+          "packet": {},
+          "rules": [
+            "6 人及以上须指定话筒数量"
+          ]
+        },
+        {
+          "at": "2026-12-17T10:05:00+08:00",
+          "event": "补充 2 支话筒，旧版要求已满足。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "更新参考",
+          "fields": [
+            {
+              "key": "size",
+              "label": "演职人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "8",
+              "source": "订单表单"
+            },
+            {
+              "key": "hall",
+              "label": "排练厅",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "北厅",
+              "source": "订单表单"
+            },
+            {
+              "key": "mic",
+              "label": "话筒数量",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "2",
+              "source": "订单表单"
+            },
+            {
+              "key": "layout",
+              "label": "布景图",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "草图甲",
+              "source": "订单表单"
+            },
+            {
+              "key": "sign",
+              "label": "门牌文字",
+              "tier": "S2",
+              "need": "不要",
+              "state": "不需要",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "size": "8",
+            "hall": "北厅",
+            "mic": "2",
+            "layout": "草图甲"
+          },
+          "packet": {
+            "size": "8",
+            "hall": "北厅",
+            "mic": "2",
+            "layout": "草图甲"
+          },
+          "rules": [
+            "6 人及以上须指定话筒数量"
+          ]
+        },
+        {
+          "at": "2026-12-17T10:10:00+08:00",
+          "event": "门槛升至 10 人，禁用布景图。新门牌可选。",
+          "version": "v2",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "size",
+              "label": "演职人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "8",
+              "source": "订单表单"
+            },
+            {
+              "key": "hall",
+              "label": "排练厅",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "北厅",
+              "source": "订单表单"
+            },
+            {
+              "key": "mic",
+              "label": "话筒数量",
+              "tier": "S1",
+              "need": "不要",
+              "state": "不需要",
+              "change": "narrowed",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "layout",
+              "label": "布景图",
+              "tier": "S2",
+              "need": "禁止",
+              "state": "禁止",
+              "change": "narrowed",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "sign",
+              "label": "门牌文字",
+              "tier": "S2",
+              "need": "可选",
+              "state": "待授权",
+              "change": "expanded",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "size": "8",
+            "hall": "北厅"
+          },
+          "packet": {
+            "size": "8",
+            "hall": "北厅"
+          },
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T10:15:00+08:00",
+          "event": "改为 12 人，旧授权已覆盖话筒数量。",
+          "version": "v2",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "size",
+              "label": "演职人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "12",
+              "source": "订单表单"
+            },
+            {
+              "key": "hall",
+              "label": "排练厅",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "北厅",
+              "source": "订单表单"
+            },
+            {
+              "key": "mic",
+              "label": "话筒数量",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "narrowed",
+              "value": "2",
+              "source": "订单表单"
+            },
+            {
+              "key": "layout",
+              "label": "布景图",
+              "tier": "S2",
+              "need": "禁止",
+              "state": "禁止",
+              "change": "narrowed",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "sign",
+              "label": "门牌文字",
+              "tier": "S2",
+              "need": "可选",
+              "state": "待授权",
+              "change": "expanded",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "size": "12",
+            "hall": "北厅",
+            "mic": "2"
+          },
+          "packet": {
+            "size": "12",
+            "hall": "北厅",
+            "mic": "2"
+          },
+          "rules": [
+            "10 人及以上须指定话筒数量"
+          ]
+        },
+        {
+          "at": "2026-12-17T10:20:00+08:00",
+          "event": "同意新版后，门牌文字也可用。",
+          "version": "v2",
+          "consented": "v2",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "size",
+              "label": "演职人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "12",
+              "source": "订单表单"
+            },
+            {
+              "key": "hall",
+              "label": "排练厅",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "北厅",
+              "source": "订单表单"
+            },
+            {
+              "key": "mic",
+              "label": "话筒数量",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "2",
+              "source": "订单表单"
+            },
+            {
+              "key": "layout",
+              "label": "布景图",
+              "tier": "S2",
+              "need": "禁止",
+              "state": "禁止",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "sign",
+              "label": "门牌文字",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "合唱排练",
+              "source": "订单表单"
+            }
+          ],
+          "eligible": {
+            "size": "12",
+            "hall": "北厅",
+            "mic": "2",
+            "sign": "合唱排练"
+          },
+          "packet": {
+            "size": "12",
+            "hall": "北厅",
+            "mic": "2",
+            "sign": "合唱排练"
+          },
+          "rules": [
+            "10 人及以上须指定话筒数量"
+          ]
+        },
+        {
+          "at": "2026-12-17T10:25:00+08:00",
+          "event": "改为 9 人，话筒数量退出清单。",
+          "version": "v2",
+          "consented": "v2",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "size",
+              "label": "演职人数",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "9",
+              "source": "订单表单"
+            },
+            {
+              "key": "hall",
+              "label": "排练厅",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "北厅",
+              "source": "订单表单"
+            },
+            {
+              "key": "mic",
+              "label": "话筒数量",
+              "tier": "S1",
+              "need": "不要",
+              "state": "不需要",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "layout",
+              "label": "布景图",
+              "tier": "S2",
+              "need": "禁止",
+              "state": "禁止",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "sign",
+              "label": "门牌文字",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "合唱排练",
+              "source": "订单表单"
+            }
+          ],
+          "eligible": {
+            "size": "9",
+            "hall": "北厅",
+            "sign": "合唱排练"
+          },
+          "packet": {
+            "size": "9",
+            "hall": "北厅",
+            "sign": "合唱排练"
+          },
+          "rules": []
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "title": "运动课程预约",
+      "summary": "适配器材来自个人档案。旧订单的确认、当前订单的确认和器材记录的有效期分别核验。",
+      "steps": [
+        {
+          "at": "2026-12-17T11:00:00+08:00",
+          "event": "本单还没有任何版本授权。",
+          "version": "v1",
+          "consented": null,
+          "status": "blocked",
+          "trigger": "创建首卷",
+          "fields": [
+            {
+              "key": "course",
+              "label": "课程",
+              "tier": "S1",
+              "need": "必须",
+              "state": "待授权",
+              "change": "unknown",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "slot",
+              "label": "上课场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "待授权",
+              "change": "unknown",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "aid",
+              "label": "适配器材",
+              "tier": "S3",
+              "need": "必须",
+              "state": "待授权",
+              "change": "unknown",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "locker",
+              "label": "储物柜",
+              "tier": "S1",
+              "need": "可选",
+              "state": "待授权",
+              "change": "unknown",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {},
+          "packet": {},
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T11:05:00+08:00",
+          "event": "同意本版，旧订单的器材确认不能沿用。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "needs_consent",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "course",
+              "label": "课程",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "伸展课",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "上课场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "下午班",
+              "source": "订单表单"
+            },
+            {
+              "key": "aid",
+              "label": "适配器材",
+              "tier": "S3",
+              "need": "必须",
+              "state": "待确认",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "locker",
+              "label": "储物柜",
+              "tier": "S1",
+              "need": "可选",
+              "state": "无",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "course": "伸展课",
+            "slot": "下午班"
+          },
+          "packet": {},
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T11:10:00+08:00",
+          "event": "学员为本单确认前臂托架。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "course",
+              "label": "课程",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "伸展课",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "上课场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "下午班",
+              "source": "订单表单"
+            },
+            {
+              "key": "aid",
+              "label": "适配器材",
+              "tier": "S3",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "前臂托架",
+              "source": "个人档案"
+            },
+            {
+              "key": "locker",
+              "label": "储物柜",
+              "tier": "S1",
+              "need": "可选",
+              "state": "无",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "course": "伸展课",
+            "slot": "下午班",
+            "aid": "前臂托架"
+          },
+          "packet": {
+            "course": "伸展课",
+            "slot": "下午班",
+            "aid": "前臂托架"
+          },
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T11:15:00+08:00",
+          "event": "档案改为坐姿支架，需确认新的器材。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "needs_consent",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "course",
+              "label": "课程",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "伸展课",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "上课场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "下午班",
+              "source": "订单表单"
+            },
+            {
+              "key": "aid",
+              "label": "适配器材",
+              "tier": "S3",
+              "need": "必须",
+              "state": "待确认",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "locker",
+              "label": "储物柜",
+              "tier": "S1",
+              "need": "可选",
+              "state": "无",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "course": "伸展课",
+            "slot": "下午班"
+          },
+          "packet": {},
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T11:20:00+08:00",
+          "event": "学员确认本次使用坐姿支架。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "course",
+              "label": "课程",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "伸展课",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "上课场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "下午班",
+              "source": "订单表单"
+            },
+            {
+              "key": "aid",
+              "label": "适配器材",
+              "tier": "S3",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "坐姿支架",
+              "source": "个人档案"
+            },
+            {
+              "key": "locker",
+              "label": "储物柜",
+              "tier": "S1",
+              "need": "可选",
+              "state": "无",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "course": "伸展课",
+            "slot": "下午班",
+            "aid": "坐姿支架"
+          },
+          "packet": {
+            "course": "伸展课",
+            "slot": "下午班",
+            "aid": "坐姿支架"
+          },
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T11:25:00+08:00",
+          "event": "记录到期，重新询问学员，不回退到旧器材。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "clarify",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "course",
+              "label": "课程",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "伸展课",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "上课场次",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "下午班",
+              "source": "订单表单"
+            },
+            {
+              "key": "aid",
+              "label": "适配器材",
+              "tier": "S3",
+              "need": "必须",
+              "state": "过期",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "locker",
+              "label": "储物柜",
+              "tier": "S1",
+              "need": "可选",
+              "state": "无",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "course": "伸展课",
+            "slot": "下午班"
+          },
+          "packet": {},
+          "rules": []
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "title": "展品配送",
+      "summary": "重量决定是否安排搬运设备。撤回重量授权后，设备要求也要消失。迟到的旧读数不得改写结果。",
+      "steps": [
+        {
+          "at": "2026-12-17T12:00:00+08:00",
+          "event": "称重 24 千克，无需设备。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "创建首卷",
+          "fields": [
+            {
+              "key": "zone",
+              "label": "交接区",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "东区",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "交接时段",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "傍晚",
+              "source": "订单表单"
+            },
+            {
+              "key": "kg",
+              "label": "重量（千克）",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "24",
+              "source": "称重记录"
+            },
+            {
+              "key": "lift",
+              "label": "搬运设备",
+              "tier": "S2",
+              "need": "不要",
+              "state": "不需要",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "24"
+          },
+          "packet": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "24"
+          },
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T12:05:00+08:00",
+          "event": "更正为 42 千克，还缺设备选择。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "clarify",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "zone",
+              "label": "交接区",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "东区",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "交接时段",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "傍晚",
+              "source": "订单表单"
+            },
+            {
+              "key": "kg",
+              "label": "重量（千克）",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "42",
+              "source": "称重记录"
+            },
+            {
+              "key": "lift",
+              "label": "搬运设备",
+              "tier": "S2",
+              "need": "必须",
+              "state": "缺",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "42"
+          },
+          "packet": {},
+          "rules": [
+            "达到 30 千克须指定搬运设备"
+          ]
+        },
+        {
+          "at": "2026-12-17T12:10:00+08:00",
+          "event": "选择手推车，设备要求已满足。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "更新参考",
+          "fields": [
+            {
+              "key": "zone",
+              "label": "交接区",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "东区",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "交接时段",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "傍晚",
+              "source": "订单表单"
+            },
+            {
+              "key": "kg",
+              "label": "重量（千克）",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "42",
+              "source": "称重记录"
+            },
+            {
+              "key": "lift",
+              "label": "搬运设备",
+              "tier": "S2",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "手推车",
+              "source": "订单表单"
+            }
+          ],
+          "eligible": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "42",
+            "lift": "手推车"
+          },
+          "packet": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "42",
+            "lift": "手推车"
+          },
+          "rules": [
+            "达到 30 千克须指定搬运设备"
+          ]
+        },
+        {
+          "at": "2026-12-17T12:15:00+08:00",
+          "event": "撤回重量，设备要求同步消失。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "立即停用撤回项",
+          "fields": [
+            {
+              "key": "zone",
+              "label": "交接区",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "东区",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "交接时段",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "傍晚",
+              "source": "订单表单"
+            },
+            {
+              "key": "kg",
+              "label": "重量（千克）",
+              "tier": "S2",
+              "need": "可选",
+              "state": "未授权",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            },
+            {
+              "key": "lift",
+              "label": "搬运设备",
+              "tier": "S2",
+              "need": "不要",
+              "state": "不需要",
+              "change": "unchanged",
+              "value": null,
+              "source": null
+            }
+          ],
+          "eligible": {
+            "zone": "东区",
+            "slot": "傍晚"
+          },
+          "packet": {
+            "zone": "东区",
+            "slot": "傍晚"
+          },
+          "rules": []
+        },
+        {
+          "at": "2026-12-17T12:20:00+08:00",
+          "event": "恢复重量授权，重新核验设备要求。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "重新组卷",
+          "fields": [
+            {
+              "key": "zone",
+              "label": "交接区",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "东区",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "交接时段",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "傍晚",
+              "source": "订单表单"
+            },
+            {
+              "key": "kg",
+              "label": "重量（千克）",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "42",
+              "source": "称重记录"
+            },
+            {
+              "key": "lift",
+              "label": "搬运设备",
+              "tier": "S2",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "手推车",
+              "source": "订单表单"
+            }
+          ],
+          "eligible": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "42",
+            "lift": "手推车"
+          },
+          "packet": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "42",
+            "lift": "手推车"
+          },
+          "rules": [
+            "达到 30 千克须指定搬运设备"
+          ]
+        },
+        {
+          "at": "2026-12-17T12:25:00+08:00",
+          "event": "12:02 的旧读数迟到，仍以 42 千克为准。",
+          "version": "v1",
+          "consented": "v1",
+          "status": "ready",
+          "trigger": "无需重出",
+          "fields": [
+            {
+              "key": "zone",
+              "label": "交接区",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "东区",
+              "source": "订单表单"
+            },
+            {
+              "key": "slot",
+              "label": "交接时段",
+              "tier": "S1",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "傍晚",
+              "source": "订单表单"
+            },
+            {
+              "key": "kg",
+              "label": "重量（千克）",
+              "tier": "S2",
+              "need": "可选",
+              "state": "给",
+              "change": "unchanged",
+              "value": "42",
+              "source": "称重记录"
+            },
+            {
+              "key": "lift",
+              "label": "搬运设备",
+              "tier": "S2",
+              "need": "必须",
+              "state": "给",
+              "change": "unchanged",
+              "value": "手推车",
+              "source": "订单表单"
+            }
+          ],
+          "eligible": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "42",
+            "lift": "手推车"
+          },
+          "packet": {
+            "zone": "东区",
+            "slot": "傍晚",
+            "kg": "42",
+            "lift": "手推车"
+          },
+          "rules": [
+            "达到 30 千克须指定搬运设备"
+          ]
+        }
+      ]
+    }
+  ]
+}

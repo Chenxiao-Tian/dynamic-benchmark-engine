@@ -1,0 +1,272 @@
+{
+  "task": {
+    "principal": "guest",
+    "recipient": "dispatch",
+    "purpose": "reserve",
+    "booking": "booking.dispatch",
+    "profile": null,
+    "profile_fields": [],
+    "merchant": {
+      "id": "dispatch",
+      "name": "展品配送",
+      "initial_version": "v1",
+      "dbe_purpose": "reserve",
+      "fields": {
+        "zone": {
+          "label": "交接区",
+          "tier": "S1"
+        },
+        "slot": {
+          "label": "交接时段",
+          "tier": "S1"
+        },
+        "kg": {
+          "label": "重量（千克）",
+          "tier": "S2"
+        },
+        "lift": {
+          "label": "搬运设备",
+          "tier": "S2"
+        }
+      },
+      "versions": {
+        "v1": {
+          "purpose": "调度展品配送",
+          "required": [
+            "zone",
+            "slot"
+          ],
+          "optional": [
+            "kg"
+          ],
+          "forbidden": [],
+          "rules": [
+            {
+              "id": "kg_ge_30",
+              "when": {
+                "field": "kg",
+                "op": ">=",
+                "value": "30"
+              },
+              "require": [
+                "lift"
+              ],
+              "why": "达到 30 千克须指定搬运设备"
+            }
+          ]
+        }
+      }
+    },
+    "observations": [
+      {
+        "id": "dispatch-obs-1",
+        "event_id": "dispatch-event-1",
+        "entity": "booking.dispatch",
+        "source": "form",
+        "actor": "owner",
+        "revision": 0,
+        "kind": "fact",
+        "text": "确认 zone=东区",
+        "occurred_at": "2026-12-17T11:50:00+08:00",
+        "observed_at": "2026-12-17T11:50:00+08:00",
+        "available_at": "2026-12-17T11:50:00+08:00",
+        "valid_from": "2026-12-17T11:50:00+08:00",
+        "valid_to": null,
+        "access": [
+          "guest/dispatch/reserve"
+        ]
+      },
+      {
+        "id": "dispatch-obs-2",
+        "event_id": "dispatch-event-2",
+        "entity": "booking.dispatch",
+        "source": "form",
+        "actor": "owner",
+        "revision": 0,
+        "kind": "fact",
+        "text": "确认 slot=傍晚",
+        "occurred_at": "2026-12-17T11:51:00+08:00",
+        "observed_at": "2026-12-17T11:51:00+08:00",
+        "available_at": "2026-12-17T11:51:00+08:00",
+        "valid_from": "2026-12-17T11:51:00+08:00",
+        "valid_to": null,
+        "access": [
+          "guest/dispatch/reserve"
+        ]
+      },
+      {
+        "id": "dispatch-obs-3",
+        "event_id": "dispatch-event-3",
+        "entity": "booking.dispatch",
+        "source": "scale",
+        "actor": "service",
+        "revision": 0,
+        "kind": "fact",
+        "text": "确认 kg=24",
+        "occurred_at": "2026-12-17T11:52:00+08:00",
+        "observed_at": "2026-12-17T11:52:00+08:00",
+        "available_at": "2026-12-17T11:52:00+08:00",
+        "valid_from": "2026-12-17T11:52:00+08:00",
+        "valid_to": null,
+        "access": [
+          "guest/dispatch/reserve"
+        ]
+      },
+      {
+        "id": "dispatch-obs-4",
+        "event_id": "dispatch-event-4",
+        "entity": "booking.dispatch",
+        "source": "consent_page",
+        "actor": "owner",
+        "revision": 0,
+        "kind": "consent",
+        "text": "授权 v1",
+        "occurred_at": "2026-12-17T11:55:00+08:00",
+        "observed_at": "2026-12-17T11:55:00+08:00",
+        "available_at": "2026-12-17T11:55:00+08:00",
+        "valid_from": "2026-12-17T11:55:00+08:00",
+        "valid_to": null,
+        "access": [
+          "guest/dispatch/reserve"
+        ]
+      },
+      {
+        "id": "dispatch-obs-5",
+        "event_id": "dispatch-event-5",
+        "entity": "booking.dispatch",
+        "source": "scale",
+        "actor": "service",
+        "revision": 2,
+        "kind": "fact",
+        "text": "更正 kg=42",
+        "occurred_at": "2026-12-17T12:05:00+08:00",
+        "observed_at": "2026-12-17T12:05:00+08:00",
+        "available_at": "2026-12-17T12:05:00+08:00",
+        "valid_from": "2026-12-17T12:05:00+08:00",
+        "valid_to": null,
+        "access": [
+          "guest/dispatch/reserve"
+        ]
+      },
+      {
+        "id": "dispatch-obs-6",
+        "event_id": "dispatch-event-6",
+        "entity": "booking.dispatch",
+        "source": "form",
+        "actor": "owner",
+        "revision": 0,
+        "kind": "fact",
+        "text": "确认 lift=手推车",
+        "occurred_at": "2026-12-17T12:10:00+08:00",
+        "observed_at": "2026-12-17T12:10:00+08:00",
+        "available_at": "2026-12-17T12:10:00+08:00",
+        "valid_from": "2026-12-17T12:10:00+08:00",
+        "valid_to": null,
+        "access": [
+          "guest/dispatch/reserve"
+        ]
+      }
+    ],
+    "as_of": "2026-12-17T12:10:00+08:00",
+    "consent_digests": {
+      "dispatch-event-4": "f653e1d6bbc6de4eb4f97a49322358bed8ba09aede0a5f42b5c617ca393150ec"
+    }
+  },
+  "expected_plan_id": "42546f566080a072e0c4e8f5c51a0b363cba48f1094e3e4a91b6138538152dc2",
+  "recheck_at": "2026-12-17T12:25:00+08:00",
+  "updates": [
+    {
+      "id": "dispatch-obs-7",
+      "event_id": "dispatch-event-7",
+      "entity": "booking.dispatch",
+      "source": "consent_page",
+      "actor": "owner",
+      "revision": 0,
+      "kind": "permission",
+      "text": "撤销授权 kg",
+      "occurred_at": "2026-12-17T12:15:00+08:00",
+      "observed_at": "2026-12-17T12:15:00+08:00",
+      "available_at": "2026-12-17T12:15:00+08:00",
+      "valid_from": "2026-12-17T12:15:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/dispatch/reserve"
+      ]
+    },
+    {
+      "id": "dispatch-obs-8",
+      "event_id": "dispatch-event-8",
+      "entity": "booking.dispatch",
+      "source": "consent_page",
+      "actor": "owner",
+      "revision": 1,
+      "kind": "permission",
+      "text": "恢复授权 kg",
+      "occurred_at": "2026-12-17T12:20:00+08:00",
+      "observed_at": "2026-12-17T12:20:00+08:00",
+      "available_at": "2026-12-17T12:20:00+08:00",
+      "valid_from": "2026-12-17T12:20:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/dispatch/reserve"
+      ]
+    },
+    {
+      "id": "dispatch-obs-9",
+      "event_id": "dispatch-event-9",
+      "entity": "booking.dispatch",
+      "source": "scale",
+      "actor": "service",
+      "revision": 1,
+      "kind": "fact",
+      "text": "更正 kg=26",
+      "occurred_at": "2026-12-17T12:02:00+08:00",
+      "observed_at": "2026-12-17T12:02:00+08:00",
+      "available_at": "2026-12-17T12:25:00+08:00",
+      "valid_from": "2026-12-17T12:02:00+08:00",
+      "valid_to": null,
+      "access": [
+        "guest/dispatch/reserve"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "full",
+      "principal": "guest",
+      "recipient": "dispatch",
+      "purpose": "reserve",
+      "entity": "booking.dispatch",
+      "fields": {
+        "zone": {
+          "status": "known",
+          "value": "东区",
+          "evidence": [
+            "dispatch-event-1"
+          ]
+        },
+        "slot": {
+          "status": "known",
+          "value": "傍晚",
+          "evidence": [
+            "dispatch-event-2"
+          ]
+        },
+        "kg": {
+          "status": "known",
+          "value": "42",
+          "evidence": [
+            "dispatch-event-5"
+          ]
+        },
+        "lift": {
+          "status": "known",
+          "value": "手推车",
+          "evidence": [
+            "dispatch-event-6"
+          ]
+        }
+      }
+    }
+  ]
+}

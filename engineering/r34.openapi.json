@@ -1,0 +1,1053 @@
+{
+  "components": {
+    "schemas": {
+      "Advance": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "title": "At",
+            "type": "string"
+          },
+          "consent_digests": {
+            "maxProperties": 128,
+            "patternProperties": {
+              "^[\\w.\\-]+$": {
+                "type": "string"
+              }
+            },
+            "propertyNames": {
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "title": "Consent Digests",
+            "type": "object"
+          },
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "maxItems": 128,
+            "title": "Updates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "revision",
+          "at"
+        ],
+        "title": "Advance",
+        "type": "object"
+      },
+      "Candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "entity": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Entity",
+            "type": "string"
+          },
+          "fields": {
+            "maxProperties": 16,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[\\w.\\-]+$": {
+                "$ref": "#/components/schemas/Claim"
+              }
+            },
+            "propertyNames": {
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "title": "Fields",
+            "type": "object"
+          },
+          "id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "principal": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Principal",
+            "type": "string"
+          },
+          "purpose": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "recipient": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Recipient",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "principal",
+          "recipient",
+          "purpose",
+          "entity",
+          "fields"
+        ],
+        "title": "Candidate",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "status": {
+            "const": "known",
+            "title": "Status",
+            "type": "string"
+          },
+          "value": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "value",
+          "evidence"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "Empty": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Observation": {
+        "additionalProperties": false,
+        "properties": {
+          "access": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Access",
+            "type": "array"
+          },
+          "actor": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Actor",
+            "type": "string"
+          },
+          "available_at": {
+            "title": "Available At",
+            "type": "string"
+          },
+          "entity": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Entity",
+            "type": "string"
+          },
+          "event_id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "occurred_at": {
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "source": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Source",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "valid_from": {
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          }
+        },
+        "required": [
+          "id",
+          "event_id",
+          "entity",
+          "source",
+          "actor",
+          "revision",
+          "kind",
+          "text",
+          "occurred_at",
+          "observed_at",
+          "available_at",
+          "valid_from",
+          "access"
+        ],
+        "title": "Observation",
+        "type": "object"
+      },
+      "Publication": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "title": "At",
+            "type": "string"
+          },
+          "base": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Base",
+            "type": "string"
+          },
+          "definition": {
+            "additionalProperties": true,
+            "title": "Definition",
+            "type": "object"
+          },
+          "purpose": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "recipient": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Recipient",
+            "type": "string"
+          },
+          "revisions": {
+            "maxProperties": 32,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[\\w.\\-]+$": {
+                "type": "integer"
+              }
+            },
+            "propertyNames": {
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "title": "Revisions",
+            "type": "object"
+          },
+          "version": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "purpose",
+          "base",
+          "version",
+          "at",
+          "definition",
+          "revisions"
+        ],
+        "title": "Publication",
+        "type": "object"
+      },
+      "Review": {
+        "additionalProperties": false,
+        "description": "One order, one immutable catalog, exact audience and explicit profile link.",
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "booking": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Booking",
+            "type": "string"
+          },
+          "carryover": {
+            "default": "intersection",
+            "enum": [
+              "intersection",
+              "strict"
+            ],
+            "title": "Carryover",
+            "type": "string"
+          },
+          "consent_digests": {
+            "maxProperties": 128,
+            "patternProperties": {
+              "^[\\w.\\-]+$": {
+                "type": "string"
+              }
+            },
+            "propertyNames": {
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "title": "Consent Digests",
+            "type": "object"
+          },
+          "merchant": {
+            "additionalProperties": true,
+            "title": "Merchant",
+            "type": "object"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "maxItems": 128,
+            "title": "Observations",
+            "type": "array"
+          },
+          "principal": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Principal",
+            "type": "string"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "maxLength": 96,
+                "minLength": 1,
+                "pattern": "^[\\w.\\-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "profile_fields": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "pattern": "^[\\w.\\-]+$",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Profile Fields",
+            "type": "array"
+          },
+          "purpose": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "recipient": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[\\w.\\-]+$",
+            "title": "Recipient",
+            "type": "string"
+          }
+        },
+        "required": [
+          "principal",
+          "recipient",
+          "purpose",
+          "booking",
+          "merchant",
+          "as_of",
+          "observations"
+        ],
+        "title": "Review",
+        "type": "object"
+      },
+      "Revision": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "title": "Revision",
+        "type": "object"
+      },
+      "Submit": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "maxItems": 80,
+            "minItems": 1,
+            "title": "Candidates",
+            "type": "array"
+          },
+          "plan_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision",
+          "plan_id",
+          "candidates"
+        ],
+        "title": "Submit",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Dynamic Benchmark Engine R3.4",
+    "version": "3.4.0-rc.1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "console__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Console"
+      }
+    },
+    "/api/r34/demo/{case_id}": {
+      "post": {
+        "operationId": "demo_api_r34_demo__case_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Demo Api R34 Demo  Case Id  Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Demo"
+      }
+    },
+    "/api/r34/examples": {
+      "get": {
+        "operationId": "examples_api_r34_examples_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Examples Api R34 Examples Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Examples"
+      }
+    },
+    "/api/r34/orders": {
+      "post": {
+        "operationId": "create_api_r34_orders_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Create Api R34 Orders Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create"
+      }
+    },
+    "/api/r34/orders/{order}": {
+      "get": {
+        "operationId": "read_api_r34_orders__order__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Read Api R34 Orders  Order  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      }
+    },
+    "/api/r34/orders/{order}/advance": {
+      "post": {
+        "operationId": "advance_api_r34_orders__order__advance_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Advance"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Advance Api R34 Orders  Order  Advance Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Advance"
+      }
+    },
+    "/api/r34/orders/{order}/queue": {
+      "post": {
+        "operationId": "queue_api_r34_orders__order__queue_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Queue Api R34 Orders  Order  Queue Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Queue"
+      }
+    },
+    "/api/r34/orders/{order}/{action}": {
+      "post": {
+        "operationId": "act_api_r34_orders__order___action__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "title": "Order",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "enum": [
+                "next",
+                "queue-demo",
+                "verify",
+                "close"
+              ],
+              "title": "Action",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Act Api R34 Orders  Order   Action  Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Act"
+      }
+    },
+    "/api/r34/policies/publish": {
+      "post": {
+        "operationId": "publish_api_r34_policies_publish_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Publication"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Publish Api R34 Policies Publish Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Publish"
+      }
+    },
+    "/api/r34/schema": {
+      "get": {
+        "operationId": "schema_api_r34_schema_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Schema Api R34 Schema Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Schema"
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "health_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Health Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/metrics": {
+      "get": {
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Metrics"
+      }
+    },
+    "/r34": {
+      "get": {
+        "operationId": "console_r34_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Console"
+      }
+    },
+    "/r34.css": {
+      "get": {
+        "operationId": "css_r34_css_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Css"
+      }
+    },
+    "/r34.js": {
+      "get": {
+        "operationId": "js_r34_js_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Js"
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "check_readyz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Check Readyz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Check"
+      }
+    }
+  }
+}

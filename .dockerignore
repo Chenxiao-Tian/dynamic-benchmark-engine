@@ -12,3 +12,4 @@ probes/*
 !totem_bench/
 **/__pycache__
 **/*.pyc
+!probes/r34_*.py

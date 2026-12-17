@@ -1,0 +1,27 @@
+# Separate from the R3.3 control plane. Keep the default project volume.
+name: dbe-r34
+services:
+  review:
+    image: ${R34_IMAGE:-dbe-r34:local}
+    build:
+      context: .
+      dockerfile: Dockerfile.r34
+    init: true
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m,mode=1777,noexec,nosuid,nodev"]
+    mem_limit: 768m
+    pids_limit: 96
+    stop_grace_period: 40s
+    ports: ["127.0.0.1:${R34_HOST_PORT:-8034}:8034"]
+    environment:
+      R34_DATABASE: ${R34_DATABASE:-/var/lib/r34/review.sqlite3}
+      R34_SIGNING_KEY: ${R34_SIGNING_KEY:?provide a dedicated key of at least 32 characters}
+      DBE_TOKENS: ${DBE_TOKENS:?provide a dedicated JSON account map}
+      DBE_RPM: "${DBE_RPM:-120}"
+    volumes:
+      - ledger:/var/lib/r34
+volumes:
+  ledger: {}

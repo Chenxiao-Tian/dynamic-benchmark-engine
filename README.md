@@ -4,7 +4,15 @@
 
 An event-driven evaluation engine for data and context systems. Replay synthetic observations, generate new tests from meaningful changes, validate independent references and score each claim against its evidence. Includes a Chinese web console and an HTTP example. All published results use synthetic development data.
 
-**Data & Context · 2.0.0rc1+r33 · 受控合成试点 · 未获生产放行**
+**Data & Context · 2.0.0rc1+r34 · 受控合成试点 · 未获生产放行**
+
+## R3.4 · 商家规则与用户授权 · 2026-12-18
+
+[服务与接口](engineering/R34_SERVICE.md) · [运维手册](engineering/R34_OPERATIONS.md) · [离线演示](demos/r34/Explorer.html) · [接口、决策与复现](engineering/R34.md) · [合成输入](examples/r34/) · [预期输出](evidence/r34/)
+
+商家改版时逐字段比较旧授权与新需求。旧授权仍覆盖的部分可继续使用。新增用途、扩大的适用范围和敏感字段分别检查。可用字段只供内部组卷。候选包还要通过来源、证据、触发条件和交付前全部时间边界复核。
+
+可直接用浏览器打开解压后的 `demos/r34/Explorer.html`。开发环境运行 `make setup` 和 `make r34-check`。运行 `make r34-serve` 后打开 [R3.4 工作台](http://127.0.0.1:8034/r34)。命令行入口为 `python -m dbe.r34`。本版有独立服务、模拟队列和持久化存储，既有 R3.3 默认入口保持原行为。
 
 ## R3.3 · 动态场景工作台 · 2026-12-15
 

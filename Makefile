@@ -218,3 +218,37 @@ r33-language:
 	cmp "$$dir/old.json" "$(R33_DATA)/horizon/original.json"; \
 	$(PY) -m probes.r33_closed > "$$dir/closed.json"; \
 	echo "Language results and separate confirmation control: $$dir"
+
+.PHONY: r34-check r34-lab
+r34-check:
+	$(PY) -m pytest -q checks/test_r34_*.py
+	@mkdir -p .local
+	@set -eu; dir=$$(mktemp -d .local/r34-check-XXXXXX); \
+	$(PY) -m probes.r34_replay --out "$$dir/replay.json"; \
+	$(PY) -m probes.r34_matrix > "$$dir/matrix.json"; \
+	for action in prepare evaluate scan; do \
+	$(PY) -m dbe.r34 "$$action" < "examples/r34/$$action.json" > "$$dir/$$action.json"; done; \
+	for item in replay matrix prepare evaluate scan; do \
+	cmp "$$dir/$$item.json" "evidence/r34/$$item.json"; done; \
+	$(PY) -m probes.r34_lab --data "$$dir/replay.json" --out "$$dir/Explorer.html"; \
+	cmp "$$dir/Explorer.html" demos/r34/Explorer.html; \
+	echo "R3.4 reproducible synthetic checks: $$dir"
+
+r34-lab:
+	$(PY) -m probes.r34_replay --out .local/r34/replay.json
+	$(PY) -m probes.r34_lab --data .local/r34/replay.json --out .local/r34/Explorer.html
+
+.PHONY: r34-serve r34-storage
+R34_PORT ?= 8034
+r34-serve:
+	$(PY) -m uvicorn dbe.r34_service:app --host 127.0.0.1 --port $(R34_PORT) --no-proxy-headers --no-access-log
+
+r34-storage:
+	$(PY) -m pytest -q checks/test_r34_ledger.py checks/test_r34_orders.py
+
+.PHONY: r34-browser r34-pg-restore
+r34-browser:
+	$(PY) -m pytest -q checks/browser_r34.py
+
+r34-pg-restore:
+	$(PY) -m probes.r34_pg_restore

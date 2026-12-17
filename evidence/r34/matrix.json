@@ -1,0 +1,10 @@
+{
+  "cases": 36,
+  "intersection_matched": 36,
+  "name_only_extra": 4,
+  "name_only_matched": 32,
+  "needs_consent": 4,
+  "ready": 32,
+  "strict_matched": 34,
+  "strict_missed": 2
+}

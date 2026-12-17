@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /opt/engine
+COPY requirements-app.lock ./
+RUN python -m pip install --no-cache-dir -r requirements-app.lock && python -m pip check
+COPY dbe/ dbe/
+COPY web/ web/
+COPY totem_bench/ totem_bench/
+# Importing accounts from dbe.api also imports dbe.runtime and the SUT baselines.
+COPY examples/sut/ examples/sut/
+COPY probes/__init__.py probes/check_e01.py probes/r34_examples.py probes/r34_replay.py probes/
+# Docker populates a new named volume from this directory on first mount.
+RUN install -d -m 0700 -o 10001 -g 10001 /var/lib/r34
+USER 10001:10001
+RUN python -c "from dbe.api import accounts; from probes.r34_replay import replay; from importlib.util import find_spec; assert find_spec('dbe.r34_service')"
+EXPOSE 8034
+HEALTHCHECK --interval=10s --start-period=15s --timeout=5s --retries=5 CMD ["python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8034/readyz', timeout=3).close()"]
+CMD ["python","-m","uvicorn","dbe.r34_service:app","--host","0.0.0.0","--port","8034","--workers","1","--no-proxy-headers","--no-access-log"]
