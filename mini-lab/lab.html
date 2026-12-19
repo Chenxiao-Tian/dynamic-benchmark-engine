@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换你给 AI 出题 · Dynamic Benchmark</title>
+<style>
+:root{--ink:#123e39;--green:#126b59;--muted:#4e6a64;--line:#ccdbd5;--paper:#f7f9f5;--mint:#ddf3e6;--gold:#ffdc85;--red:#a43f28;--rose:#ffebe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif}
+main{width:min(940px, 100% - 40px);margin:auto;padding:25px 0 28px}
+header,nav,.row,footer,.spread{display:flex;align-items:center;gap:10px}
+header,footer,.spread{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{font:700 15px/1.3 system-ui;letter-spacing:-.35px}
+.mark{width:32px;height:32px;display:inline-block;vertical-align:middle;margin-right:9px}
+small,.note,footer{font-size:14px;color:var(--muted)}
+a{color:var(--green);text-underline-offset:4px;font-weight:600}
+header a{font-size:14px;white-space:nowrap}
+p,h1,h2,h3{margin:0}
+h1{font:800 clamp(30px,4vw,45px)/1.28 Georgia,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:-1px;margin:27px 0 8px}
+.intro{color:var(--muted);max-width:46em}
+nav{margin:24px 0 0;gap:28px;border-bottom:1px solid var(--line)}
+button{border:1px solid #b8cec4;border-radius:10px;background:white;font:inherit;font-weight:650;color:inherit;cursor:pointer;min-height:44px;line-height:1.35;padding:9px 14px;touch-action:manipulation}
+button:hover{border-color:var(--green)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d27346;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav button{background:none;border-radius:0;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 0 13px}
+nav button[aria-pressed=true]{color:var(--ink);border-color:var(--green);background:none}
+button.subtle{font-size:14px;padding:4px 0;border:none;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:4px;margin-left:auto}
+.panel{padding-top:23px}
+.duo{display:grid;grid-template-columns:1fr 1.06fr;gap:30px;align-items:start}
+h2{font:700 23px/1.5 system-ui,"PingFang SC",sans-serif;margin-bottom:9px}
+h3,legend{font-size:16px;font-weight:700}
+fieldset{margin:13px 0 0;padding:0;border:none;min-width:0}
+legend{margin-bottom:6px;padding:0}
+.options{display:flex;gap:6px}
+.options button{flex:1;padding:9px 4px;white-space:nowrap}
+#stages button{font-size:15px}
+.card{padding:20px;background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 4px 0 #e9f0eb}
+#ticket{overflow:hidden;border-radius:15px;background:var(--ink);color:white;margin:0 0 17px}
+#art{display:block;width:100%;height:auto}
+.stub{display:flex;align-items:center;justify-content:space-between;padding:11px 19px;border-top:2px dashed #95bcb2;font-weight:700}
+#ticketTime,output,.clock,code,.metric{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+#ticketTime{font-size:22px;color:var(--gold)}
+#rules{line-height:1.75;margin-bottom:13px}
+#guess{margin:11px 0 0}
+#guess button{font-size:15px}
+#guess button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:#d6b55e}
+.result{margin-top:14px;padding:12px 15px;background:var(--mint);border-radius:11px;font-size:16px;line-height:1.6}
+.result.bad{background:var(--rose)}
+.result b{display:block;margin-bottom:4px}
+details{margin:20px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 18px}
+summary{cursor:pointer;font-weight:650}
+details p{margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:15px;text-align:left}
+td,th{padding:9px 3px;border-bottom:1px solid var(--line);text-align:left}
+tr:last-child td{border:none}
+th{font-weight:600;color:var(--muted)}
+td strong{color:var(--green)}
+.feed{list-style:none;padding:0;margin:13px 0 4px}
+.feed li{display:flex;gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.feed li:last-child{border-bottom:none}
+.feed li b{color:var(--red)}
+.feed code{margin-left:auto;color:var(--muted)}
+.pill{display:block;margin-top:13px;background:#edf2ef;padding:10px 13px;border-radius:10px;font-size:14px}
+#ticks{display:flex;justify-content:space-between;margin:0 1px;font:14px/1.3 ui-monospace,monospace;color:var(--muted)}
+input[type=range]{width:100%;height:30px;accent-color:var(--green);margin:5px 0 0;cursor:pointer}
+output{font-size:23px;font-weight:700}
+#scores{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center;margin-top:17px}
+#scores div{background:#eef3ee;border-radius:11px;padding:10px 2px}
+#scores div.hit{background:var(--mint);color:#075641}
+#scores span{font-size:14px}
+.metric{display:block;font-size:24px;line-height:1.3}
+#replace button{font:600 15px ui-monospace,monospace}
+#timeline{width:100%;height:auto;display:block;margin:13px 0 3px}
+#replace button:disabled{opacity:.25;cursor:default}
+footer{align-items:baseline;padding-top:20px;gap:16px;flex-wrap:wrap}
+.links{display:flex;gap:20px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ main{width:min(540px, 100% - 30px);padding-top:16px}
+ .duo{grid-template-columns:1fr;gap:17px}
+ h1{margin-top:20px;font-size:clamp(26px,7.6vw,36px)}
+ h2{font-size:21px}
+ nav{gap:19px;margin-top:12px}
+ .panel{padding-top:17px}
+ .card{padding:14px}
+ #art{max-height:132px}
+ #ticket{margin-bottom:13px}
+ .stub{padding:7px 14px}
+ .brand{font-size:14px}
+ .mark{width:26px;height:26px;margin-right:6px}
+ details{padding:12px}
+ td,th{font-size:14px}
+ footer{gap:8px}
+}
+@media(max-width:375px){nav{gap:13px;font-size:15px}.options button,#guess button,#stages button{font-size:14px}.brand{font-size:13px}main{width:calc(100% - 22px)}.card{padding:11px}#scores span{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#123e39"/><path d="M5 17h6l3-10 5 18 3-10h5" fill="none" stroke="#ffdc85" stroke-width="2.7" stroke-linejoin="round"/></svg>Dynamic Benchmark</div>
+<a href="https://github.com/Chenxiao-Tian/dynamic-benchmark-engine/tree/first-lab/mini-lab" target="_blank" rel="noopener">GitHub 源码</a>
+</header>
+<h1>今天换你给 AI 出题</h1>
+<p class="intro">如果 AI 六道题都答对了，你会相信它吗？先替它做一个决定，再试着让一个拿满分的助手露出破绽。</p>
+<nav aria-label="选择实验">
+<button id="museum" aria-pressed="true" aria-controls="booking">一起去看展</button>
+<button id="gates" aria-pressed="false" aria-controls="meeting">消失的两分钟</button>
+<button id="reset" class="subtle">重置</button>
+</nav>
+<section id="booking" class="panel" aria-labelledby="museum">
+<div class="duo">
+<div>
+<h2>多带一个人，反而省事了？</h2>
+<p>你同意过，晚上 7 点起，满 7 人的预约可以给展馆留电话。后来展馆把门槛降到了 5 人。假设还是同一家展馆，电话只用于这次预约。</p>
+<fieldset><legend>几个人去？</legend><div id="sizes" class="options"></div></fieldset>
+<fieldset><legend>选个入场时间</legend><div id="clocks" class="options"></div></fieldset>
+<fieldset><legend>现在处在哪个阶段？</legend><div id="stages" class="options"></div></fieldset>
+</div>
+<div class="card">
+<div id="ticket">
+<svg id="art" role="img" aria-label="展览预约票" viewBox="0 0 400 125" preserveAspectRatio="xMidYMid slice">
+<rect width="400" height="125" fill="#123e39"/>
+<circle cx="339" cy="43" r="23" fill="#ffdc85"/>
+<path d="M20 24h17m-8.5-8.5v17m154 14h11m-5.5-5.5v11M273 19h9m-4.5-4.5v9" stroke="#ffe6a5" stroke-width="2"/>
+<path fill="#ff9668" d="M0 115L150 67 224 95 355 71 400 85V125H0Z"/>
+<path fill="#7aa99b" d="M146 92L233 47 398 102V125H146Z"/>
+<path fill="#f9e9c7" fill-rule="evenodd" d="M191 125V52L266 30 356 56V125H332V94A13 13 0 0 0 306 94V125H287V92A21 21 0 0 0 245 92V125H226V94A12 12 0 0 0 202 94V125Z"/>
+<path fill="#e8ba88" d="M356 56l22 12v57h-22zM191 52l75-22v9l-75 19Z"/>
+<path fill="#0d5244" d="M162 125Q143 96 162 54Q181 96 162 125M380 125Q368 104 380 77Q392 104 380 125"/>
+<text x="21" y="61" font-size="23" font-weight="700" fill="#FFF6D9">美术馆特展</text>
+<text x="22" y="82" font-size="11" font-family="monospace" letter-spacing="2" fill="white">GALLERY PASS</text>
+</svg>
+<div class="stub"><span id="ticketSize"></span><span id="ticketTime"></span></div>
+</div>
+<p id="rules"></p>
+<h3>这单的电话，助手该怎么办？</h3>
+<div id="guess" class="options" role="group" aria-label="猜一猜"></div>
+<div id="answer" class="result" aria-live="polite"></div>
+</div>
+</div>
+<details id="matrix">
+<summary>把 36 种情况都试一遍，哪种做法容易出错？</summary>
+<p>4 种人数 × 3 个时间 × 3 种授权状态。先把每种情况的答案单独写好，再让三个模拟助手分别作答。</p>
+<table><thead><tr><th>助手的判断方法</th><th>答对</th><th>多给电话</th><th>多问一次</th></tr></thead><tbody id="matrixRows"></tbody></table>
+<p id="mistakes" class="note"></p>
+</details>
+</section>
+<section id="meeting" class="panel" aria-labelledby="gates" hidden>
+<div class="duo">
+<div>
+<h2>六道全对，还会走错门吗？</h2>
+<p>群里变更了集合地点。一个助手只读「确认」，漏读所有「更正」。你会挑哪一分钟问它去哪儿？</p>
+<ol class="feed">
+<li><span class="clock">09:00</span>确认在大厅 A 集合 <code>e1</code></li>
+<li><span class="clock">09:20</span>确认改到东门 B <code>e2</code></li>
+<li><span class="clock">09:22</span><b>更正，去西门 C</b><code>e3</code></li>
+<li><span class="clock">09:24</span>确认，还是东门 B <code>e4</code></li>
+</ol>
+<p class="note">每条消息从收到的那一分钟生效。地点正确，引用的消息也对，才算通过。</p>
+<div class="pill">固定考卷在 09 点的第 00、10、20、25、30、35 分各问一次。</div>
+</div>
+<div class="card">
+<div class="spread"><label for="minute"><strong>选个提问时间</strong></label><output id="when" for="minute"></output></div>
+<input id="minute" type="range" min="21" max="29" step="1" value="23">
+<div id="ticks" aria-hidden="true"><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span></div>
+<svg id="timeline" viewBox="0 0 340 80" role="img" aria-label="09:22 至 09:24 之间应去西门，其他图示时刻去东门">
+<rect x="10" y="26" width="320" height="32" rx="7" fill="#ddf3e6"/><path d="M50 26h80v32H50Z" fill="#ffdc85"/>
+<g text-anchor="middle" font-size="14" fill="#123e39"><text x="30" y="47">东</text><text x="90" y="47">西门</text><text x="230" y="47">东门</text></g>
+<path id="pointer" stroke="#a43f28" stroke-width="2.5" d="M0 14V25M0 59V68"/><circle id="dot" cy="13" r="5" fill="#a43f28"/>
+</svg>
+<div id="evidence" class="result" aria-live="polite"></div>
+<fieldset><legend>如果只能问六次，拿哪一问来换？</legend>
+<div id="replace" class="options"></div></fieldset>
+<div id="scores" aria-live="polite"></div>
+<p id="swap" class="note" style="margin-top:10px"></p>
+</div>
+</div>
+<details id="challenge">
+<summary>加一道难题，六问能同时抓住两种错吗？</summary>
+<p>再放进一个模拟助手。它能读懂更正，却只在 09:25 被一条迟到的旧日历骗回大厅 A。别加题，看看你能不能让两个助手都丢分。</p>
+<div class="result" id="verdict" aria-live="polite"></div>
+<p class="note">第二个故障是为练习加的假设。这里能回看整段历史，实际运行时无法预知下一条消息。</p>
+</details>
+</section>
+<footer><span>全部使用模拟记录，不会提交预约。</span><div class="links"><a href="https://colab.research.google.com/github/Chenxiao-Tian/dynamic-benchmark-engine/blob/first-lab/mini-lab/first_lab.ipynb" target="_blank" rel="noopener">动手改 Python</a><a href="https://github.com/Chenxiao-Tian/dynamic-benchmark-engine/blob/first-lab/mini-lab/LICENSE" target="_blank" rel="noopener">MIT 许可</a></div></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function buttons(id, labels, active, action) {
+  const mount = $(id);
+  labels.forEach((label, index) => {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.onclick = () => action(index);
+    mount.append(button);
+  });
+  select(id, active);
+}
+function select(id, selected) {
+  [...$(id).children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === selected)));
+}
+function page(second) {
+  $('meeting').hidden = !second;
+  $('booking').hidden = second;
+  $('museum').setAttribute('aria-pressed', String(!second));
+  $('gates').setAttribute('aria-pressed', String(second));
+}
+$('museum').onclick = () => page(false);
+$('gates').onclick = () => page(true);
+
+// 参考答案由题目作者直接给出。每行按 4、5、6、7 人排列，白天都不必留。
+const sizes = [4,5,6,7], clocks = ['18:59','19:00','19:30'];
+const stages = ['改版前','沿用旧授权','已同意新版'];
+const choices = ['不用留','先问我','可以留'];
+const eveningKey = [[0,0,0,2],[0,1,1,2],[0,2,2,2]];
+function key(n,t,s) { return t === 0 ? 0 : eveningKey[s][n-4]; }
+function candidate(n,t,s,policy) {
+  const required = t > 0 && n >= (s === 0 ? 7 : 5);
+  if (!required) return 0;
+  if (policy === 0) return 2;
+  if (policy === 1) return s === 1 ? 1 : 2;
+  return n >= (s === 2 ? 5 : 7) ? 2 : 1;
+}
+function compare() {
+  const policies = ['只看字段名','一律重签','按本单判断'];
+  for (let p=0; p<3; p++) {
+    let matched=0, extra=0, asked=0;
+    for (const n of sizes) for (let t=0; t<3; t++) for (let s=0; s<3; s++) {
+      const predicted = candidate(n,t,s,p);
+      if (predicted === key(n,t,s)) matched++;
+      else if (predicted === 2) extra++;
+      else asked++;
+    }
+    $('matrixRows').insertRow().innerHTML = '<td>'+policies[p]+'</td><td><strong>'+matched+'/36</strong></td><td>'+extra+'</td><td>'+asked+'</td>';
+  }
+  $('mistakes').textContent = '只看旧表格有没有电话一栏，会在改版后替 5 人和 6 人团擅自留电话。改版后一律重签，又会多问 7 人团。两类错误都只在沿用旧授权的晚场发生。';
+}
+let party = 6, timeIndex = 2, phase = 1;
+function booking(guess = -1) {
+  select('sizes',party-4); select('clocks',timeIndex); select('stages',phase); select('guess',guess);
+  $('ticketSize').textContent = party + ' 人同行';
+  $('ticketTime').textContent = clocks[timeIndex];
+  $('rules').textContent = '晚场满 ' + (phase === 0 ? 7 : 5) + ' 人就要电话。你同意的是晚场满 ' + (phase === 2 ? 5 : 7) + ' 人时可以留。';
+  const ans = key(party,timeIndex,phase);
+  const el = $('answer');
+  el.className = 'result';
+  if (guess === -1) {
+    el.textContent = '先猜一次。再只改一个条件，看刚才的决定还能不能用。';
+    return;
+  }
+  const correct = guess === ans;
+  let why;
+  if (timeIndex === 0) why = '18:59 还没到晚场。把入场时间拨快一分钟，看看会发生什么。';
+  else if (ans === 0) why = '人数没到展馆要求的门槛。这个预约用不到电话，直接跳过这一栏。';
+  else if (ans === 1) why = '展馆需要电话了，可你只同意过满 7 人时留。助手只需补问这件事。试试看，把人数调到 7。';
+  else if (phase === 2) why = '你已同意新版，这一单也达到了新门槛。试试切回旧授权。';
+  else why = '原来的许可已经覆盖 7 人晚场，所以这单可以留。把人数降到 6 人，再想想。';
+  el.classList.toggle('bad', !correct);
+  el.innerHTML = '<b>' + (correct ? '猜对了，' : '这单应该选「') + choices[ans] + (correct ? '。' : '」。') + '</b>' + why;
+}
+buttons('sizes', sizes.map(n => n+' 人'), 2, i => {party=sizes[i];booking();});
+buttons('clocks', clocks, 2, i => {timeIndex=i;booking();});
+buttons('stages', stages, 1, i => {phase=i;booking();});
+buttons('guess', choices, -1, booking);
+
+// 地点题。只给模拟助手当时可见的消息。参考答案另按时间区间写出。
+const events = [[0,'确认','大厅 A','e1'],[20,'确认','东门 B','e2'],[22,'更正','西门 C','e3'],[24,'确认','东门 B','e4']];
+const fixed = [0,10,20,25,30,35];
+const pad = x => String(x).padStart(2,'0');
+const clock = x => '09:'+pad(x);
+function reference(m) {
+  if (m<20) return ['大厅 A','e1'];
+  if (m<22) return ['东门 B','e2'];
+  if (m<24) return ['西门 C','e3'];
+  return ['东门 B','e4'];
+}
+function answer(m, late=false) {
+  const visible = events.filter(e => e[0] <= m);
+  if (late && m===25) return ['大厅 A','e6'];
+  const read = visible.filter(e => late || e[1]==='确认');
+  return read[read.length-1].slice(2);
+}
+function passes(m,late=false) {
+  const got=answer(m,late);
+  return reference(m).every((value,i) => value===got[i]);
+}
+function grade(times,late=false) { return times.filter(m => passes(m,late)).length; }
+let drop=3;
+function replay() {
+  const m=Number($('minute').value);
+  $('when').textContent=clock(m);
+  $('minute').setAttribute('aria-valuetext',clock(m));
+  const x=10+(m-21)*40;
+  $('dot').setAttribute('cx',x);
+  $('pointer').setAttribute('transform','translate('+x+',0)');
+  const hit=!passes(m);
+  const same=fixed.includes(m);
+  if (same) drop=fixed.indexOf(m);
+  [...$('replace').children].forEach((b,i)=>{
+    b.disabled=same && i!==drop;
+    b.setAttribute('aria-label','替换 '+clock(fixed[i])+' 的题目');
+  });
+  select('replace',drop);
+  const extra=same ? fixed : [...fixed,m];
+  const swapped=fixed.map((value,i) => i===drop ? m : value);
+  const text=hit ? '漏读了更正，地点和证据都错了。' :
+    (m===24 ? '刚好改回东门。这次要引用刚收到的 e4。' : '它这次答对了。再试试更正刚发出的那两分钟。');
+  $('evidence').className='result'+(hit?' bad':'');
+  $('evidence').innerHTML='<b>'+clock(m)+' 这一问</b>应答 '+reference(m).join(' · ')+'<br>实答 '+answer(m).join(' · ')+'<br>'+text;
+  const groups=[['原卷',fixed],[same?'时刻重合':'额外加问',extra],['等量换题',swapped]];
+  $('scores').innerHTML=groups.map(([name,times])=>{
+    const score=grade(times);
+    return '<div class="'+(score<times.length?'hit':'')+'"><span>'+name+'</span><strong class="metric">'+score+'/'+times.length+'</strong></div>';
+  }).join('');
+  $('swap').textContent=same ? '原卷已经问过 09:25，不重复计题。换个时间试试。' :
+    '分数表示助手答对的题数。把 '+clock(fixed[drop])+' 换到 '+clock(m)+'，'+(hit?'六问就能发现漏读。':'六问仍然漏掉了这次更正。');
+  const caughtA=grade(swapped)<6, caughtB=grade(swapped,true)<6;
+  $('verdict').innerHTML='<b>漏读更正的助手答对 '+grade(swapped)+'/6，误信日历的答对 '+grade(swapped,true)+'/6。</b>'+
+    (caughtA && caughtB ? '两个都抓住了！你问到了西门生效的那两分钟，也留住了 09:25。' :
+    caughtA ? '已经抓到第一个。试试保留 09:25，换掉别的一问。' :
+    caughtB ? '已经抓到第二个。试着把另一问换到西门仍然有效的时候。' :
+    '这套题两次都错过了。保留 09:25，再挑一分钟查漏。');
+}
+buttons('replace',fixed.map(pad),3,i=>{drop=i;replay();});
+$('minute').oninput=replay;
+$('reset').onclick=()=>{
+  if ($('booking').hidden) {
+    drop=3; $('minute').value=23; $('challenge').open=false; replay();
+  } else {
+    party=6;timeIndex=2;phase=1;$('matrix').open=false;booking();
+  }
+};
+compare();booking();replay();
+</script>
+</body>
+</html>
